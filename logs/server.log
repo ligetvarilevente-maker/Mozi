@@ -53,3 +53,6 @@
 [2026-11-25T18:57:47.145Z] [200] [PUT] /api/update-profile 
 [2026-11-25T18:58:42.358Z] [200] [DB] CONNECT Adatbázis: Mozi
 [2026-11-25T18:58:42.362Z] [200] [SERVER] START Port: 3000
+[2026-11-25T19:03:00.333Z] [200] [POST] /api/login 
+[2026-11-25T19:15:46.806Z] [200] [POST] /api/login 
+[2026-11-25T19:15:56.321Z] [200] [PUT] /api/update-profile 

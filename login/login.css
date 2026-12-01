@@ -709,3 +709,31 @@ h1, h2, h3, .logo-text {
         padding: 10px 12px;
     }
 }
+/* ===== JELSZÓ ERŐSSÉG JELZŐ ===== */
+.password-strength {
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    margin-top: 8px;
+    overflow: hidden;
+}
+
+.strength-bar {
+    height: 100%;
+    width: 0%;
+    transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.strength-bar.weak { width: 33.33%; background-color: #FF5C8A; } /* Piros */
+.strength-bar.medium { width: 66.66%; background-color: #FFD966; } /* Sárga */
+.strength-bar.strong { width: 100%; background-color: #7FE7C4; } /* Zöld */
+
+.password-hint {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 6px;
+    line-height: 1.4;
+    transition: color 0.3s;
+}
+.password-hint.valid { color: #7FE7C4; }

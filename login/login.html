@@ -7,9 +7,7 @@
   <title>Fiók - Midnight Cinema</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@300;400;500;600&display=swap"
-    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="login.css" />
 </head>
 
@@ -25,8 +23,7 @@
 
   <!-- Vissza gomb -->
   <a href="midnight.html" class="back-link">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-      stroke-linejoin="round">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M19 12H5M12 19l-7-7 7-7" />
     </svg>
     Vissza a főoldalra
@@ -39,8 +36,7 @@
       <!-- Logó -->
       <div class="auth-header">
         <a href="midnight.html" class="logo">
-          <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
-            stroke-linecap="round" stroke-linejoin="round">
+          <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
             <rect x="2" y="6" width="20" height="12" rx="2" />
             <path d="M6 6v12M18 6v12M2 10h4M2 14h4M18 10h4M18 14h4" />
           </svg>
@@ -64,6 +60,9 @@
 
         <!-- BEJELENTKEZÉS -->
         <form class="auth-form form-login" action="#" method="POST">
+          <!-- ÚJ: Bejelentkezési hibaüzenet doboz -->
+          <div id="loginMessage" class="form-message"></div>
+
           <div class="input-group">
             <label for="login-email">Email cím</label>
             <input type="email" id="login-email" name="login_email" placeholder="pelda@email.com" required>
@@ -74,8 +73,7 @@
             <div class="password-wrapper">
               <input type="password" id="login-password" name="login_password" placeholder="••••••••" required>
               <button type="button" class="toggle-password" onclick="togglePassword('login-password', this)">
-                <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round">
+                <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
                   <circle cx="12" cy="12" r="3"></circle>
                 </svg>
@@ -93,15 +91,17 @@
 
           <button type="submit" class="btn-gold btn-full">
             Bejelentkezés
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-              stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M5 12h14M13 6l6 6-6 6" />
             </svg>
           </button>
         </form>
 
-        <!-- REGISZTRÁCIÓ (Itt van az ID a JS-hez) -->
+        <!-- REGISZTRÁCIÓ -->
         <form class="auth-form form-register" id="registerForm">
+          <!-- ÚJ: Regisztrációs hibaüzenet doboz -->
+          <div id="registerMessage" class="form-message"></div>
+
           <div class="input-group">
             <label for="reg-name">Teljes név</label>
             <input type="text" id="reg-name" name="nev" placeholder="Kiss Péter" required>
@@ -118,18 +118,24 @@
             <label for="reg-birth">Születési dátum</label>
             <input type="date" id="reg-birth" name="szuletesi_datum" min="1900-01-01" required>
           </div>
+          
           <div class="input-group">
             <label for="reg-password">Jelszó</label>
             <div class="password-wrapper">
               <input type="password" id="reg-password" name="jelszo" placeholder="••••••••" required>
               <button type="button" class="toggle-password" onclick="togglePassword('reg-password', this)">
-                <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round">
+                <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
                   <circle cx="12" cy="12" r="3"></circle>
                 </svg>
               </button>
             </div>
+            
+            <!-- Jelszó erősség jelző -->
+            <div class="password-strength" id="password-strength">
+              <div class="strength-bar" id="strength-bar"></div>
+            </div>
+            <p class="password-hint" id="password-hint">A jelszónak tartalmaznia kell kis- és nagybetűt, számot és speciális karaktert.</p>
           </div>
 
           <div class="form-options">
@@ -139,16 +145,14 @@
                 <span class="checkmark"></span>
               </label>
               <span class="terms-text">
-                Elolvastam és elfogadom az <a href="aszf.html">Általános Szerződési Feltételeket</a>, valamint az <a
-                  href="privacy.html">Adatvédelmi Tájékoztatót</a>.
+                Elolvastam és elfogadom az <a href="aszf.html">Általános Szerződési Feltételeket</a>, valamint az <a href="privacy.html">Adatvédelmi Tájékoztatót</a>.
               </span>
             </div>
           </div>
 
           <button type="submit" class="btn-gold btn-full">
             Fiók létrehozása
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-              stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M5 12h14M13 6l6 6-6 6" />
             </svg>
           </button>
@@ -173,7 +177,6 @@
     function togglePassword(inputId, btn) {
       const input = document.getElementById(inputId);
       const eyeIcon = btn.querySelector('svg');
-
       if (input.type === 'password') {
         input.type = 'text';
         eyeIcon.style.opacity = '0.5';
@@ -182,8 +185,8 @@
         eyeIcon.style.opacity = '1';
       }
     }
-    
-       // ÚJ RÉSZ: Fül kiválasztása az URL alapján
+
+    // 3. Fül kiválasztása az URL alapján
     document.addEventListener('DOMContentLoaded', () => {
       const urlParams = new URLSearchParams(window.location.search);
       if (urlParams.get('tab') === 'register') {
@@ -191,51 +194,99 @@
       }
     });
 
-    // 3. Regisztráció beküldése (Fetch API)
-    document.getElementById('registerForm').addEventListener('submit', async function (e) {
-      e.preventDefault(); // Megakadályozzuk az oldal újratöltését
+    // 4. JELSZÓ ERŐSSÉG ELLENŐRZÉS
+    const regPasswordInput = document.getElementById('reg-password');
+    const strengthBar = document.getElementById('strength-bar');
+    const passwordHint = document.getElementById('password-hint');
+    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
 
-      // Adatok összegyűjtése a HTML mezőkből (a helyes ID-kkal!)
+    if (regPasswordInput) {
+      regPasswordInput.addEventListener('input', function() {
+        const val = this.value;
+        let strength = 0;
+
+        if (val.length >= 8) strength++;
+        if (/[a-z]/.test(val) && /[A-Z]/.test(val)) strength++;
+        if (/\d/.test(val)) strength++;
+        if (/[@$!%*?&]/.test(val)) strength++;
+
+        strengthBar.className = 'strength-bar';
+        
+        if (val.length === 0) {
+          strengthBar.style.width = '0%';
+          passwordHint.className = 'password-hint';
+        } else if (strength <= 2) {
+          strengthBar.classList.add('weak');
+          passwordHint.className = 'password-hint';
+        } else if (strength === 3) {
+          strengthBar.classList.add('medium');
+          passwordHint.className = 'password-hint';
+        } else if (strength === 4 && passwordRegex.test(val)) {
+          strengthBar.classList.add('strong');
+          passwordHint.className = 'password-hint valid';
+        }
+      });
+    }
+
+    // 5. Regisztráció beküldése
+    document.getElementById('registerForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      const msgBox = document.getElementById('registerMessage');
+      msgBox.className = 'form-message';
+      msgBox.textContent = '';
+
       const nev = document.getElementById('reg-name').value;
       const emailcim = document.getElementById('reg-email').value;
       const telszam = document.getElementById('reg-tel').value;
       const szuletesi_datum = document.getElementById('reg-birth').value;
       const jelszo = document.getElementById('reg-password').value;
 
+      // Jelszó validáció a beküldés előtt
+      if (!passwordRegex.test(jelszo)) {
+        msgBox.textContent = 'A jelszónak legalább 8 karakter hosszúnak kell lennie, és tartalmaznia kell kisbetűt, nagybetűt, számot, valamint speciális karaktert (@$!%*?&).';
+        msgBox.classList.add('error');
+        return; // Megállítjuk a beküldést
+      }
+
       try {
-        // Adatok küldése a szervernek
         const response = await fetch('/api/register', {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            nev,
-            emailcim,
-            telszam,
-            szuletesi_datum,
-            jelszo
-          })
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ nev, emailcim, telszam, szuletesi_datum, jelszo })
         });
 
         const result = await response.json();
 
         if (result.success) {
-          alert('Sikeres regisztráció! Most már bejelentkezhetsz.');
-          // Visszaváltunk a bejelentkezés fülre
+          msgBox.textContent = 'Sikeres regisztráció! Most már bejelentkezhetsz.';
+          msgBox.classList.add('success');
+          
           document.getElementById('tab-login').checked = true;
           document.getElementById('registerForm').reset();
+          
+          // Erősségjelző visszaállítása
+          strengthBar.style.width = '0%';
+          strengthBar.className = 'strength-bar';
+          passwordHint.className = 'password-hint';
         } else {
-
+          msgBox.textContent = 'Hiba: ' + result.error;
+          msgBox.classList.add('error');
         }
       } catch (err) {
         console.error(err);
-
+        msgBox.textContent = 'Hálózati hiba történt a regisztráció során!';
+        msgBox.classList.add('error');
       }
     });
-        // 4. Bejelentkezés kezelése
+
+    // 6. Bejelentkezés kezelése
     document.querySelector('.form-login').addEventListener('submit', async function(e) {
       e.preventDefault();
+
+      const msgBox = document.getElementById('loginMessage');
+      msgBox.className = 'form-message';
+      msgBox.textContent = '';
 
       const emailcim = document.getElementById('login-email').value;
       const jelszo = document.getElementById('login-password').value;
@@ -250,19 +301,16 @@
         const result = await response.json();
 
         if (result.success) {
-          // SIKERES BEJELENTKEZÉS
-          // Elmentjük a felhasználót a böngészőbe (localStorage)
           localStorage.setItem('bejelentkezettUser', JSON.stringify(result.user));
-          
-          // Átirányítjuk a főoldalra
           window.location.href = 'midnight.html';
         } else {
-          // Hibaüzenet (pl. rossz jelszó)
-          alert(result.error); // Vagy használhatod a korábbi form-message div-et
+          msgBox.textContent = result.error;
+          msgBox.classList.add('error');
         }
       } catch (err) {
         console.error(err);
-        alert('Hálózati hiba!');
+        msgBox.textContent = 'Hálózati hiba történt a bejelentkezés során!';
+        msgBox.classList.add('error');
       }
     });
   </script>
