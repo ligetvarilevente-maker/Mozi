@@ -60,7 +60,6 @@
 
         <!-- BEJELENTKEZÉS -->
         <form class="auth-form form-login" action="#" method="POST">
-          <!-- ÚJ: Bejelentkezési hibaüzenet doboz -->
           <div id="loginMessage" class="form-message"></div>
 
           <div class="input-group">
@@ -86,7 +85,7 @@
               <input type="checkbox">
               <span>Emlékezz rám</span>
             </label>
-            <a href="#" class="forgot-pw">Elfelejtett jelszó?</a>
+            <a href="#" class="forgot-pw" id="forgot-pw-link">Elfelejtett jelszó?</a>
           </div>
 
           <button type="submit" class="btn-gold btn-full">
@@ -99,7 +98,6 @@
 
         <!-- REGISZTRÁCIÓ -->
         <form class="auth-form form-register" id="registerForm">
-          <!-- ÚJ: Regisztrációs hibaüzenet doboz -->
           <div id="registerMessage" class="form-message"></div>
 
           <div class="input-group">
@@ -131,7 +129,6 @@
               </button>
             </div>
             
-            <!-- Jelszó erősség jelző -->
             <div class="password-strength" id="password-strength">
               <div class="strength-bar" id="strength-bar"></div>
             </div>
@@ -161,6 +158,44 @@
       </div>
     </div>
   </main>
+
+  <!-- ELFELEJTETT JELSZÓ MODAL -->
+  <div id="forgot-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-content" style="max-width: 400px;">
+      <!-- Az X gomb rejtve van, amíg nincs kész -->
+      <button class="modal-close" id="forgot-close-btn" style="display: none;">&times;</button>
+      
+      <div style="padding: 40px;">
+        <h2 style="font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 10px; color: var(--text);">Elfelejtett jelszó</h2>
+        <p id="forgot-desc" style="color: var(--muted); font-size: 14px; margin-bottom: 20px;">Add meg az e-mail címedet, és generálunk egy új ideiglenes jelszót.</p>
+        
+        <div id="forgotMessage" class="form-message"></div>
+
+        <form id="forgotForm">
+          <div class="input-group">
+            <label for="forgot-email">Email cím</label>
+            <input type="email" id="forgot-email" placeholder="pelda@email.com" required>
+          </div>
+          <button type="submit" class="btn-gold btn-full" style="margin-top: 20px;">Új jelszó kérése</button>
+        </form>
+
+        <!-- Jelszó megjelenítő és másoló rész (alapból rejtve) -->
+        <div id="new-password-section" style="display: none; margin-top: 20px;">
+          <div class="password-display-box">
+            <span id="generated-password-text"></span>
+            <button type="button" class="copy-btn" id="copy-password-btn" title="Jelszó másolása">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </button>
+          </div>
+          <button type="button" class="btn-gold btn-full" id="finish-forgot-btn" style="margin-top: 15px;" disabled>Kimásoltam, vissza a bejelentkezéshez</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
 
   <!-- JAVASCRIPT RÉSZ -->
   <script>
@@ -242,11 +277,10 @@
       const szuletesi_datum = document.getElementById('reg-birth').value;
       const jelszo = document.getElementById('reg-password').value;
 
-      // Jelszó validáció a beküldés előtt
       if (!passwordRegex.test(jelszo)) {
         msgBox.textContent = 'A jelszónak legalább 8 karakter hosszúnak kell lennie, és tartalmaznia kell kisbetűt, nagybetűt, számot, valamint speciális karaktert (@$!%*?&).';
         msgBox.classList.add('error');
-        return; // Megállítjuk a beküldést
+        return; 
       }
 
       try {
@@ -265,7 +299,6 @@
           document.getElementById('tab-login').checked = true;
           document.getElementById('registerForm').reset();
           
-          // Erősségjelző visszaállítása
           strengthBar.style.width = '0%';
           strengthBar.className = 'strength-bar';
           passwordHint.className = 'password-hint';
@@ -313,6 +346,140 @@
         msgBox.classList.add('error');
       }
     });
+
+    // 7. Elfelejtett jelszó kezelése (Másolás funkcióval)
+    const forgotModal = document.getElementById('forgot-modal');
+    const forgotLink = document.getElementById('forgot-pw-link');
+    const forgotCloseBtn = document.getElementById('forgot-close-btn');
+    const forgotForm = document.getElementById('forgotForm');
+    const forgotMessage = document.getElementById('forgotMessage');
+    
+    // ÚJ elemek
+    const newPasswordSection = document.getElementById('new-password-section');
+    const generatedPasswordText = document.getElementById('generated-password-text');
+    const copyPasswordBtn = document.getElementById('copy-password-btn');
+    const finishForgotBtn = document.getElementById('finish-forgot-btn');
+    const forgotDesc = document.getElementById('forgot-desc');
+
+    let generatedPassword = '';
+
+    if (forgotLink) {
+      forgotLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        forgotModal.style.display = 'flex';
+        setTimeout(() => forgotModal.classList.add('active'), 10);
+        
+        // Alaphelyzet
+        forgotMessage.className = 'form-message';
+        forgotMessage.textContent = '';
+        forgotForm.style.display = 'block';
+        newPasswordSection.style.display = 'none';
+        forgotDesc.style.display = 'block';
+        forgotCloseBtn.style.display = 'none'; // Ne lehessen bezárni
+        copyPasswordBtn.classList.remove('copied');
+        finishForgotBtn.disabled = true;
+        finishForgotBtn.textContent = 'Kimásoltam, vissza a bejelentkezéshez';
+        copyPasswordBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
+      });
+    }
+
+    // Bezárás tiltása, ha a jelszó már generálva van
+    if (forgotCloseBtn) {
+      forgotCloseBtn.addEventListener('click', () => {
+        if (newPasswordSection.style.display === 'block') return;
+        forgotModal.classList.remove('active');
+        setTimeout(() => forgotModal.style.display = 'none', 300);
+      });
+    }
+
+    if (forgotModal) {
+      forgotModal.addEventListener('click', (e) => {
+        if (e.target === forgotModal) {
+          if (newPasswordSection.style.display === 'block') return;
+          forgotModal.classList.remove('active');
+          setTimeout(() => forgotModal.style.display = 'none', 300);
+        }
+      });
+    }
+
+    if (forgotForm) {
+      forgotForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('forgot-email').value;
+        
+        forgotMessage.className = 'form-message';
+        forgotMessage.textContent = '';
+
+        try {
+          const response = await fetch('/api/forgot-password', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ emailcim: email })
+          });
+
+          const result = await response.json();
+
+          if (result.success) {
+            generatedPassword = result.ujJelszo;
+            
+            // Átváltunk a másolós nézetre
+            forgotForm.style.display = 'none';
+            forgotDesc.style.display = 'none';
+            newPasswordSection.style.display = 'block';
+            generatedPasswordText.textContent = generatedPassword;
+            
+            forgotMessage.textContent = 'Sikeres jelszócsere! Kérjük, másold ki az új jelszót.';
+            forgotMessage.classList.add('success');
+          } else {
+            forgotMessage.textContent = result.error;
+            forgotMessage.classList.add('error');
+          }
+        } catch (err) {
+          console.error(err);
+          forgotMessage.textContent = 'Hálózati hiba történt!';
+          forgotMessage.classList.add('error');
+        }
+      });
+    }
+
+    // Másolás gomb eseménye
+    if (copyPasswordBtn) {
+      copyPasswordBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(generatedPassword);
+          
+          // Vizuális visszajelzés
+          copyPasswordBtn.classList.add('copied');
+          finishForgotBtn.disabled = false;
+          finishForgotBtn.textContent = 'Tovább a bejelentkezéshez';
+          
+          copyPasswordBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+          
+          // Most már lehet zárni, megjelenítjük az X-et
+          forgotCloseBtn.style.display = 'block';
+          
+        } catch (err) {
+          alert('Nem sikerült a másolás. Kérjük, jelöld ki kézzel a jelszót!');
+        }
+      });
+    }
+
+    // Befejezés gomb
+    if (finishForgotBtn) {
+      finishForgotBtn.addEventListener('click', () => {
+        forgotModal.classList.remove('active');
+        setTimeout(() => forgotModal.style.display = 'none', 300);
+        
+        // Email átvitele a bejelentkező űrlapra
+        const emailInput = document.getElementById('forgot-email').value;
+        if (emailInput) {
+          document.getElementById('login-email').value = emailInput;
+        }
+        
+        // Fókusz a jelszóra
+        document.getElementById('login-password').focus();
+      });
+    }
   </script>
 </body>
 

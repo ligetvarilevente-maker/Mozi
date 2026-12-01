@@ -6,17 +6,15 @@
 }
 
 :root {
-    /* Új, világosabb, füstös mélykék/ibolyás háttér */
-    --bg: #11131C; 
-    --bg-2: #181A26; 
-    
+    --bg: #11131C;
+    --bg-2: #181A26;
     --card: #1D1F2D;
     --text: #F2F1EC;
     --muted: #8B8B96;
     --gold: #D9B26A;
     --gold-hover: #E8C685;
     --wine: #6B2E3A;
-    --border: rgba(255, 255, 255, 0.08); /* Finomabb, áttetszőbb keret */
+    --border: rgba(255, 255, 255, 0.08);
 }
 
 body {
@@ -25,22 +23,22 @@ body {
     color: var(--text);
     font-family: 'Inter', sans-serif;
     line-height: 1.6;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     position: relative;
     overflow-x: hidden;
 }
 
-h1, h2, h3, .logo-text {
+h1,
+h2,
+h3,
+.logo-text {
     font-family: 'Playfair Display', serif;
     font-weight: 500;
 }
 
 /* ===== HÁTTÉR ===== */
-
 .bg-layer {
     position: fixed;
     inset: 0;
@@ -49,11 +47,8 @@ h1, h2, h3, .logo-text {
 }
 
 .bg-grid {
-    background-image:
-        linear-gradient(rgba(217,178,106,0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(217,178,106,0.04) 1px, transparent 1px);
+    background-image: linear-gradient(rgba(217, 178, 106, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(217, 178, 106, 0.04) 1px, transparent 1px);
     background-size: 80px 80px;
-
     mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
     -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
 }
@@ -66,22 +61,20 @@ h1, h2, h3, .logo-text {
     z-index: 0;
 }
 
-/* Kicsit erősebb és melegebb arany fény */
 .bg-glow-gold {
     top: -200px;
     left: -200px;
     width: 700px;
     height: 700px;
-    background: radial-gradient(circle, rgba(217,178,106,0.18), transparent 70%);
+    background: radial-gradient(circle, rgba(217, 178, 106, 0.18), transparent 70%);
 }
 
-/* Kékebb, lilásabb fény a borvörös helyett */
 .bg-glow-wine {
     bottom: -250px;
     right: -200px;
     width: 800px;
     height: 800px;
-    background: radial-gradient(circle, rgba(90,60,140,0.15), transparent 70%);
+    background: radial-gradient(circle, rgba(90, 60, 140, 0.15), transparent 70%);
 }
 
 .bg-grain {
@@ -91,76 +84,94 @@ h1, h2, h3, .logo-text {
     animation: grainShift 10s steps(8) infinite;
 }
 
-/* ===== KÉT ÁTLÓS FILMSZALAG ===== */
+@keyframes grainShift {
+    0% {
+        transform: translate(0, 0);
+    }
 
-/* 1. SZALAG (Bal oldalon, felfelé tekeredik) */
-.bg-filmstrip-1 {
-    position: fixed;
-    top: 50%; left: 50%;
-    width: 300vw; 
-    height: 200px; 
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='100' viewBox='0 0 400 100'%3E%3Crect width='400' height='100' fill='%23181A26'/%3E%3Crect x='0' y='0' width='400' height='15' fill='%23D9B26A'/%3E%3Crect x='0' y='85' width='400' height='15' fill='%23D9B26A'/%3E%3Crect x='10' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='30' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='50' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='70' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='90' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='110' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='130' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='150' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='170' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='190' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='210' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='230' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='250' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='270' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='290' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='310' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='330' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='350' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='370' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='390' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='10' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='30' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='50' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='70' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='90' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='110' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='130' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='150' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='170' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='190' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='210' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='230' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='250' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='270' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='290' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='310' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='330' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='350' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='370' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='390' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Cline x1='100' y1='15' x2='100' y2='85' stroke='%23D9B26A' stroke-width='2'/%3E%3Cline x1='200' y1='15' x2='200' y2='85' stroke='%23D9B26A' stroke-width='2'/%3E%3Cline x1='300' y1='15' x2='300' y2='85' stroke='%23D9B26A' stroke-width='2'/%3E%3Ctext x='25' y='13' fill='%23D9B26A' font-family='monospace' font-size='8' font-weight='bold'%3E34%3C/text%3E%3Ctext x='125' y='13' fill='%23D9B26A' font-family='monospace' font-size='8' font-weight='bold'%3E35%3C/text%3E%3Ctext x='225' y='13' fill='%23D9B26A' font-family='monospace' font-size='8' font-weight='bold'%3E34A%3C/text%3E%3Ctext x='325' y='13' fill='%23D9B26A' font-family='monospace' font-size='8' font-weight='bold'%3E35%3C/text%3E%3Ctext x='25' y='98' fill='%23D9B26A' font-family='monospace' font-size='8' font-weight='bold'%3E33A%3C/text%3E%3Ctext x='125' y='98' fill='%23D9B26A' font-family='monospace' font-size='8' font-weight='bold'%3E34%3C/text%3E%3Ctext x='225' y='98' fill='%23D9B26A' font-family='monospace' font-size='8' font-weight='bold'%3E35%3C/text%3E%3Ctext x='325' y='98' fill='%23D9B26A' font-family='monospace' font-size='8' font-weight='bold'%3E34%3C/text%3E%3C/svg%3E");
-    background-size: 400px 100px; 
-    background-repeat: repeat-x;
-    
-    transform: translate(-50%, -50%) rotate(-25deg); 
-    
-    opacity: 0.15; 
-    z-index: 0;
-    pointer-events: none;
-    box-shadow: 0 0 50px rgba(0,0,0,0.8); 
-    
-    /* Animáció: A háttér jobbra mozog */
-    animation: scrollFilmStrip1 12s linear infinite;
+    25% {
+        transform: translate(-2%, -1%);
+    }
+
+    50% {
+        transform: translate(1%, 2%);
+    }
+
+    75% {
+        transform: translate(-1%, 1%);
+    }
+
+    100% {
+        transform: translate(0, 0);
+    }
 }
 
-/* 2. SZALAG (Jobb oldalon, lefelé tekeredik) */
-.bg-filmstrip-2 {
+/* Filmtekercsek */
+.bg-filmstrip-1 {
     position: fixed;
-    top: 50%; left: 50%;
+    top: 50%;
+    left: 50%;
     width: 300vw;
     height: 200px;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='100' viewBox='0 0 400 100'%3E%3Crect width='400' height='100' fill='%23181A26'/%3E%3Crect x='0' y='0' width='400' height='15' fill='%23D9B26A'/%3E%3Crect x='0' y='85' width='400' height='15' fill='%23D9B26A'/%3E%3Crect x='10' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='30' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='50' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='70' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='90' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='110' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='130' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='150' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='170' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='190' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='210' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='230' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='250' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='270' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='290' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='310' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='330' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='350' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='370' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='390' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='10' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='30' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='50' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='70' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='90' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='110' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='130' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='150' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='170' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='190' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='210' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='230' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='250' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='270' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='290' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='310' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='330' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='350' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='370' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='390' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Cline x1='100' y1='15' x2='100' y2='85' stroke='%23D9B26A' stroke-width='2'/%3E%3Cline x1='200' y1='15' x2='200' y2='85' stroke='%23D9B26A' stroke-width='2'/%3E%3Cline x1='300' y1='15' x2='300' y2='85' stroke='%23D9B26A' stroke-width='2'/%3E%3Ctext x='25' y='13' fill='%23D9B26A' font-family='monospace' font-size='8' font-weight='bold'%3E34%3C/text%3E%3Ctext x='125' y='13' fill='%23D9B26A' font-family='monospace' font-size='8' font-weight='bold'%3E35%3C/text%3E%3Ctext x='225' y='13' fill='%23D9B26A' font-family='monospace' font-size='8' font-weight='bold'%3E34A%3C/text%3E%3Ctext x='325' y='13' fill='%23D9B26A' font-family='monospace' font-size='8' font-weight='bold'%3E35%3C/text%3E%3Ctext x='25' y='98' fill='%23D9B26A' font-family='monospace' font-size='8' font-weight='bold'%3E33A%3C/text%3E%3Ctext x='125' y='98' fill='%23D9B26A' font-family='monospace' font-size='8' font-weight='bold'%3E34%3C/text%3E%3Ctext x='225' y='98' fill='%23D9B26A' font-family='monospace' font-size='8' font-weight='bold'%3E35%3C/text%3E%3Ctext x='325' y='98' fill='%23D9B26A' font-family='monospace' font-size='8' font-weight='bold'%3E34%3C/text%3E%3C/svg%3E");
     background-size: 400px 100px;
     background-repeat: repeat-x;
-    
-    transform: translate(-50%, -50%) rotate(70deg); 
-    
-    opacity: 0.1; 
+    transform: translate(-50%, -50%) rotate(-25deg);
+    opacity: 0.15;
     z-index: 0;
     pointer-events: none;
-    box-shadow: 0 0 50px rgba(0,0,0,0.8);
-    
-    /* Animáció: A háttér balra mozog */
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+    animation: scrollFilmStrip1 12s linear infinite;
+}
+
+.bg-filmstrip-2 {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 300vw;
+    height: 200px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='100' viewBox='0 0 400 100'%3E%3Crect width='400' height='100' fill='%23181A26'/%3E%3Crect x='0' y='0' width='400' height='15' fill='%23D9B26A'/%3E%3Crect x='0' y='85' width='400' height='15' fill='%23D9B26A'/%3E%3Crect x='10' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='30' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='50' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='70' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='90' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='110' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='130' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='150' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='170' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='190' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='210' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='230' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='250' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='270' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='290' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='310' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='330' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='350' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='370' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='390' y='3' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='10' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='30' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='50' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='70' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='90' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='110' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='130' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='150' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='170' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='190' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='210' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='230' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='250' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='270' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='290' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='310' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='330' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='350' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='370' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Crect x='390' y='88' width='10' height='9' rx='2' fill='%23181A26'/%3E%3Cline x1='100' y1='15' x2='100' y2='85' stroke='%23D9B26A' stroke-width='2'/%3E%3Cline x1='200' y1='15' x2='200' y2='85' stroke='%23D9B26A' stroke-width='2'/%3E%3Cline x1='300' y1='15' x2='300' y2='85' stroke='%23D9B26A' stroke-width='2'/%3E%3Ctext x='25' y='13' fill='%23D9B26A' font-family='monospace' font-size='8' font-weight='bold'%3E34%3C/text%3E%3Ctext x='125' y='13' fill='%23D9B26A' font-family='monospace' font-size='8' font-weight='bold'%3E35%3C/text%3E%3Ctext x='225' y='13' fill='%23D9B26A' font-family='monospace' font-size='8' font-weight='bold'%3E34A%3C/text%3E%3Ctext x='325' y='13' fill='%23D9B26A' font-family='monospace' font-size='8' font-weight='bold'%3E35%3C/text%3E%3Ctext x='25' y='98' fill='%23D9B26A' font-family='monospace' font-size='8' font-weight='bold'%3E33A%3C/text%3E%3Ctext x='125' y='98' fill='%23D9B26A' font-family='monospace' font-size='8' font-weight='bold'%3E34%3C/text%3E%3Ctext x='225' y='98' fill='%23D9B26A' font-family='monospace' font-size='8' font-weight='bold'%3E35%3C/text%3E%3Ctext x='325' y='98' fill='%23D9B26A' font-family='monospace' font-size='8' font-weight='bold'%3E34%3C/text%3E%3C/svg%3E");
+    background-size: 400px 100px;
+    background-repeat: repeat-x;
+    transform: translate(-50%, -50%) rotate(70deg);
+    opacity: 0.1;
+    z-index: 0;
+    pointer-events: none;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
     animation: scrollFilmStrip2 12s linear infinite;
 }
 
-/* ===== ANIMÁCIÓK ===== */
 @keyframes scrollFilmStrip1 {
-    0% { background-position: 0 0; }
-    100% { background-position: 400px 0; } 
+    0% {
+        background-position: 0 0;
+    }
+
+    100% {
+        background-position: 400px 0;
+    }
 }
 
 @keyframes scrollFilmStrip2 {
-    0% { background-position: 0 0; }
-    100% { background-position: -400px 0; } 
+    0% {
+        background-position: 0 0;
+    }
+
+    100% {
+        background-position: -400px 0;
+    }
 }
 
 /* ===== VISSZA GOMB ===== */
-
 .back-link {
     position: absolute;
     top: 30px;
     left: 30px;
-
     display: flex;
     align-items: center;
     gap: 8px;
-
     color: var(--muted);
     text-decoration: none;
     font-size: 14px;
-
     transition: color 0.25s, transform 0.25s;
     z-index: 10;
 }
@@ -176,38 +187,29 @@ h1, h2, h3, .logo-text {
 }
 
 /* ===== AUTH WRAPPER ===== */
-
 .auth-wrapper {
     position: relative;
     z-index: 1;
-
     width: 100%;
     display: flex;
     justify-content: center;
-
     padding: 40px 20px;
 }
 
 /* ===== AUTH KONTÉNER ===== */
-
 .auth-container {
     width: 100%;
     max-width: 440px;
-
     padding: 40px;
-
-    background: rgba(24, 26, 38, 0.7); /* Kicsit átlátszóbb kártya a szép háttérhez */
+    background: rgba(24, 26, 38, 0.7);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-
     border: 1px solid var(--border);
     border-radius: 20px;
-
-    box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
 }
 
 /* ===== LOGÓ ===== */
-
 .auth-header {
     text-align: center;
     margin-bottom: 30px;
@@ -217,7 +219,6 @@ h1, h2, h3, .logo-text {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-
     color: var(--text);
     text-decoration: none;
 }
@@ -238,7 +239,6 @@ h1, h2, h3, .logo-text {
 }
 
 /* ===== RADIO GOMBOK ===== */
-
 .auth-radio {
     position: absolute;
     width: 1px;
@@ -248,82 +248,58 @@ h1, h2, h3, .logo-text {
 }
 
 /* ===== TAB VÁLTÓ ===== */
-
 .auth-tabs {
     position: relative;
-
     display: flex;
     align-items: center;
-
     width: 100%;
     height: 46px;
-
     margin-bottom: 30px;
-
     border: 1px solid var(--border);
     border-radius: 999px;
-
-    background: rgba(0,0,0,0.2);
+    background: rgba(0, 0, 0, 0.2);
     overflow: hidden;
 }
-
-/* Arany csúszka */
 
 .tab-slider {
     position: absolute;
     top: 0;
     left: 0;
-
     width: 50%;
     height: 100%;
-
     background: var(--gold);
     border-radius: 999px;
-
     z-index: 1;
-
     transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 }
-
-/* ===== TAB SZÖVEGEK ===== */
 
 .auth-tab {
     position: relative;
     z-index: 2;
-
     flex: 1;
     height: 100%;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     padding: 0 10px;
-
     color: var(--muted);
     font-size: 14px;
     font-weight: 500;
-
     cursor: pointer;
-
     user-select: none;
     -webkit-user-select: none;
     -webkit-tap-highlight-color: transparent;
-
     background: transparent !important;
     border: none !important;
     outline: none !important;
     box-shadow: none !important;
-
     transition: color 0.3s ease;
 }
 
-/* Finom hover a füleken */
 .auth-tab:hover {
     color: var(--text);
 }
 
-/* Fókusz és aktív állapotok tiltása */
 .auth-tab:focus,
 .auth-tab:active,
 .auth-tab:focus-visible,
@@ -335,19 +311,16 @@ h1, h2, h3, .logo-text {
     transform: none !important;
 }
 
-/* Aktív tab színe */
-#tab-login:checked ~ .auth-tabs label[for="tab-login"],
-#tab-register:checked ~ .auth-tabs label[for="tab-register"] {
+#tab-login:checked~.auth-tabs label[for="tab-login"],
+#tab-register:checked~.auth-tabs label[for="tab-register"] {
     color: var(--bg);
 }
 
-/* Regisztráció esetén csúszka jobbra */
-#tab-register:checked ~ .auth-tabs .tab-slider {
+#tab-register:checked~.auth-tabs .tab-slider {
     transform: translateX(100%);
 }
 
 /* ===== ŰRLAPOK ===== */
-
 .auth-forms {
     position: relative;
     overflow: hidden;
@@ -363,17 +336,15 @@ h1, h2, h3, .logo-text {
     display: none;
 }
 
-/* Regisztráció megjelenítése */
-#tab-register:checked ~ .auth-forms .form-login {
+#tab-register:checked~.auth-forms .form-login {
     display: none;
 }
 
-#tab-register:checked ~ .auth-forms .form-register {
+#tab-register:checked~.auth-forms .form-register {
     display: flex;
 }
 
 /* ===== INPUT MEZŐK ===== */
-
 .input-group {
     display: flex;
     flex-direction: column;
@@ -382,45 +353,45 @@ h1, h2, h3, .logo-text {
 
 .input-group label {
     color: var(--muted);
-
     font-size: 12px;
     font-weight: 500;
-
     text-transform: uppercase;
     letter-spacing: 1px;
 }
 
 .input-group input {
     width: 100%;
-
     padding: 12px 16px;
-
-    background: rgba(0,0,0,0.2);
+    background: rgba(0, 0, 0, 0.2);
     border: 1px solid var(--border);
     border-radius: 10px;
-
     color: var(--text);
     font-family: 'Inter', sans-serif;
     font-size: 14px;
-
     outline: none;
-
     transition: border-color 0.3s, background 0.3s;
 }
-/* ===== JELSZÓ MEZŐ ÉS SZEM IKON ===== */
 
+.input-group input::placeholder {
+    color: rgba(139, 139, 150, 0.5);
+}
+
+.input-group input:focus {
+    border-color: rgba(217, 178, 106, 0.6);
+    background: rgba(0, 0, 0, 0.4);
+}
+
+/* Jelszó mező */
 .password-wrapper {
     position: relative;
     display: flex;
     align-items: center;
 }
 
-/* A wrapperben lévő inputnak jobb oldalt hagyni kell helyet az ikonnak */
 .password-wrapper input {
-    padding-right: 45px; 
+    padding-right: 45px;
 }
 
-/* A gomb (szem ikon) stílusa */
 .toggle-password {
     position: absolute;
     right: 12px;
@@ -444,19 +415,10 @@ h1, h2, h3, .logo-text {
     width: 20px;
     height: 20px;
 }
-.input-group input::placeholder {
-    color: rgba(139,139,150,0.5);
-}
 
-.input-group input:focus {
-    border-color: rgba(217,178,106,0.6);
-    background: rgba(0,0,0,0.4);
-}
-/* ===== Dátum mező (Naptár ikon és stílus) ===== */
-
-/* A naptár ikon átszínezése aranyra/szürkére */
+/* Dátum mező */
 .input-group input[type="date"]::-webkit-calendar-picker-indicator {
-    filter: invert(1) sepia(1) saturate(5) hue-rotate(5deg); /* Sötét ikon világosra */
+    filter: invert(1) sepia(1) saturate(5) hue-rotate(5deg);
     opacity: 0.6;
     cursor: pointer;
     transition: opacity 0.3s;
@@ -466,19 +428,16 @@ h1, h2, h3, .logo-text {
     opacity: 1;
 }
 
-/* Magának a dátum szövegnek a színe, ha be van állítva */
 .input-group input[type="date"] {
     color: var(--text);
     font-family: 'Inter', sans-serif;
 }
 
-/* Amikor üres (pl. mutatja, hogy éééé.hh.nn), az legyen szürke */
 .input-group input[type="date"]:invalid::-webkit-datetime-edit {
-    color: rgba(139,139,150,0.5);
+    color: rgba(139, 139, 150, 0.5);
 }
 
 /* ===== OPCIÓK ÉS CHECKBOX ===== */
-
 .form-options {
     display: flex;
     justify-content: space-between;
@@ -487,7 +446,6 @@ h1, h2, h3, .logo-text {
     margin-bottom: 8px;
 }
 
-/* Az "Emlékezz rám" rész maradhat a login oldalon */
 .remember-me {
     display: flex;
     align-items: center;
@@ -504,7 +462,6 @@ h1, h2, h3, .logo-text {
     cursor: pointer;
 }
 
-/* --- Feltételek checkbox (csak a négyzet kattintható) --- */
 .terms-checkbox {
     display: flex;
     align-items: flex-start;
@@ -533,7 +490,7 @@ h1, h2, h3, .logo-text {
 .checkmark {
     width: 18px;
     height: 18px;
-    background-color: rgba(0,0,0,0.2);
+    background-color: rgba(0, 0, 0, 0.2);
     border: 1px solid var(--border);
     border-radius: 4px;
     display: inline-block;
@@ -542,10 +499,10 @@ h1, h2, h3, .logo-text {
 }
 
 .checkbox-wrapper:hover .checkmark {
-    border-color: rgba(217,178,106,0.6);
+    border-color: rgba(217, 178, 106, 0.6);
 }
 
-.checkbox-wrapper input:checked ~ .checkmark {
+.checkbox-wrapper input:checked~.checkmark {
     background-color: var(--gold);
     border-color: var(--gold);
 }
@@ -563,7 +520,7 @@ h1, h2, h3, .logo-text {
     transform: rotate(45deg);
 }
 
-.checkbox-wrapper input:checked ~ .checkmark::after {
+.checkbox-wrapper input:checked~.checkmark::after {
     display: block;
 }
 
@@ -597,29 +554,22 @@ h1, h2, h3, .logo-text {
 }
 
 /* ===== ARANY GOMB ===== */
-
 .btn-gold {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
-
     padding: 14px 24px;
     margin-top: 10px;
-
     background: var(--gold);
     color: var(--bg);
-
     border: none;
     border-radius: 999px;
-
     font-family: 'Inter', sans-serif;
     font-size: 15px;
     font-weight: 600;
     letter-spacing: 0.3px;
-
     cursor: pointer;
-
     transition: background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
     outline: none !important;
 }
@@ -630,7 +580,6 @@ h1, h2, h3, .logo-text {
     transition: transform 0.3s ease;
 }
 
-/* Finom hover */
 .btn-gold:hover {
     background: var(--gold-hover);
     color: var(--bg);
@@ -649,66 +598,32 @@ h1, h2, h3, .logo-text {
     width: 100%;
 }
 
-/* ===== RESZPONZÍV ===== */
-
-@media (max-width: 768px) {
-    .auth-wrapper {
-        padding: 30px 20px;
-    }
-    .auth-container {
-        padding: 35px 30px;
-    }
+/* ===== FORM ÜZENETEK ===== */
+.form-message {
+    display: none;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.4;
+    margin-bottom: 12px;
+    text-align: center;
+    border: 1px solid transparent;
 }
 
-@media (max-width: 520px) {
-    .auth-wrapper {
-        padding: 70px 16px 30px 16px;
-    }
-    .auth-container {
-        padding: 30px 20px;
-        border-radius: 16px;
-    }
-    .back-link {
-        top: 20px;
-        left: 20px;
-        font-size: 13px;
-    }
-    .logo-text {
-        font-size: 20px;
-    }
-    .auth-tabs {
-        height: 42px;
-        margin-bottom: 24px;
-    }
-    .auth-tab {
-        font-size: 13px;
-    }
-    .form-options {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
-    }
-    .btn-gold {
-        padding: 12px 20px;
-        font-size: 14px;
-    }
+.form-message.success {
+    display: block;
+    background: rgba(127, 231, 196, 0.1);
+    color: #7FE7C4;
+    border-color: rgba(127, 231, 196, 0.3);
 }
 
-@media (max-width: 360px) {
-    .auth-wrapper {
-        padding: 60px 12px 20px 12px;
-    }
-    .auth-container {
-        padding: 25px 16px;
-    }
-    .auth-tab {
-        font-size: 12px;
-        padding: 0 4px;
-    }
-    .input-group input {
-        padding: 10px 12px;
-    }
+.form-message.error {
+    display: block;
+    background: rgba(255, 92, 138, 0.1);
+    color: #FF5C8A;
+    border-color: rgba(255, 92, 138, 0.3);
 }
+
 /* ===== JELSZÓ ERŐSSÉG JELZŐ ===== */
 .password-strength {
     width: 100%;
@@ -725,9 +640,20 @@ h1, h2, h3, .logo-text {
     transition: width 0.3s ease, background-color 0.3s ease;
 }
 
-.strength-bar.weak { width: 33.33%; background-color: #FF5C8A; } /* Piros */
-.strength-bar.medium { width: 66.66%; background-color: #FFD966; } /* Sárga */
-.strength-bar.strong { width: 100%; background-color: #7FE7C4; } /* Zöld */
+.strength-bar.weak {
+    width: 33.33%;
+    background-color: #FF5C8A;
+}
+
+.strength-bar.medium {
+    width: 66.66%;
+    background-color: #FFD966;
+}
+
+.strength-bar.strong {
+    width: 100%;
+    background-color: #7FE7C4;
+}
 
 .password-hint {
     font-size: 11px;
@@ -736,4 +662,174 @@ h1, h2, h3, .logo-text {
     line-height: 1.4;
     transition: color 0.3s;
 }
-.password-hint.valid { color: #7FE7C4; }
+
+.password-hint.valid {
+    color: #7FE7C4;
+}
+
+/* ===== MODAL (FELUGRÓ ABLAK) ===== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+}
+
+.modal-content {
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    width: 90%;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+}
+
+.modal-overlay.active .modal-content {
+    transform: translateY(0);
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 28px;
+    cursor: pointer;
+    z-index: 10;
+    transition: color 0.2s;
+}
+
+.modal-close:hover {
+    color: var(--gold);
+}
+
+/* ===== RESZPONZÍV ===== */
+@media (max-width: 768px) {
+    .auth-wrapper {
+        padding: 30px 20px;
+    }
+
+    .auth-container {
+        padding: 35px 30px;
+    }
+}
+
+@media (max-width: 520px) {
+    .auth-wrapper {
+        padding: 70px 16px 30px 16px;
+    }
+
+    .auth-container {
+        padding: 30px 20px;
+        border-radius: 16px;
+    }
+
+    .back-link {
+        top: 20px;
+        left: 20px;
+        font-size: 13px;
+    }
+
+    .logo-text {
+        font-size: 20px;
+    }
+
+    .auth-tabs {
+        height: 42px;
+        margin-bottom: 24px;
+    }
+
+    .auth-tab {
+        font-size: 13px;
+    }
+
+    .form-options {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .btn-gold {
+        padding: 12px 20px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 360px) {
+    .auth-wrapper {
+        padding: 60px 12px 20px 12px;
+    }
+
+    .auth-container {
+        padding: 25px 16px;
+    }
+
+    .auth-tab {
+        font-size: 12px;
+        padding: 0 4px;
+    }
+
+    .input-group input {
+        padding: 10px 12px;
+    }
+}
+/* ===== ELFELEJTETT JELSZÓ - MÁSOLÁS DOBOZ ===== */
+.password-display-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid var(--gold);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+}
+
+#generated-password-text {
+    font-family: monospace;
+    font-size: 18px;
+    color: var(--gold);
+    letter-spacing: 1px;
+    user-select: all; /* Ha rákattintasz, az egész jelszót kijelöli */
+}
+
+.copy-btn {
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    transition: color 0.2s, transform 0.2s;
+    display: flex;
+    align-items: center;
+}
+
+.copy-btn:hover {
+    color: var(--gold);
+    transform: scale(1.1);
+}
+
+.copy-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+.copy-btn.copied {
+    color: #7FE7C4; /* Zöld szín a sikeres másolás után */
+}
