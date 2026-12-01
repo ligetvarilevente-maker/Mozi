@@ -157,59 +157,52 @@ app.post('/api/login', async (req, res) => {
     }
 });
 
-// ===== PROFIL FRISSÍTÉSE VÉGPONT =====
-app.put('/api/update-profile', async (req, res) => {
+// ===== PROFIL FRISSÍTÉSE VÉGPONT (PATCH - Részleges módosítás) =====
+app.patch('/api/update-profile', async (req, res) => {
     try {
         const { id, nev, telszam, szuletesi_datum, jelszo } = req.body;
 
-        // 1. Ellenőrizzük, hogy megkaptuk-e az ID-t
         if (!id) {
             return res.status(400).json({ success: false, error: 'Hiányzó felhasználó azonosító!' });
         }
 
-        // 2. Ha van új jelszó, akkor azzal frissítünk, ha nincs, akkor csak a többi adattal
-        let query;
-        let values;
+        // 1. Lekérdezzük a jelenlegi adatokat
+        const [rows] = await pool.query('SELECT * FROM regisztracio WHERE id = ?', [id]);
+        if (rows.length === 0) {
+            return res.status(404).json({ success: false, error: 'Felhasználó nem található!' });
+        }
+        const currentUser = rows[0];
 
+        // 2. Eldöntjük, melyik mezőt frissítjük (ha undefined, akkor a régit tartjuk meg)
+        const ujNev = nev !== undefined && nev.trim() !== '' ? nev : currentUser.nev;
+        const ujTel = telszam !== undefined ? telszam : currentUser.telszam;
+        const ujDatum = szuletesi_datum !== undefined && szuletesi_datum !== '' ? szuletesi_datum : currentUser.szuletesi_datum;
+        
+        // Jelszó: csak akkor cseréljük, ha nem üres
+        let ujJelszo = currentUser.jelszo;
         if (jelszo && jelszo.trim() !== '') {
-            query = 'UPDATE regisztracio SET nev = ?, telszam = ?, szuletesi_datum = ?, jelszo = ? WHERE id = ?';
-            values = [nev, telszam, szuletesi_datum, jelszo, id];
-        } else {
-            query = 'UPDATE regisztracio SET nev = ?, telszam = ?, szuletesi_datum = ? WHERE id = ?';
-            values = [nev, telszam, szuletesi_datum, id];
+            ujJelszo = jelszo; 
         }
 
         // 3. Lefuttatjuk a frissítést
-        const [result] = await pool.query(query, values);
+        await pool.query(
+            'UPDATE regisztracio SET nev = ?, telszam = ?, szuletesi_datum = ?, jelszo = ? WHERE id = ?',
+            [ujNev, ujTel, ujDatum, ujJelszo, id]
+        );
 
-        if (result.affectedRows === 0) {
-            return res.status(404).json({ success: false, error: 'Felhasználó nem található!' });
-        }
-
-        // 4. Visszaadjuk a választ (a frontend ebből tudja, hogy sikeres volt)
+        // 4. Visszaadjuk a választ
         res.status(200).json({ 
             success: true, 
             message: 'Profil sikeresen frissítve!',
-            user: { id, nev, telszam, szuletesi_datum }
+            user: { id, nev: ujNev, telszam: ujTel, szuletesi_datum: ujDatum }
         });
 
     } catch (err) {
-        log(500, 'PUT', '/api/update-profile', err.message);
+        log(500, 'PATCH', '/api/update-profile', err.message);
         res.status(500).json({ success: false, error: err.message });
     }
 });
 
-// ===== ÖSSZES FELHASZNÁLÓ LEKÉRDEZÉSE (opcionális) =====
-app.get('/api/users', async (req, res) => {
-    try {
-        const [rows] = await pool.query('SELECT id, nev, emailcim, telszam, szuletesi_datum, regisztralt_datum FROM regisztracio');
-        writeToJsonFile('GET_ALL_USERS', rows);
-        res.status(200).json({ success: true, data: rows });
-    } catch (err) {
-        log(500, 'GET', '/api/users', err.message);
-        res.status(500).json({ success: false, error: err.message });
-    }
-});
 
 // 404 kezelés
 app.use((req, res) => {
