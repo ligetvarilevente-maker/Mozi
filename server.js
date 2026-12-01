@@ -202,6 +202,41 @@ app.patch('/api/update-profile', async (req, res) => {
         res.status(500).json({ success: false, error: err.message });
     }
 });
+// ===== ELFELEJTETT JELSZÓ VÉGPONT =====
+app.post('/api/forgot-password', async (req, res) => {
+    try {
+        const { emailcim } = req.body;
+
+        if (!emailcim) {
+            return res.status(400).json({ success: false, error: 'Az email cím megadása kötelező!' });
+        }
+
+        // 1. Megkeressük a felhasználót
+        const [rows] = await pool.query('SELECT id FROM regisztracio WHERE emailcim = ?', [emailcim]);
+        if (rows.length === 0) {
+            return res.status(404).json({ success: false, error: 'Ezzel az email címmel nem található felhasználó!' });
+        }
+
+        const userId = rows[0].id;
+
+        // 2. Generálunk egy random 8 karakteres jelszót
+        const ujJelszo = Math.random().toString(36).slice(-8);
+
+        // 3. Frissítjük az adatbázist az új jelszóval
+        await pool.query('UPDATE regisztracio SET jelszo = ? WHERE id = ?', [ujJelszo, userId]);
+
+        // 4. Visszaküldjük az új jelszót a válaszban (mivel nincs email küldés)
+        res.status(200).json({ 
+            success: true, 
+            message: 'Sikeres jelszócsere!',
+            ujJelszo: ujJelszo
+        });
+
+    } catch (err) {
+        log(500, 'POST', '/api/forgot-password', err.message);
+        res.status(500).json({ success: false, error: err.message });
+    }
+});
 
 
 // 404 kezelés
