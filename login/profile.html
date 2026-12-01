@@ -189,7 +189,7 @@
           eyeIcon.style.opacity = '1';
         }
       };
-      // 6. Űrlap beküldése (Módosítások mentése)
+            // 6. Űrlap beküldése (Módosítások mentése PATCH-csel)
       document.getElementById('profileForm').addEventListener('submit', async function(e) {
         e.preventDefault();
         
@@ -197,18 +197,18 @@
         msgBox.className = 'form-message';
         msgBox.textContent = '';
 
+        // Csak azt küldjük el, amit a felhasználó ténylegesen módosított/kitöltött
         const nev = document.getElementById('prof-name').value;
         const tel = document.getElementById('prof-tel').value;
         const birth = document.getElementById('prof-birth').value;
         const pass = document.getElementById('prof-password').value;
 
-        // A felhasználó ID-ja a localStorage-ból
         const userId = user.id;
 
         try {
-          // Adatok küldése a szervernek
+          // PATCH kérés küldése
           const response = await fetch('/api/update-profile', {
-            method: 'PUT',
+            method: 'PATCH', // FIGYELEM: PATCH, nem PUT!
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               id: userId,
@@ -223,23 +223,22 @@
 
           if (result.success) {
             // Frissítjük a helyi tárolót, hogy a menüben is látszódjon az új név
-            user.nev = nev;
-            user.telszam = tel;
-            user.szuletesi_datum = birth;
+            user.nev = result.user.nev;
+            user.telszam = result.user.telszam;
+            user.szuletesi_datum = result.user.szuletesi_datum;
             localStorage.setItem('bejelentkezettUser', JSON.stringify(user));
             
             // Frissítjük a bal oldali menüt
-            document.getElementById('sidebar-name').textContent = nev;
+            document.getElementById('sidebar-name').textContent = result.user.nev;
 
             // Sikeres üzenet
             msgBox.textContent = 'Adatok sikeresen mentve!';
             msgBox.classList.add('success');
 
-            // Kitöröljük a jelszó mezőt (biztonság kedvéért)
+            // Kitöröljük a jelszó mezőt
             document.getElementById('prof-password').value = '';
 
           } else {
-            // Hibaüzenet
             msgBox.textContent = 'Hiba: ' + result.error;
             msgBox.classList.add('error');
           }
