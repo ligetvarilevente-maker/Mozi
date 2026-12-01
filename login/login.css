@@ -28,6 +28,7 @@ body {
     justify-content: center;
     position: relative;
     overflow-x: hidden;
+    transition: background 0.3s, color 0.3s;
 }
 
 h1,
@@ -186,6 +187,42 @@ h3,
     transform: translateX(-4px);
 }
 
+/* ===== TÉMA VÁLTÓ GOMB ===== */
+.theme-toggle {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 100;
+}
+
+.navbar .theme-toggle {
+    position: relative;
+    top: 0;
+    right: 0;
+}
+
+.theme-toggle:hover {
+    color: var(--gold);
+    border-color: var(--gold);
+    background: rgba(217, 178, 106, 0.1);
+}
+
+.theme-toggle svg {
+    width: 20px;
+    height: 20px;
+}
+
 /* ===== AUTH WRAPPER ===== */
 .auth-wrapper {
     position: relative;
@@ -207,6 +244,7 @@ h3,
     border: 1px solid var(--border);
     border-radius: 20px;
     box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+    transition: background 0.3s, box-shadow 0.3s;
 }
 
 /* ===== LOGÓ ===== */
@@ -259,6 +297,7 @@ h3,
     border-radius: 999px;
     background: rgba(0, 0, 0, 0.2);
     overflow: hidden;
+    transition: background 0.3s;
 }
 
 .tab-slider {
@@ -696,7 +735,7 @@ h3,
     position: relative;
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
     transform: translateY(20px);
-    transition: transform 0.3s ease;
+    transition: transform 0.3s ease, background 0.3s;
 }
 
 .modal-overlay.active .modal-content {
@@ -720,6 +759,117 @@ h3,
     color: var(--gold);
 }
 
+/* ===== ELFELEJTETT JELSZÓ - MÁSOLÁS DOBOZ ===== */
+.password-display-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--gold);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+}
+
+#generated-password-text {
+    font-family: monospace;
+    font-size: 18px;
+    color: var(--gold);
+    letter-spacing: 1px;
+    user-select: all;
+}
+
+.copy-btn {
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    transition: color 0.2s, transform 0.2s;
+    display: flex;
+    align-items: center;
+}
+
+.copy-btn:hover {
+    color: var(--gold);
+    transform: scale(1.1);
+}
+
+.copy-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+.copy-btn.copied {
+    color: #7FE7C4;
+}
+
+/* ===== VILÁGOS MÓD SZÍNEI ===== */
+body.light-mode {
+    --bg: #F2F0EA;
+    --bg-2: #F9F8F6;
+    --card: #FFFFFF;
+    --text: #2C2A28;
+    --muted: #6B6864;
+    --border: rgba(0, 0, 0, 0.08);
+}
+
+body.light-mode .bg-grid {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+}
+
+body.light-mode .bg-glow-gold {
+    background: radial-gradient(circle, rgba(217, 178, 106, 0.25), transparent 70%);
+}
+
+body.light-mode .bg-glow-wine {
+    background: radial-gradient(circle, rgba(107, 46, 58, 0.1), transparent 70%);
+}
+
+body.light-mode .auth-container,
+body.light-mode .profile-container {
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.08);
+}
+
+body.light-mode .input-group input {
+    background: rgba(0, 0, 0, 0.02);
+    color: var(--text);
+}
+
+body.light-mode .input-group input:focus {
+    background: #FFF;
+    box-shadow: 0 0 0 3px rgba(217, 178, 106, 0.2);
+}
+
+body.light-mode .auth-tabs {
+    background: rgba(0, 0, 0, 0.04);
+}
+
+body.light-mode .modal-content {
+    background: var(--card);
+}
+
+body.light-mode .password-display-box {
+    background: rgba(0, 0, 0, 0.04);
+}
+
+/* ===== FILMTEKERcsek világos módban ===== */
+body.light-mode .bg-filmstrip-1 {
+    opacity: 0.3;
+    box-shadow: 0 10px 40px rgba(217, 178, 106, 0.15);
+    filter: sepia(0.4) saturate(1.5) brightness(0.85);
+}
+
+body.light-mode .bg-filmstrip-2 {
+    opacity: 0.25;
+    box-shadow: 0 10px 40px rgba(107, 46, 58, 0.1);
+    filter: sepia(0.4) saturate(1.5) brightness(0.85);
+}
+/* ÚJ: A jelszó erősség csík háttere világos módban */
+body.light-mode .password-strength {
+    background: rgba(0, 0, 0, 0.3); /* Halvány szürke a fehér helyett */
+
+}
 /* ===== RESZPONZÍV ===== */
 @media (max-width: 768px) {
     .auth-wrapper {
@@ -745,6 +895,15 @@ h3,
         top: 20px;
         left: 20px;
         font-size: 13px;
+    }
+
+    .theme-toggle {
+        top: 20px;
+        right: 20px;
+    }
+
+    .navbar .theme-toggle {
+        margin-right: 0;
     }
 
     .logo-text {
@@ -789,47 +948,4 @@ h3,
     .input-group input {
         padding: 10px 12px;
     }
-}
-/* ===== ELFELEJTETT JELSZÓ - MÁSOLÁS DOBOZ ===== */
-.password-display-box {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: rgba(0,0,0,0.3);
-    border: 1px solid var(--gold);
-    border-radius: 10px;
-    padding: 12px 16px;
-    margin-bottom: 10px;
-}
-
-#generated-password-text {
-    font-family: monospace;
-    font-size: 18px;
-    color: var(--gold);
-    letter-spacing: 1px;
-    user-select: all; /* Ha rákattintasz, az egész jelszót kijelöli */
-}
-
-.copy-btn {
-    background: none;
-    border: none;
-    color: var(--muted);
-    cursor: pointer;
-    transition: color 0.2s, transform 0.2s;
-    display: flex;
-    align-items: center;
-}
-
-.copy-btn:hover {
-    color: var(--gold);
-    transform: scale(1.1);
-}
-
-.copy-btn svg {
-    width: 20px;
-    height: 20px;
-}
-
-.copy-btn.copied {
-    color: #7FE7C4; /* Zöld szín a sikeres másolás után */
 }
