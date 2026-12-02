@@ -454,6 +454,10 @@ h3,
     width: 20px;
     height: 20px;
 }
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+    display: none;
+}
 
 /* Dátum mező */
 .input-group input[type="date"]::-webkit-calendar-picker-indicator {
