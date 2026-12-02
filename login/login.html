@@ -247,39 +247,70 @@
       }
     });
 
-    // 4. JELSZÓ ERŐSSÉG ELLENŐRZÉS
-    const regPasswordInput = document.getElementById('reg-password');
-    const strengthBar = document.getElementById('strength-bar');
-    const passwordHint = document.getElementById('password-hint');
-    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+    
+// 4. JELSZÓ ERŐSSÉG ELLENŐRZÉS
+const regPasswordInput = document.getElementById('reg-password');
+const strengthBar = document.getElementById('strength-bar');
+const passwordHint = document.getElementById('password-hint');
 
-    if (regPasswordInput) {
-      regPasswordInput.addEventListener('input', function() {
-        const val = this.value;
-        let strength = 0;
+const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/;
 
-        if (val.length >= 8) strength++;
-        if (/[a-z]/.test(val) && /[A-Z]/.test(val)) strength++;
-        if (/\d/.test(val)) strength++;
-        if (/[@$!%*?&]/.test(val)) strength++;
+function updatePasswordStrength() {
+    if (!regPasswordInput || !strengthBar || !passwordHint) return;
 
-        strengthBar.className = 'strength-bar';
-        
-        if (val.length === 0) {
-          strengthBar.style.width = '0%';
-          passwordHint.className = 'password-hint';
-        } else if (strength <= 2) {
-          strengthBar.classList.add('weak');
-          passwordHint.className = 'password-hint';
-        } else if (strength === 3) {
-          strengthBar.classList.add('medium');
-          passwordHint.className = 'password-hint';
-        } else if (strength === 4 && passwordRegex.test(val)) {
-          strengthBar.classList.add('strong');
-          passwordHint.className = 'password-hint valid';
-        }
-      });
+    const val = regPasswordInput.value;
+
+    // Feltételek ellenőrzése
+    const hasLength = val.length >= 8;
+    const hasLowerAndUpper = /[a-z]/.test(val) && /[A-Z]/.test(val);
+    const hasNumber = /\d/.test(val);
+    const hasSpecial = /[@$!%*?&]/.test(val);
+
+    let strength = 0;
+
+    if (hasLength) strength++;
+    if (hasLowerAndUpper) strength++;
+    if (hasNumber) strength++;
+    if (hasSpecial) strength++;
+
+    // Korábbi állapot teljes törlése
+    strengthBar.className = 'strength-bar';
+    strengthBar.style.width = '';
+
+    passwordHint.className = 'password-hint';
+
+    // Üres mező
+    if (val.length === 0) {
+        return;
     }
+
+    // Gyenge jelszó
+    if (strength <= 2) {
+        strengthBar.classList.add('weak');
+    }
+    // Közepes jelszó
+    else if (strength === 3) {
+        strengthBar.classList.add('medium');
+    }
+    // Erős jelszó
+    else if (strength === 4 && passwordRegex.test(val)) {
+        strengthBar.classList.add('strong');
+        passwordHint.classList.add('valid');
+    }
+}
+
+// Gépelés figyelése
+if (regPasswordInput) {
+    regPasswordInput.addEventListener('input', updatePasswordStrength);
+    regPasswordInput.addEventListener('change', updatePasswordStrength);
+
+    // Kezdeti állapot ellenőrzése
+    updatePasswordStrength();
+}
+
+// Böngészőből történő visszatéréskor frissítés
+window.addEventListener('pageshow', updatePasswordStrength);
+
 
     // 5. Regisztráció beküldése
     document.getElementById('registerForm').addEventListener('submit', async function (e) {
