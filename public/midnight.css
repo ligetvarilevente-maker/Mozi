@@ -713,3 +713,242 @@ h1, h2, h3 {
   .modal-left h2 { font-size: 2rem; }
   .modal-right { padding: 30px 20px; }
 }
+
+/* ===== BUFFET OLDAL ===== */
+
+.buffet-page {
+  position: relative;
+  z-index: 1;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 32px 100px;
+}
+
+.buffet-hero {
+  padding: 100px 0 65px;
+  max-width: 750px;
+}
+
+.buffet-kicker,
+.buffet-heading span {
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.buffet-hero h1 {
+  font-size: clamp(2.8rem, 5vw, 4.5rem);
+  line-height: 1.08;
+  margin: 20px 0;
+}
+
+.buffet-hero > p:last-child {
+  color: var(--muted);
+  font-size: 16px;
+  max-width: 480px;
+}
+
+/* Kategória navigáció */
+
+.buffet-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 20px 0;
+  margin-bottom: 45px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.buffet-categories a {
+  text-decoration: none;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  background: rgba(20,21,27,.7);
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  transition: .3s ease;
+}
+
+.buffet-categories a:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+  background: rgba(217,178,106,.07);
+}
+
+/* Kategória szekciók */
+
+.buffet-section {
+  margin-bottom: 75px;
+  scroll-margin-top: 110px;
+}
+
+.buffet-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 28px;
+}
+
+.buffet-heading h2 {
+  font-size: 2.1rem;
+  margin-top: 8px;
+}
+
+.buffet-heading > p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Kártyarács */
+
+.buffet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+  gap: 22px;
+}
+
+/* Termékkártya */
+
+.buffet-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #191a22, #111218);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 26px;
+  min-height: 260px;
+  transition: transform .35s ease,
+              border-color .35s ease,
+              box-shadow .35s ease;
+}
+
+.buffet-card::before {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  top: -100px;
+  right: -80px;
+  background: radial-gradient(
+    circle,
+    rgba(217,178,106,.16),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity .35s;
+  pointer-events: none;
+}
+
+.buffet-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(217,178,106,.55);
+  box-shadow: 0 18px 40px rgba(0,0,0,.35);
+}
+
+.buffet-card:hover::before {
+  opacity: 1;
+}
+
+.buffet-icon {
+  font-size: 43px;
+  margin-bottom: 17px;
+  filter: drop-shadow(0 5px 10px rgba(217,178,106,.12));
+}
+
+.buffet-tag {
+  display: inline-block;
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 2px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.buffet-card h3 {
+  font-size: 21px;
+  margin-bottom: 7px;
+}
+
+.buffet-card > p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+/* Méret és ár */
+
+.buffet-prices {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid var(--border);
+}
+
+.buffet-prices div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+
+.buffet-prices span {
+  color: var(--muted);
+}
+
+.buffet-prices strong {
+  color: var(--gold);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* Mobilnézet */
+
+@media (max-width: 820px) {
+  .buffet-page {
+    padding: 0 22px 70px;
+  }
+
+  .buffet-hero {
+    padding: 70px 0 50px;
+  }
+
+  .buffet-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .buffet-card {
+    padding: 19px;
+  }
+}
+
+@media (max-width: 520px) {
+  .buffet-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .buffet-hero h1 {
+    font-size: 2.5rem;
+  }
+
+  .buffet-heading h2 {
+    font-size: 1.7rem;
+  }
+
+  .buffet-categories {
+    gap: 8px;
+  }
+
+  .buffet-categories a {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+}
+
+
