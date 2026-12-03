@@ -163,9 +163,16 @@
       document.getElementById('prof-name').value = user.nev;
       document.getElementById('prof-email').value = user.emailcim;
       // Ha a szerver küldte ezeket a bejelentkezéskor (a login.js-ben beállítható), akkor itt megjelennek:
-       document.getElementById('prof-tel').value = user.telszam || '';
-       document.getElementById('prof-birth').value = user.szuletesi_datum || '';
-
+      document.getElementById('prof-tel').value = user.telszam || '';
+      
+      // Dátum formázása: levágjuk az időpontot (ha van), hogy csak az ÉÉÉÉ-HH-NN maradjon
+      if (user.szuletesi_datum) {
+          // Az ISO stringből (pl. "2000-01-01T00:00:00.000Z") kivesszük az első 10 karaktert
+          const formattedDate = user.szuletesi_datum.split('T')[0];
+          document.getElementById('prof-birth').value = formattedDate;
+      } else {
+          document.getElementById('prof-birth').value = '';
+      }
       // 3. Fül váltás (Beállítások / Jegyeim)
       const navBtns = document.querySelectorAll('.nav-btn[data-target]');
       const sections = document.querySelectorAll('.content-section');
