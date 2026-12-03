@@ -1,13 +1,28 @@
 <!DOCTYPE html>
 <html lang="hu">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Büfé</title>
-    <link rel="stylesheet" href="midnight.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Büfé - Midnight Cinema</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="bufe.css" />
 </head>
+
 <body>
-    <header class="navbar">
+
+  <!-- Globális háttér rétegek -->
+  <div class="bg-layer bg-grid" aria-hidden="true"></div>
+  <div class="bg-layer bg-glow bg-glow-gold" aria-hidden="true"></div>
+  <div class="bg-layer bg-glow bg-glow-wine" aria-hidden="true"></div>
+  <div class="bg-layer bg-grain" aria-hidden="true"></div>
+  <div class="bg-layer bg-filmstrip-1" aria-hidden="true"></div>
+  <div class="bg-layer bg-filmstrip-2" aria-hidden="true"></div>
+
+  <!-- Navbar (egyszerűsített) -->
+  <header class="navbar">
     <div class="navbar-topline"></div>
     <div class="nav-inner">
       <a href="midnight.html" class="logo">
@@ -18,228 +33,205 @@
         <span class="logo-text">Midnight<span>Cinema</span></span>
       </a>
       
-      <nav class="nav-links">
-        <a href="midnight.html" >Kezdőlap</a>
-        <a href="#" >Filmek</a>
-        <a href="#" >Mozik</a>
+     <nav class="nav-links">
+        <a href="midnight.html">Kezdőlap</a>
+        <a href="#">Filmek</a>
+        <a href="#">Mozik</a>
         <a href="bufe.html" class="active">Büfé</a>
       </nav>
 
       <div class="nav-actions">
-        <!-- Kereső -->
-        <div class="auth-pill search-pill left-expand" aria-label="Keresés">
-          <input type="text" class="search-input" placeholder="Keresés..." />
-          <span class="auth-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="7" />
-              <path d="m20 20-3.5-3.5" />
-            </svg>
-          </span>
-        </div>
-
-        <!-- Vendég gombok (bejelentkezés / regisztráció) -->
-        <div id="guest-buttons" style="display: flex; gap: 14px;">
-          <a href="login.html" class="auth-pill left-expand" aria-label="Bejelentkezés">
-            <span class="auth-text">Bejelentkezés</span>
-            <span class="auth-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
-                <path d="M10 17l5-5-5-5" />
-                <path d="M15 12H3" />
-              </svg>
-            </span>
-          </a>
-
-          <a href="login.html?tab=register" class="auth-pill left-expand" aria-label="Regisztráció">
-            <span class="auth-text">Regisztráció</span>
-            <span class="auth-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                <circle cx="9" cy="7" r="4" />
-                <path d="M19 8v6M22 11h-6" />
-              </svg>
-            </span>
-          </a>
-        </div>
-
-        <!-- Bejelentkezett felhasználó profilja (alapból rejtve) -->
-        <div id="user-profile" style="display: none; align-items: center; gap: 14px;">
-          <!-- Profil ikon kapszula (JAVÍTVA: profile.html) -->
-          <a href="profile.html" class="auth-pill left-expand" aria-label="Profil">
-            <span class="auth-text">Profilom</span>
-            <span class="auth-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                <circle cx="12" cy="7" r="4" />
-              </svg>
-            </span>
-          </a>
-          
-          <!-- Kijelentkezés gomb kapszula -->
-          <button id="logout-btn" class="auth-pill left-expand" aria-label="Kijelentkezés">
-            <span class="auth-text">Kilépés</span>
-            <span class="auth-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
-                <polyline points="16 17 21 12 16 7"/>
-                <line x1="21" y1="12" x2="9" y2="12"/>
-              </svg>
-            </span>
-          </button>
-        </div>
+        <a href="midnight.html" class="btn-back">Vissza a főoldalra</a>
       </div>
     </div>
   </header>
-  
-<main class="buffet-page">
 
-  <section class="buffet-hero">
-    <p class="buffet-kicker">MIDNIGHT CINEMA · BÜFÉ</p>
-    <h1>A film mellé<br>valami finomat?</h1>
-    <p>Válaszd ki kedvenc mozis nassolnivalódat és italodat!</p>
-  </section>
+  <!-- TARTALOM -->
+  <main class="bufe-wrapper">
+    
+    <div class="bufe-header">
+      <h1>Válassz a büféből</h1>
+      <p>Tedd teljessé a moziélményt! Kérj egy finom popcornt, nachost és egy hűsítő italt a film mellé.</p>
+    </div>
 
-  <nav class="buffet-categories">
-    <a href="#popcorn">🍿 Popcorn</a>
-    <a href="#nachos">🧀 Nachos</a>
-    <a href="#italok">🥤 Italok</a>
-    <a href="#szoszok">🥣 Szószok</a>
-    <a href="#jegkasa">🧊 Jégkása</a>
-    <a href="#filmfalat">🍬 Film Falat</a>
-  </nav>
+    <!-- Fülek: Termékek / Menük -->
+    <div class="bufe-tabs">
+      <button class="tab-btn active" data-target="termekek">Termékek</button>
+      <button class="tab-btn" data-target="menuk">Menük / Kombók</button>
+    </div>
 
-  <section class="buffet-section" id="popcorn">
-    <div class="buffet-heading">
-      <div>
-        <span>MOZIS KLASSZIKUS</span>
-        <h2>🍿 Popcorn</h2>
+    <!-- TERMÉKEK SZEKCIÓ -->
+    <section id="termekek-section" class="bufe-section active">
+      
+      <!-- Kategória szűrők -->
+      <div class="category-filters">
+        <button class="filter-btn active" data-filter="all">Összes</button>
+        <button class="filter-btn" data-filter="sos">Sós (Popcorn, Nachos)</button>
+        <button class="filter-btn" data-filter="ital">Italok</button>
+        <button class="filter-btn" data-filter="szosz">Szószok</button>
+        <button class="filter-btn" data-filter="edes">Édes (Jégkása, Falat)</button>
       </div>
-      <p>Ropogós kedvencek</p>
-    </div>
 
-    <div class="buffet-grid">
-
-      <article class="buffet-card">
-        <div class="buffet-icon">🍿</div>
-        <span class="buffet-tag">KLASSZIKUS</span>
-        <h3>Sós popcorn</h3>
-        <p>Az igazi mozis élmény.</p>
-        <div class="buffet-prices">
-          <div><span>Kicsi</span><strong>700 Ft</strong></div>
-          <div><span>Közepes</span><strong>1 000 Ft</strong></div>
-          <div><span>Nagy</span><strong>1 300 Ft</strong></div>
+      <!-- Termékek rácsa -->
+      <div class="bufe-grid" id="termekek-grid">
+        
+        <!-- Itt lesznek a termékek JS-sel betöltve -->
+        <div class="product-card" data-category="sos">
+          <div class="product-icon">🍿</div>
+          <h3>Popcorn</h3>
+          <p class="product-type">Sós, Baconos, Sajtos</p>
+          <div class="product-sizes">
+            <span class="size-badge">Kicsi</span> 700 Ft <br>
+            <span class="size-badge">Közepes</span> 1000 Ft <br>
+            <span class="size-badge">Nagy</span> 1300 Ft
+          </div>
         </div>
-      </article>
 
-      <article class="buffet-card">
-        <div class="buffet-icon">🍿</div>
-        <span class="buffet-tag">KÜLÖNLEGES</span>
-        <h3>Baconos popcorn</h3>
-        <p>Intenzív, karakteres íz.</p>
-        <div class="buffet-prices">
-          <div><span>Kicsi</span><strong>800 Ft</strong></div>
-          <div><span>Közepes</span><strong>1 100 Ft</strong></div>
-          <div><span>Nagy</span><strong>1 400 Ft</strong></div>
+        <div class="product-card" data-category="sos">
+          <div class="product-icon">🧀</div>
+          <h3>Nachos</h3>
+          <p class="product-type">Sós, Baconos, Sajtos</p>
+          <div class="product-sizes">
+            <span class="size-badge">Kicsi</span> 900 Ft <br>
+            <span class="size-badge">Közepes</span> 1200 Ft <br>
+            <span class="size-badge">Nagy</span> 1500 Ft
+          </div>
         </div>
-      </article>
 
-      <article class="buffet-card">
-        <div class="buffet-icon">🍿</div>
-        <span class="buffet-tag">KEDVENC</span>
-        <h3>Sajtos popcorn</h3>
-        <p>Finom sajtos ízvilág.</p>
-        <div class="buffet-prices">
-          <div><span>Kicsi</span><strong>800 Ft</strong></div>
-          <div><span>Közepes</span><strong>1 100 Ft</strong></div>
-          <div><span>Nagy</span><strong>1 400 Ft</strong></div>
+        <div class="product-card" data-category="ital">
+          <div class="product-icon">🥤</div>
+          <h3>Italok</h3>
+          <p class="product-type">Kóla, Limonádé, Szóda, Friss</p>
+          <div class="product-sizes">
+            <span class="size-badge">Kicsi</span> 500 Ft <br>
+            <span class="size-badge">Közepes</span> 700 Ft <br>
+            <span class="size-badge">Nagy</span> 900 Ft
+          </div>
         </div>
-      </article>
 
-    </div>
-  </section>
+        <div class="product-card" data-category="szosz">
+          <div class="product-icon">🥣</div>
+          <h3>Szószok</h3>
+          <p class="product-type">Sajtos, Salsa</p>
+          <div class="product-sizes">
+            <span class="size-badge">Kicsi</span> 300 Ft <br>
+            <span class="size-badge">Nagy</span> 500 Ft
+          </div>
+        </div>
 
-  <section class="buffet-section" id="nachos">
-    <div class="buffet-heading">
-      <div>
-        <span>ROPOGÓS FINOMSÁGOK</span>
-        <h2>🧀 Nachos</h2>
+        <div class="product-card" data-category="edes">
+          <div class="product-icon">🍧</div>
+          <h3>Jégkása</h3>
+          <p class="product-type">Cseresznyés, Szőlős</p>
+          <div class="product-sizes">
+            <span class="size-badge">Kicsi</span> 500 Ft <br>
+            <span class="size-badge">Nagy</span> 700 Ft
+          </div>
+        </div>
+
+        <div class="product-card" data-category="edes">
+          <div class="product-icon">🍪</div>
+          <h3>Film Falat</h3>
+          <p class="product-type">Cseresznyés, Kekszes, Csokis</p>
+          <div class="product-sizes">
+            <span class="size-badge">Kicsi</span> 400 Ft <br>
+            <span class="size-badge">Nagy</span> 600 Ft
+          </div>
+        </div>
+
       </div>
-    </div>
-    <div class="buffet-grid">
-      <article class="buffet-card">
-        <div class="buffet-icon">🧀</div>
-        <h3>Sós nachos</h3>
-        <div class="buffet-prices">
-          <div><span>Kicsi</span><strong>900 Ft</strong></div>
-          <div><span>Közepes</span><strong>1 200 Ft</strong></div>
-          <div><span>Nagy</span><strong>1 500 Ft</strong></div>
+    </section>
+
+    <!-- MENÜK SZEKCIÓ -->
+    <section id="menuk-section" class="bufe-section">
+      <div class="bufe-grid">
+        
+        <div class="product-card menu-card">
+          <div class="product-icon">🎟️</div>
+          <h3>Popcorn Menü</h3>
+          <p class="product-type">Popcorn + Ital (3 méretben)</p>
+          <div class="product-sizes">
+            Kicsi: 1150 Ft <br>
+            Közepes: 1600 Ft <br>
+            Nagy: 2050 Ft
+          </div>
+          <button class="btn-add">Kosárba</button>
         </div>
-      </article>
-      <article class="buffet-card">
-        <div class="buffet-icon">🧀</div>
-        <h3>Baconos nachos</h3>
-        <div class="buffet-prices">
-          <div><span>Kicsi</span><strong>1 000 Ft</strong></div>
-          <div><span>Közepes</span><strong>1 300 Ft</strong></div>
-          <div><span>Nagy</span><strong>1 600 Ft</strong></div>
+
+        <div class="product-card menu-card">
+          <div class="product-icon">🎟️</div>
+          <h3>Nachos Menü</h3>
+          <p class="product-type">Nachos + Ital (3 méretben)</p>
+          <div class="product-sizes">
+            Kicsi: 1350 Ft <br>
+            Közepes: 1800 Ft <br>
+            Nagy: 2250 Ft
+          </div>
+          <button class="btn-add">Kosárba</button>
         </div>
-      </article>
-      <article class="buffet-card">
-        <div class="buffet-icon">🧀</div>
-        <h3>Sajtos nachos</h3>
-        <div class="buffet-prices">
-          <div><span>Kicsi</span><strong>1 000 Ft</strong></div>
-          <div><span>Közepes</span><strong>1 300 Ft</strong></div>
-          <div><span>Nagy</span><strong>1 600 Ft</strong></div>
+
+        <div class="product-card menu-card">
+          <div class="product-icon">🎟️</div>
+          <h3>Páros Menü</h3>
+          <p class="product-type">2 közepes popcorn + 2 nagy üdítő</p>
+          <div class="product-sizes">
+            3650 Ft
+          </div>
+          <button class="btn-add">Kosárba</button>
         </div>
-      </article>
-    </div>
-  </section>
 
-  <section class="buffet-section" id="italok">
-    <div class="buffet-heading">
-      <div><span>FRISSÍTŐ VÁLASZTÉK</span><h2>🥤 Italok</h2></div>
-    </div>
-    <div class="buffet-grid">
-      <article class="buffet-card"><div class="buffet-icon">🥤</div><h3>Buborék Kóla</h3><div class="buffet-prices"><div><span>Kicsi</span><strong>500 Ft</strong></div><div><span>Közepes</span><strong>700 Ft</strong></div><div><span>Nagy</span><strong>900 Ft</strong></div></div></article>
-      <article class="buffet-card"><div class="buffet-icon">🍋</div><h3>Citrom Limonádé</h3><div class="buffet-prices"><div><span>Kicsi</span><strong>500 Ft</strong></div><div><span>Közepes</span><strong>700 Ft</strong></div><div><span>Nagy</span><strong>900 Ft</strong></div></div></article>
-      <article class="buffet-card"><div class="buffet-icon">🍊</div><h3>Narancs Szóda</h3><div class="buffet-prices"><div><span>Kicsi</span><strong>500 Ft</strong></div><div><span>Közepes</span><strong>700 Ft</strong></div><div><span>Nagy</span><strong>900 Ft</strong></div></div></article>
-      <article class="buffet-card"><div class="buffet-icon">🍏</div><h3>Alma Friss</h3><div class="buffet-prices"><div><span>Kicsi</span><strong>500 Ft</strong></div><div><span>Közepes</span><strong>700 Ft</strong></div><div><span>Nagy</span><strong>900 Ft</strong></div></div></article>
-      <article class="buffet-card"><div class="buffet-icon">🍇</div><h3>Szőlő Buborék</h3><div class="buffet-prices"><div><span>Kicsi</span><strong>500 Ft</strong></div><div><span>Közepes</span><strong>700 Ft</strong></div><div><span>Nagy</span><strong>900 Ft</strong></div></div></article>
-      <article class="buffet-card"><div class="buffet-icon">🍹</div><h3>Tropi Mix</h3><div class="buffet-prices"><div><span>Kicsi</span><strong>500 Ft</strong></div><div><span>Közepes</span><strong>700 Ft</strong></div><div><span>Nagy</span><strong>900 Ft</strong></div></div></article>
-    </div>
-  </section>
+        <div class="product-card menu-card">
+          <div class="product-icon">🎟️</div>
+          <h3>Családi Menü</h3>
+          <p class="product-type">2 nagy popcorn + 4 nagy üdítő</p>
+          <div class="product-sizes">
+            5900 Ft
+          </div>
+          <button class="btn-add">Kosárba</button>
+        </div>
 
-  <section class="buffet-section" id="szoszok">
-    <div class="buffet-heading"><div><span>EXTRA ÍZEK</span><h2>🥣 Szószok</h2></div></div>
-    <div class="buffet-grid">
-      <article class="buffet-card"><div class="buffet-icon">🧀</div><h3>Sajtos szósz</h3><div class="buffet-prices"><div><span>Kicsi</span><strong>300 Ft</strong></div><div><span>Nagy</span><strong>500 Ft</strong></div></div></article>
-      <article class="buffet-card"><div class="buffet-icon">🌶️</div><h3>Salsa szósz</h3><div class="buffet-prices"><div><span>Kicsi</span><strong>300 Ft</strong></div><div><span>Nagy</span><strong>500 Ft</strong></div></div></article>
-    </div>
-  </section>
+      </div>
+    </section>
 
-  <section class="buffet-section" id="jegkasa">
-    <div class="buffet-heading"><div><span>HŰSÍTŐ FINOMSÁGOK</span><h2>🧊 Jégkása</h2></div></div>
-    <div class="buffet-grid">
-      <article class="buffet-card"><div class="buffet-icon">🍒</div><h3>Cseresznyés</h3><div class="buffet-prices"><div><span>Kicsi</span><strong>500 Ft</strong></div><div><span>Nagy</span><strong>700 Ft</strong></div></div></article>
-      <article class="buffet-card"><div class="buffet-icon">🍇</div><h3>Szőlős</h3><div class="buffet-prices"><div><span>Kicsi</span><strong>500 Ft</strong></div><div><span>Nagy</span><strong>700 Ft</strong></div></div></article>
-    </div>
-  </section>
+  </main>
 
-  <section class="buffet-section" id="filmfalat">
-    <div class="buffet-heading"><div><span>ÉDES KÉNYEZTETÉS</span><h2>🍬 Film Falat</h2></div></div>
-    <div class="buffet-grid">
-      <article class="buffet-card"><div class="buffet-icon">🍒</div><h3>Cseresznyés</h3><div class="buffet-prices"><div><span>Kicsi</span><strong>400 Ft</strong></div><div><span>Nagy</span><strong>600 Ft</strong></div></div></article>
-      <article class="buffet-card"><div class="buffet-icon">🍪</div><h3>Kekszes</h3><div class="buffet-prices"><div><span>Kicsi</span><strong>400 Ft</strong></div><div><span>Nagy</span><strong>600 Ft</strong></div></div></article>
-      <article class="buffet-card"><div class="buffet-icon">🍫</div><h3>Csokis</h3><div class="buffet-prices"><div><span>Kicsi</span><strong>400 Ft</strong></div><div><span>Nagy</span><strong>600 Ft</strong></div></div></article>
-      <article class="buffet-card"><div class="buffet-icon">🍦</div><h3>Vaníliás</h3><div class="buffet-prices"><div><span>Kicsi</span><strong>400 Ft</strong></div><div><span>Nagy</span><strong>600 Ft</strong></div></div></article>
-    </div>
-  </section>
+  <!-- JAVASCRIPT -->
+  <script>
+    // 1. Fül váltás (Termékek / Menük)
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const sections = document.querySelectorAll('.bufe-section');
 
-</main>
-  
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
 
+        sections.forEach(sec => sec.classList.remove('active'));
+        document.getElementById(btn.getAttribute('data-target') + '-section').classList.add('active');
+      });
+    });
 
+    // 2. Kategória szűrés
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const productCards = document.querySelectorAll('.product-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.getAttribute('data-filter');
+
+        productCards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
 
 </body>
 </html>
