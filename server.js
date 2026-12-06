@@ -44,7 +44,6 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Statikus fájlok kiszolgálása
 app.use(express.static(path.join(__dirname, 'login')));
 app.use(express.static(path.join(__dirname, 'public')));
 
@@ -87,19 +86,19 @@ app.post('/api/register', async (req, res) => {
             return res.status(400).json({ success: false, error: 'Minden mező kitöltése kötelező!' });
         }
 
-        // Alapból mindenki 'user' szerepkört kap (ezt az adatbázis is kezeli)
         const [result] = await pool.query(
             'INSERT INTO regisztracio (nev, emailcim, telszam, szuletesi_datum, jelszo) VALUES (?, ?, ?, ?, ?)',
             [nev, emailcim, telszam, szuletesi_datum, jelszo]
         );
 
         const newUser = { id: result.insertId, nev, emailcim, telszam, szuletesi_datum };
-
         writeToJsonFile('REGISZTRACIO', newUser);
-
         res.status(201).json({ success: true, message: 'Sikeres regisztráció!', data: newUser });
     } catch (err) {
         if (err.code === 'ER_DUP_ENTRY') {
+            if (err.message.includes('telszam')) {
+                return res.status(409).json({ success: false, error: 'Ezzel a telefonszámmal már regisztráltak!' });
+            }
             return res.status(409).json({ success: false, error: 'Ezzel az email címmel már regisztráltak!' });
         }
         log(500, 'POST', '/api/register', err.message);
@@ -116,7 +115,6 @@ app.post('/api/login', async (req, res) => {
             return res.status(400).json({ success: false, error: 'Az email és a jelszó megadása kötelező!' });
         }
 
-        // Megkeressük a felhasználót (ITT JAVÍTVA: a szerepkor is le van kérdezve)
         const [rows] = await pool.query(
             'SELECT id, nev, emailcim, telszam, szuletesi_datum, jelszo, szerepkor FROM regisztracio WHERE emailcim = ?',
             [emailcim]
@@ -126,26 +124,24 @@ app.post('/api/login', async (req, res) => {
             return res.status(401).json({ success: false, error: 'Hibás email cím vagy jelszó!' });
         }
 
-        const user = rows[0]; // EZ A SOR HIÁNYZOTT!
+        const user = rows[0];
 
-        // Jelszó ellenőrzése
         if (user.jelszo !== jelszo) {
             return res.status(401).json({ success: false, error: 'Hibás email cím vagy jelszó!' });
         }
 
-        // Sikeres bejelentkezés
         writeToJsonFile('BEJELENTKEZES', { id: user.id, emailcim: user.emailcim });
-        
+
         res.status(200).json({
             success: true,
             message: 'Sikeres bejelentkezés!',
-            user: { 
-                id: user.id, 
-                nev: user.nev, 
+            user: {
+                id: user.id,
+                nev: user.nev,
                 emailcim: user.emailcim,
                 telszam: user.telszam,
                 szuletesi_datum: user.szuletesi_datum,
-                szerepkor: user.szerepkor // Átadjuk a szerepkört
+                szerepkor: user.szerepkor
             }
         });
 
@@ -155,7 +151,7 @@ app.post('/api/login', async (req, res) => {
     }
 });
 
-// ===== PROFIL FRISSÍTÉSE VÉGPONT (PATCH) =====
+// ===== PROFIL FRISSÍTÉSE VÉGPONT (PATCH - Sima felhasználóknak, email NEM módosítható) =====
 app.patch('/api/update-profile', async (req, res) => {
     try {
         const { id, nev, telszam, szuletesi_datum, jelszo } = req.body;
@@ -164,44 +160,96 @@ app.patch('/api/update-profile', async (req, res) => {
             return res.status(400).json({ success: false, error: 'Hiányzó felhasználó azonosító!' });
         }
 
-        // 1. Lekérdezzük a jelenlegi adatokat
         const [rows] = await pool.query('SELECT * FROM regisztracio WHERE id = ?', [id]);
         if (rows.length === 0) {
             return res.status(404).json({ success: false, error: 'Felhasználó nem található!' });
         }
         const currentUser = rows[0];
 
-        // 2. Eldöntjük, melyik mezőt frissítjük
         const ujNev = nev !== undefined && nev.trim() !== '' ? nev : currentUser.nev;
         const ujTel = telszam !== undefined ? telszam : currentUser.telszam;
         const ujDatum = szuletesi_datum !== undefined && szuletesi_datum !== '' ? szuletesi_datum : currentUser.szuletesi_datum;
-        
+
         let ujJelszo = currentUser.jelszo;
         if (jelszo && jelszo.trim() !== '') {
-            ujJelszo = jelszo; 
+            ujJelszo = jelszo;
         }
 
-        // 3. Lefuttatjuk a frissítést
+        // Itt az emailcim szándékosan NINCS benne a frissítésben!
         await pool.query(
             'UPDATE regisztracio SET nev = ?, telszam = ?, szuletesi_datum = ?, jelszo = ? WHERE id = ?',
             [ujNev, ujTel, ujDatum, ujJelszo, id]
         );
 
-        // 4. Visszaadjuk a választ (ITT JAVÍTVA: visszaadjuk a szerepkört is)
-        res.status(200).json({ 
-            success: true, 
+        res.status(200).json({
+            success: true,
             message: 'Profil sikeresen frissítve!',
-            user: { 
-                id, 
-                nev: ujNev, 
-                telszam: ujTel, 
+            user: {
+                id,
+                nev: ujNev,
+                emailcim: currentUser.emailcim, // Változatlan email
+                telszam: ujTel,
                 szuletesi_datum: ujDatum,
-                szerepkor: currentUser.szerepkor // Megtartjuk a szerepkört!
+                szerepkor: currentUser.szerepkor
             }
         });
 
     } catch (err) {
+        if (err.code === 'ER_DUP_ENTRY') {
+            return res.status(409).json({ success: false, error: 'Ezzel a telefonszámmal már létezik felhasználó!' });
+        }
         log(500, 'PATCH', '/api/update-profile', err.message);
+        res.status(500).json({ success: false, error: err.message });
+    }
+});
+
+// ===== ADMIN: FELHASZNÁLÓ FRISSÍTÉSE (PATCH - Adminoknak, MINDENT módosíthat) =====
+app.patch('/api/admin/update-user', async (req, res) => {
+    try {
+        const { id, nev, emailcim, telszam, szuletesi_datum, szerepkor } = req.body;
+
+        if (!id) {
+            return res.status(400).json({ success: false, error: 'Hiányzó felhasználó azonosító!' });
+        }
+
+        const [rows] = await pool.query('SELECT * FROM regisztracio WHERE id = ?', [id]);
+        if (rows.length === 0) {
+            return res.status(404).json({ success: false, error: 'Felhasználó nem található!' });
+        }
+        const currentUser = rows[0];
+
+        const ujNev = nev !== undefined && nev.trim() !== '' ? nev : currentUser.nev;
+        const ujEmail = emailcim !== undefined && emailcim.trim() !== '' ? emailcim : currentUser.emailcim;
+        const ujTel = telszam !== undefined ? telszam : currentUser.telszam;
+        const ujDatum = szuletesi_datum !== undefined && szuletesi_datum !== '' ? szuletesi_datum : currentUser.szuletesi_datum;
+        const ujSzerepkor = szerepkor !== undefined ? szerepkor : currentUser.szerepkor;
+
+        await pool.query(
+            'UPDATE regisztracio SET nev = ?, emailcim = ?, telszam = ?, szuletesi_datum = ?, szerepkor = ? WHERE id = ?',
+            [ujNev, ujEmail, ujTel, ujDatum, ujSzerepkor, id]
+        );
+
+        res.status(200).json({
+            success: true,
+            message: 'Felhasználó sikeresen frissítve!',
+            user: {
+                id,
+                nev: ujNev,
+                emailcim: ujEmail,
+                telszam: ujTel,
+                szuletesi_datum: ujDatum,
+                szerepkor: ujSzerepkor
+            }
+        });
+
+    } catch (err) {
+        if (err.code === 'ER_DUP_ENTRY') {
+            if (err.message.includes('telszam')) {
+                return res.status(409).json({ success: false, error: 'Ezzel a telefonszámmal már létezik felhasználó!' });
+            }
+            return res.status(409).json({ success: false, error: 'Ezzel az email címmel már létezik felhasználó!' });
+        }
+        log(500, 'PATCH', '/api/admin/update-user', err.message);
         res.status(500).json({ success: false, error: err.message });
     }
 });
@@ -215,29 +263,103 @@ app.post('/api/forgot-password', async (req, res) => {
             return res.status(400).json({ success: false, error: 'Az email cím megadása kötelező!' });
         }
 
-        // 1. Megkeressük a felhasználót
         const [rows] = await pool.query('SELECT id FROM regisztracio WHERE emailcim = ?', [emailcim]);
         if (rows.length === 0) {
             return res.status(404).json({ success: false, error: 'Ezzel az email címmel nem található felhasználó!' });
         }
 
         const userId = rows[0].id;
-
-        // 2. Generálunk egy random 8 karakteres jelszót
         const ujJelszo = Math.random().toString(36).slice(-8);
 
-        // 3. Frissítjük az adatbázist az új jelszóval
         await pool.query('UPDATE regisztracio SET jelszo = ? WHERE id = ?', [ujJelszo, userId]);
 
-        // 4. Visszaküldjük az új jelszót
-        res.status(200).json({ 
-            success: true, 
+        res.status(200).json({
+            success: true,
             message: 'Sikeres jelszócsere!',
             ujJelszo: ujJelszo
         });
 
     } catch (err) {
         log(500, 'POST', '/api/forgot-password', err.message);
+        res.status(500).json({ success: false, error: err.message });
+    }
+});
+
+// ===== ADMIN API VÉGPONTOK =====
+
+// Összes felhasználó lekérdezése
+app.get('/api/admin/users', async (req, res) => {
+    try {
+        const [rows] = await pool.query('SELECT id, nev, emailcim, telszam, szuletesi_datum, szerepkor, regisztralt_datum FROM regisztracio');
+        res.status(200).json({ success: true, data: rows });
+    } catch (err) {
+        res.status(500).json({ success: false, error: err.message });
+    }
+});
+
+// Felhasználó törlése
+app.delete('/api/admin/users/:id', async (req, res) => {
+    try {
+        const [result] = await pool.query('DELETE FROM regisztracio WHERE id = ?', [req.params.id]);
+        if (result.affectedRows === 0) {
+            return res.status(404).json({ success: false, error: 'Felhasználó nem található!' });
+        }
+        res.status(200).json({ success: true, message: 'Felhasználó törölve!' });
+    } catch (err) {
+        res.status(500).json({ success: false, error: err.message });
+    }
+});
+
+// Összes film lekérdezése
+app.get('/api/admin/movies', async (req, res) => {
+    try {
+        const [rows] = await pool.query('SELECT * FROM filmek');
+        res.status(200).json({ success: true, data: rows });
+    } catch (err) {
+        res.status(500).json({ success: false, error: err.message });
+    }
+});
+
+// Új film hozzáadása
+app.post('/api/admin/movies', async (req, res) => {
+    try {
+        const { cim, mufaj, hossz_perc, korhatar, leiras } = req.body;
+        if (!cim || !mufaj || !hossz_perc || !korhatar) {
+            return res.status(400).json({ success: false, error: 'Minden kötelező mezőt tölts ki!' });
+        }
+        const [result] = await pool.query(
+            'INSERT INTO filmek (cim, mufaj, hossz_perc, korhatar, leiras) VALUES (?, ?, ?, ?, ?)',
+            [cim, mufaj, hossz_perc, korhatar, leiras || '']
+        );
+        res.status(201).json({ success: true, message: 'Film sikeresen hozzáadva!', id: result.insertId });
+    } catch (err) {
+        res.status(500).json({ success: false, error: err.message });
+    }
+});
+
+// Összes büfé termék lekérdezése
+app.get('/api/admin/bufe', async (req, res) => {
+    try {
+        const [rows] = await pool.query('SELECT * FROM bufe_termek');
+        res.status(200).json({ success: true, data: rows });
+    } catch (err) {
+        res.status(500).json({ success: false, error: err.message });
+    }
+});
+
+// Új büfé termék hozzáadása
+app.post('/api/admin/bufe', async (req, res) => {
+    try {
+        const { nev, fajta, meret, ar, kategoria } = req.body;
+        if (!nev || !fajta || !meret || !ar || !kategoria) {
+            return res.status(400).json({ success: false, error: 'Minden kötelező mezőt tölts ki!' });
+        }
+        const [result] = await pool.query(
+            'INSERT INTO bufe_termek (nev, fajta, meret, ar, kategoria) VALUES (?, ?, ?, ?, ?)',
+            [nev, fajta, meret, ar, kategoria]
+        );
+        res.status(201).json({ success: true, message: 'Termék sikeresen hozzáadva!', id: result.insertId });
+    } catch (err) {
         res.status(500).json({ success: false, error: err.message });
     }
 });
