@@ -953,3 +953,22 @@ body.light-mode .password-strength {
         padding: 10px 12px;
     }
 }
+/* ===== HIBAJELZÉSEK ÉS ANIMÁCIÓK ===== */
+.input-error {
+    border-color: #FF5C8A !important;
+    background-color: rgba(255, 92, 138, 0.05) !important;
+    animation: shake 0.3s ease-in-out;
+}
+
+.checkbox-error .checkmark {
+    border-color: #FF5C8A !important;
+    box-shadow: 0 0 8px rgba(255, 92, 138, 0.5);
+    animation: shake 0.3s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    50% { transform: translateX(4px); }
+    75% { transform: translateX(-4px); }
+}
