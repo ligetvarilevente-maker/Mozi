@@ -114,7 +114,7 @@
         <span>MOZIS KLASSZIKUS</span>
         <h2>🍿 Popcorn</h2>
       </div>
-      <p>Ropogós kedvencek</p>
+      <p></p>
     </div>
 
     <div class="buffet-grid">
@@ -237,7 +237,32 @@
   </section>
 
 </main>
-  
+    <script>
+    // 1. Felhasználói állapot ellenőrzése betöltéskor
+    document.addEventListener('DOMContentLoaded', () => {
+      const userString = localStorage.getItem('bejelentkezettUser');
+      
+      if (userString) {
+        // Be van jelentkezve: elrejtjük a vendég gombokat, megjelenítjük a profilt
+        document.getElementById('guest-buttons').style.display = 'none';
+        document.getElementById('user-profile').style.display = 'flex';
+      } else {
+        // Nincs bejelentkezve: megjelenítjük a vendég gombokat, elrejtjük a profilt
+        document.getElementById('guest-buttons').style.display = 'flex';
+        document.getElementById('user-profile').style.display = 'none';
+      }
+    });
+
+    // 2. Kijelentkezés gomb kezelése
+    document.addEventListener('click', function(e) {
+      if (e.target.closest('#logout-btn')) {
+        localStorage.removeItem('bejelentkezettUser');
+        window.location.reload(); // Újratöltjük az oldalt
+      }
+    });
+  </script>
+</body>
+</html>
 
 
 
