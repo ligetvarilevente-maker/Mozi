@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="profile.css" />
 </head>
 <body>
-    <!-- TÉMA VÁLTÓ GOMB -->
+  <!-- TÉMA VÁLTÓ GOMB -->
   <button id="theme-toggle" class="theme-toggle" aria-label="Téma váltása">
     <svg id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="12" cy="12" r="5"></circle>
@@ -73,6 +73,15 @@
             Kijelentkezés
           </button>
         </nav>
+
+        <!-- ÚJ: Admin gomb a menü alatt, csak adminoknak -->
+        <a href="admin.html" id="admin-panel-btn" class="admin-btn" style="display: none;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+          Admin Felület
+        </a>
+
       </aside>
 
       <!-- Jobb oldali tartalom -->
@@ -147,7 +156,6 @@
       // 1. Bejelentkezés ellenőrzése
       const userString = localStorage.getItem('bejelentkezettUser');
       if (!userString) {
-        // Ha nincs bejelentkezve, visszairányítjuk a login oldalra
         window.location.href = 'login.html';
         return;
       }
@@ -158,32 +166,32 @@
       document.getElementById('sidebar-name').textContent = user.nev;
       document.getElementById('sidebar-email').textContent = user.emailcim;
       
-      // Az űrlap kitöltése (itt feltételezzük, hogy a bejelentkezéskor visszakaptuk ezeket az adatokat is)
-      // Ha a login API nem küldi vissza a telefonszámot/szülinapot, akkor azok üresek lesznek.
       document.getElementById('prof-name').value = user.nev;
       document.getElementById('prof-email').value = user.emailcim;
-      // Ha a szerver küldte ezeket a bejelentkezéskor (a login.js-ben beállítható), akkor itt megjelennek:
       document.getElementById('prof-tel').value = user.telszam || '';
       
-      // Dátum formázása: levágjuk az időpontot (ha van), hogy csak az ÉÉÉÉ-HH-NN maradjon
+      // Dátum formázása
       if (user.szuletesi_datum) {
-          // Az ISO stringből (pl. "2000-01-01T00:00:00.000Z") kivesszük az első 10 karaktert
           const formattedDate = user.szuletesi_datum.split('T')[0];
           document.getElementById('prof-birth').value = formattedDate;
       } else {
           document.getElementById('prof-birth').value = '';
       }
+
+      // ÚJ RÉSZ: Admin gomb megjelenítése, ha a felhasználó admin
+      if (user.szerepkor === 'admin') {
+          document.getElementById('admin-panel-btn').style.display = 'flex';
+      }
+
       // 3. Fül váltás (Beállítások / Jegyeim)
       const navBtns = document.querySelectorAll('.nav-btn[data-target]');
       const sections = document.querySelectorAll('.content-section');
 
       navBtns.forEach(btn => {
         btn.addEventListener('click', () => {
-          // Aktív gomb beállítása
           navBtns.forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
 
-          // Tartalom megjelenítése
           const targetId = btn.getAttribute('data-target') + '-section';
           sections.forEach(sec => {
             sec.style.display = 'none';
@@ -213,7 +221,8 @@
           eyeIcon.style.opacity = '1';
         }
       };
-            // 6. Űrlap beküldése (Módosítások mentése PATCH-csel)
+
+      // 6. Űrlap beküldése (Módosítások mentése PATCH-csel)
       document.getElementById('profileForm').addEventListener('submit', async function(e) {
         e.preventDefault();
         
@@ -221,7 +230,6 @@
         msgBox.className = 'form-message';
         msgBox.textContent = '';
 
-        // Csak azt küldjük el, amit a felhasználó ténylegesen módosított/kitöltött
         const nev = document.getElementById('prof-name').value;
         const tel = document.getElementById('prof-tel').value;
         const birth = document.getElementById('prof-birth').value;
@@ -230,9 +238,8 @@
         const userId = user.id;
 
         try {
-          // PATCH kérés küldése
           const response = await fetch('/api/update-profile', {
-            method: 'PATCH', // FIGYELEM: PATCH, nem PUT!
+            method: 'PATCH',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               id: userId,
@@ -246,20 +253,16 @@
           const result = await response.json();
 
           if (result.success) {
-            // Frissítjük a helyi tárolót, hogy a menüben is látszódjon az új név
             user.nev = result.user.nev;
             user.telszam = result.user.telszam;
             user.szuletesi_datum = result.user.szuletesi_datum;
             localStorage.setItem('bejelentkezettUser', JSON.stringify(user));
             
-            // Frissítjük a bal oldali menüt
             document.getElementById('sidebar-name').textContent = result.user.nev;
 
-            // Sikeres üzenet
             msgBox.textContent = 'Adatok sikeresen mentve!';
             msgBox.classList.add('success');
 
-            // Kitöröljük a jelszó mezőt
             document.getElementById('prof-password').value = '';
 
           } else {
@@ -274,41 +277,37 @@
       });
 
       // ===== SÖTÉT / VILÁGOS MÓD LOGIKA =====
-    const themeToggleBtn = document.getElementById('theme-toggle');
-    const iconSun = document.getElementById('icon-sun');
-    const iconMoon = document.getElementById('icon-moon');
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      const iconSun = document.getElementById('icon-sun');
+      const iconMoon = document.getElementById('icon-moon');
 
-    // Betöltéskor ellenőrizzük a mentett beállítást
-    const currentTheme = localStorage.getItem('theme');
-    if (currentTheme === 'light') {
-        document.body.classList.add('light-mode');
-        if (iconSun && iconMoon) {
-            iconSun.style.display = 'none';
-            iconMoon.style.display = 'block';
-        }
-    }
+      const currentTheme = localStorage.getItem('theme');
+      if (currentTheme === 'light') {
+          document.body.classList.add('light-mode');
+          if (iconSun && iconMoon) {
+              iconSun.style.display = 'none';
+              iconMoon.style.display = 'block';
+          }
+      }
 
-    // Kattintás eseménye
-    if (themeToggleBtn) {
-        themeToggleBtn.addEventListener('click', () => {
-            document.body.classList.toggle('light-mode');
-            
-            const isLight = document.body.classList.contains('light-mode');
-            
-            // Ikonok cseréje
-            if (iconSun && iconMoon) {
-                iconSun.style.display = isLight ? 'none' : 'block';
-                iconMoon.style.display = isLight ? 'block' : 'none';
-            }
+      if (themeToggleBtn) {
+          themeToggleBtn.addEventListener('click', () => {
+              document.body.classList.toggle('light-mode');
+              
+              const isLight = document.body.classList.contains('light-mode');
+              
+              if (iconSun && iconMoon) {
+                  iconSun.style.display = isLight ? 'none' : 'block';
+                  iconMoon.style.display = isLight ? 'block' : 'none';
+              }
 
-            // Mentés a localStorage-ba
-            if (isLight) {
-                localStorage.setItem('theme', 'light');
-            } else {
-                localStorage.setItem('theme', 'dark');
-            }
-        });
-    }
+              if (isLight) {
+                  localStorage.setItem('theme', 'light');
+              } else {
+                  localStorage.setItem('theme', 'dark');
+              }
+          });
+      }
     });
   </script>
 </body>

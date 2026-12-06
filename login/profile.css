@@ -660,3 +660,40 @@ body.light-mode .password-strength {
         margin-right: 0;
     }
 }
+/* ===== ADMIN GOMB ===== */
+.admin-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 15px;
+    margin-top: auto; /* Kitolja a sidebar aljára */
+    background: linear-gradient(135deg, rgba(217, 178, 106, 0.15), rgba(217, 178, 106, 0.05));
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    color: var(--gold);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px rgba(217, 178, 106, 0.1);
+}
+
+.admin-btn svg {
+    width: 20px;
+    height: 20px;
+    transition: transform 0.3s ease;
+}
+
+.admin-btn:hover {
+    background: var(--gold);
+    color: var(--bg);
+    box-shadow: 0 5px 25px rgba(217, 178, 106, 0.4);
+    transform: translateY(-2px);
+}
+
+.admin-btn:hover svg {
+    transform: rotate(15deg);
+}
