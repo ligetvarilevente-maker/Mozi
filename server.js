@@ -347,6 +347,17 @@ app.get('/api/admin/bufe', async (req, res) => {
     }
 });
 
+// ÚJ VÉGPONT: A HTML oldal számára (nem adminnak)
+app.get('/api/bufe', async (req, res) => {
+    try {
+        const [rows] = await pool.query('SELECT * FROM bufe_termek');
+        // Itt NEM kell a success: true, csak simán visszaadjuk a tömböt
+        res.status(200).json(rows); 
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
 // Új büfé termék hozzáadása
 app.post('/api/admin/bufe', async (req, res) => {
     try {
@@ -375,3 +386,4 @@ initDb().then(() => {
         log(200, 'SERVER', 'START', `Port: ${PORT}`);
     });
 });
+
