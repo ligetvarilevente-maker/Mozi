@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Büfé</title>
     <link rel="stylesheet" href="midnight.css">
+    <link rel="stylesheet" href="bufe.css">
 </head>
 <body>
     <header class="navbar">
@@ -180,9 +181,27 @@
         window.location.reload(); // Újratöltjük az oldalt
       }
     });
-    
-        // ... (a bejelentkezéses részek maradhatnak felül) ...
+        // --- GOMBOK KEZELÉSE ---
+    function darabValtoztat(id, valtozas, ar) {
+      const qty = document.getElementById(`qty-${id}`);
+      let ujDb = parseInt(qty.innerText) + valtozas;
+      if (ujDb < 0) ujDb = 0; // Nem mehet 0 alá
+      
+      qty.innerText = ujDb;
+ 
+      document.getElementById(`subtotal-${id}`).innerText = `Részösszeg: ${ujDb * ar} Ft`;
+    }
 
+    function kosarbaTesz(id, nev, ar) {
+      const db = parseInt(document.getElementById(`qty-${id}`).innerText);
+      if (db === 0) {
+        alert("Kérlek válassz ki legalább 1 darabot a kosárba tételhez!");
+        return;
+      }
+      alert(`Kosárba: ${db} db ${nev} (${db * ar} Ft)`);
+    }
+
+    // --- ADATOK BETÖLTÉSE ---
     async function betoltBufe() {
       try {
         const response = await fetch('http://localhost:3000/api/bufe');
@@ -197,21 +216,27 @@
           const szurtTermekek = termekek.filter(t => t.nev === nev);
           
           grid.innerHTML = szurtTermekek.map(t => {
-            // Első betű nagy, a többi marad (kezeli az ékezeteket is)
             const fajtaNagy = t.fajta.charAt(0).toUpperCase() + t.fajta.slice(1);
             const meretNagy = t.meret.charAt(0).toUpperCase() + t.meret.slice(1);
-
+            
             return `
-            <article class="buffet-card">
+            <div class="buffet-card">
               <img src="${t.kep_url}" alt="${t.fajta}" class="buffet-img">
               <h3>${fajtaNagy}${cimSuffix}</h3>
               <div class="buffet-prices">
-                <div>
-                  <span>${meretNagy}</span>
-                  <strong>${t.ar} Ft</strong>
-                </div>
+                <div><span>${meretNagy}</span><strong>${t.ar} Ft</strong></div>
               </div>
-            </article>
+              
+              <div class="kartya-akciok">
+                <div class="darabszam-valaszto">
+                  <button onclick="darabValtoztat('${t.id}', -1, ${t.ar})">-</button>
+                  <span id="qty-${t.id}">0</span>  
+                  <button onclick="darabValtoztat('${t.id}', 1, ${t.ar})">+</button>
+                </div>
+                <button class="kosar-gomb" onclick="kosarbaTesz('${t.id}', '${fajtaNagy}${cimSuffix}', ${t.ar})">Kosárba</button>
+              </div>
+              <div class="reszosszeg" id="subtotal-${t.id}">Részösszeg: 0 Ft</div> <!-- Itt is 0! -->
+            </div>
             `;
           }).join('');
         }
@@ -228,14 +253,7 @@
       }
     }
 
-    // Meghívás betöltéskor
     document.addEventListener('DOMContentLoaded', betoltBufe);
 
-  </script>
-</body>
-</html>
 
-
-
-</body>
-</html>
+    </script>
