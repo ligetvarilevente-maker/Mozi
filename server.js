@@ -44,7 +44,7 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Statikus fájlok kiszolgálása a 'login' ÉS a 'public' mappából is
+// Statikus fájlok kiszolgálása
 app.use(express.static(path.join(__dirname, 'login')));
 app.use(express.static(path.join(__dirname, 'public')));
 
@@ -87,6 +87,7 @@ app.post('/api/register', async (req, res) => {
             return res.status(400).json({ success: false, error: 'Minden mező kitöltése kötelező!' });
         }
 
+        // Alapból mindenki 'user' szerepkört kap (ezt az adatbázis is kezeli)
         const [result] = await pool.query(
             'INSERT INTO regisztracio (nev, emailcim, telszam, szuletesi_datum, jelszo) VALUES (?, ?, ?, ?, ?)',
             [nev, emailcim, telszam, szuletesi_datum, jelszo]
@@ -109,28 +110,25 @@ app.post('/api/register', async (req, res) => {
 // ===== BEJELENTKEZÉSI VÉGPONT =====
 app.post('/api/login', async (req, res) => {
     try {
-        // A frontendről jövő email és jelszó
         const { emailcim, jelszo } = req.body;
 
         if (!emailcim || !jelszo) {
             return res.status(400).json({ success: false, error: 'Az email és a jelszó megadása kötelező!' });
         }
 
-        // Megkeressük a felhasználót az adatbázisban
-        // JAVÍTÁS: Most már a telszam és a szuletesi_datum is le van kérdezve
+        // Megkeressük a felhasználót (ITT JAVÍTVA: a szerepkor is le van kérdezve)
         const [rows] = await pool.query(
-            'SELECT id, nev, emailcim, telszam, szuletesi_datum, jelszo FROM regisztracio WHERE emailcim = ?',
+            'SELECT id, nev, emailcim, telszam, szuletesi_datum, jelszo, szerepkor FROM regisztracio WHERE emailcim = ?',
             [emailcim]
         );
 
-        // Ha nincs ilyen email
         if (rows.length === 0) {
             return res.status(401).json({ success: false, error: 'Hibás email cím vagy jelszó!' });
         }
 
-        const user = rows[0];
+        const user = rows[0]; // EZ A SOR HIÁNYZOTT!
 
-        // Jelszó ellenőrzése (mivel nincs titkosítás, sima szöveg összehasonlítás)
+        // Jelszó ellenőrzése
         if (user.jelszo !== jelszo) {
             return res.status(401).json({ success: false, error: 'Hibás email cím vagy jelszó!' });
         }
@@ -138,7 +136,6 @@ app.post('/api/login', async (req, res) => {
         // Sikeres bejelentkezés
         writeToJsonFile('BEJELENTKEZES', { id: user.id, emailcim: user.emailcim });
         
-        // JAVÍTÁS: Visszaküldjük a telefonszámot és a születési dátumot is a profil oldalhoz
         res.status(200).json({
             success: true,
             message: 'Sikeres bejelentkezés!',
@@ -147,7 +144,8 @@ app.post('/api/login', async (req, res) => {
                 nev: user.nev, 
                 emailcim: user.emailcim,
                 telszam: user.telszam,
-                szuletesi_datum: user.szuletesi_datum
+                szuletesi_datum: user.szuletesi_datum,
+                szerepkor: user.szerepkor // Átadjuk a szerepkört
             }
         });
 
@@ -157,7 +155,7 @@ app.post('/api/login', async (req, res) => {
     }
 });
 
-// ===== PROFIL FRISSÍTÉSE VÉGPONT (PATCH - Részleges módosítás) =====
+// ===== PROFIL FRISSÍTÉSE VÉGPONT (PATCH) =====
 app.patch('/api/update-profile', async (req, res) => {
     try {
         const { id, nev, telszam, szuletesi_datum, jelszo } = req.body;
@@ -173,12 +171,11 @@ app.patch('/api/update-profile', async (req, res) => {
         }
         const currentUser = rows[0];
 
-        // 2. Eldöntjük, melyik mezőt frissítjük (ha undefined, akkor a régit tartjuk meg)
+        // 2. Eldöntjük, melyik mezőt frissítjük
         const ujNev = nev !== undefined && nev.trim() !== '' ? nev : currentUser.nev;
         const ujTel = telszam !== undefined ? telszam : currentUser.telszam;
         const ujDatum = szuletesi_datum !== undefined && szuletesi_datum !== '' ? szuletesi_datum : currentUser.szuletesi_datum;
         
-        // Jelszó: csak akkor cseréljük, ha nem üres
         let ujJelszo = currentUser.jelszo;
         if (jelszo && jelszo.trim() !== '') {
             ujJelszo = jelszo; 
@@ -190,11 +187,17 @@ app.patch('/api/update-profile', async (req, res) => {
             [ujNev, ujTel, ujDatum, ujJelszo, id]
         );
 
-        // 4. Visszaadjuk a választ
+        // 4. Visszaadjuk a választ (ITT JAVÍTVA: visszaadjuk a szerepkört is)
         res.status(200).json({ 
             success: true, 
             message: 'Profil sikeresen frissítve!',
-            user: { id, nev: ujNev, telszam: ujTel, szuletesi_datum: ujDatum }
+            user: { 
+                id, 
+                nev: ujNev, 
+                telszam: ujTel, 
+                szuletesi_datum: ujDatum,
+                szerepkor: currentUser.szerepkor // Megtartjuk a szerepkört!
+            }
         });
 
     } catch (err) {
@@ -202,6 +205,7 @@ app.patch('/api/update-profile', async (req, res) => {
         res.status(500).json({ success: false, error: err.message });
     }
 });
+
 // ===== ELFELEJTETT JELSZÓ VÉGPONT =====
 app.post('/api/forgot-password', async (req, res) => {
     try {
@@ -225,7 +229,7 @@ app.post('/api/forgot-password', async (req, res) => {
         // 3. Frissítjük az adatbázist az új jelszóval
         await pool.query('UPDATE regisztracio SET jelszo = ? WHERE id = ?', [ujJelszo, userId]);
 
-        // 4. Visszaküldjük az új jelszót a válaszban (mivel nincs email küldés)
+        // 4. Visszaküldjük az új jelszót
         res.status(200).json({ 
             success: true, 
             message: 'Sikeres jelszócsere!',
@@ -237,7 +241,6 @@ app.post('/api/forgot-password', async (req, res) => {
         res.status(500).json({ success: false, error: err.message });
     }
 });
-
 
 // 404 kezelés
 app.use((req, res) => {
