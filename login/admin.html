@@ -64,8 +64,13 @@
 
             <!-- FELHASZNÁLÓK SZEKCIÓ -->
             <section id="users-section" class="content-section active">
-                <div class="section-header">
+                <div class="section-header" style="display: flex; justify-content: space-between; align-items: center;">
                     <h1>Felhasználók kezelése</h1>
+                    <!-- Téma váltó gomb áthelyezve ide -->
+                    <button id="theme-toggle" class="theme-toggle" aria-label="Téma váltása">
+                        <span class="theme-icon sun-icon">💡</span>
+                        <span class="theme-icon moon-icon">🌙</span>
+                    </button>
                 </div>
 
                 <div class="filter-bar">
@@ -113,9 +118,16 @@
 
             <!-- FILMEK SZEKCIÓ -->
             <section id="movies-section" class="content-section">
-                <div class="section-header">
+                <div class="section-header" style="display: flex; justify-content: space-between; align-items: center;">
                     <h1>Filmek kezelése</h1>
-                    <button class="btn-gold" id="add-movie-btn">+ Új film</button>
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <!-- Téma váltó gomb áthelyezve ide is -->
+                        <button id="theme-toggle" class="theme-toggle" aria-label="Téma váltása">
+                            <span class="theme-icon sun-icon">💡</span>
+                            <span class="theme-icon moon-icon">🌙</span>
+                        </button>
+                        <button class="btn-gold" id="add-movie-btn">+ Új film</button>
+                    </div>
                 </div>
 
                 <div class="filter-bar">
@@ -172,9 +184,16 @@
 
             <!-- BÜFÉ SZEKCIÓ -->
             <section id="bufe-section" class="content-section">
-                <div class="section-header">
+                <div class="section-header" style="display: flex; justify-content: space-between; align-items: center;">
                     <h1>Büfé termékek</h1>
-                    <button class="btn-gold" id="add-bufe-btn">+ Új termék</button>
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <!-- Téma váltó gomb áthelyezve ide is -->
+                        <button id="theme-toggle" class="theme-toggle" aria-label="Téma váltása">
+                            <span class="theme-icon sun-icon">💡</span>
+                            <span class="theme-icon moon-icon">🌙</span>
+                        </button>
+                        <button class="btn-gold" id="add-bufe-btn">+ Új termék</button>
+                    </div>
                 </div>
 
                 <div class="filter-bar">
@@ -293,6 +312,23 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            // ===== TÉMAVÁLTÓ LOGIKA =====
+            // Mivel több gomb is van (minden szekcióban), mindegyikre rátesszük az eseményt
+            const themeToggleBtns = document.querySelectorAll('.theme-toggle');
+            const currentTheme = localStorage.getItem('theme');
+            
+            if (currentTheme === 'light') {
+                document.body.classList.add('light-mode');
+            }
+
+            themeToggleBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.body.classList.toggle('light-mode');
+                    const isLight = document.body.classList.contains('light-mode');
+                    localStorage.setItem('theme', isLight ? 'light' : 'dark');
+                });
+            });
+
             // 1. Admin ellenőrzés
             const userString = localStorage.getItem('bejelentkezettUser');
             if (!userString) { window.location.href = 'login.html'; return; }
@@ -452,7 +488,6 @@
                 const szerepkor = document.getElementById('edit-user-role').value;
 
                 try {
-                    // FIGYELEM: Az ADMIN végpontot használjuk, ami engedi az email módosítást!
                     const response = await fetch('/api/admin/update-user', {
                         method: 'PATCH',
                         headers: { 'Content-Type': 'application/json' },

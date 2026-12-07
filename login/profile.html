@@ -12,20 +12,8 @@
 <body>
   <!-- TÉMA VÁLTÓ GOMB -->
   <button id="theme-toggle" class="theme-toggle" aria-label="Téma váltása">
-    <svg id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="12" cy="12" r="5"></circle>
-      <line x1="12" y1="1" x2="12" y2="3"></line>
-      <line x1="12" y1="21" x2="12" y2="23"></line>
-      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-      <line x1="1" y1="12" x2="3" y2="12"></line>
-      <line x1="21" y1="12" x2="23" y2="12"></line>
-      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-    </svg>
-    <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
-      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-    </svg>
+    <span class="theme-icon sun-icon">💡</span>
+    <span class="theme-icon moon-icon">🌙</span>
   </button>
 
   <!-- Globális háttér rétegek -->
@@ -74,7 +62,7 @@
           </button>
         </nav>
 
-        <!-- ÚJ: Admin gomb a menü alatt, csak adminoknak -->
+        <!-- Admin gomb a menü alatt, csak adminoknak -->
         <a href="admin.html" id="admin-panel-btn" class="admin-btn" style="display: none;">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
@@ -178,7 +166,7 @@
           document.getElementById('prof-birth').value = '';
       }
 
-      // ÚJ RÉSZ: Admin gomb megjelenítése, ha a felhasználó admin
+      // Admin gomb megjelenítése, ha a felhasználó admin
       if (user.szerepkor === 'admin') {
           document.getElementById('admin-panel-btn').style.display = 'flex';
       }
@@ -278,34 +266,17 @@
 
       // ===== SÖTÉT / VILÁGOS MÓD LOGIKA =====
       const themeToggleBtn = document.getElementById('theme-toggle');
-      const iconSun = document.getElementById('icon-sun');
-      const iconMoon = document.getElementById('icon-moon');
-
       const currentTheme = localStorage.getItem('theme');
+
       if (currentTheme === 'light') {
           document.body.classList.add('light-mode');
-          if (iconSun && iconMoon) {
-              iconSun.style.display = 'none';
-              iconMoon.style.display = 'block';
-          }
       }
 
       if (themeToggleBtn) {
           themeToggleBtn.addEventListener('click', () => {
               document.body.classList.toggle('light-mode');
-              
               const isLight = document.body.classList.contains('light-mode');
-              
-              if (iconSun && iconMoon) {
-                  iconSun.style.display = isLight ? 'none' : 'block';
-                  iconMoon.style.display = isLight ? 'block' : 'none';
-              }
-
-              if (isLight) {
-                  localStorage.setItem('theme', 'light');
-              } else {
-                  localStorage.setItem('theme', 'dark');
-              }
+              localStorage.setItem('theme', isLight ? 'light' : 'dark');
           });
       }
     });

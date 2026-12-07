@@ -106,7 +106,7 @@ h3,
     }
 }
 
-/* Filmtekercsek (opcionális, ha átmásoltad a login.css-ből, akkor ott van, ha nem, itt van) */
+/* Filmtekercsek */
 .bg-filmstrip-1 {
     position: fixed;
     top: 50%;
@@ -533,55 +533,80 @@ h3,
         padding: 30px 20px;
     }
 }
-/* ===== TÉMA VÁLTÓ GOMB ===== */
+
+/* ===== TÉMAVÁLTÓ GOMB ===== */
 .theme-toggle {
-    position: absolute;
-    top: 30px;
-    right: 30px;
     background: transparent;
-    border: 1px solid var(--border);
+    border: 2px solid var(--gold);
     border-radius: 50%;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--muted);
     cursor: pointer;
     transition: all 0.3s ease;
+    position: absolute;
+    top: 30px;
+    right: 30px;
     z-index: 100;
 }
 
-/* A főoldalon a navbar-ban fixen van, ott relatív */
-.navbar .theme-toggle {
-    position: relative;
-    top: 0;
-    right: 0;
-}
-
 .theme-toggle:hover {
-    color: var(--gold);
-    border-color: var(--gold);
-    background: rgba(217, 178, 106, 0.1);
+    border-color: var(--gold-hover);
+    background: rgba(217, 178, 106, 0.15);
+    box-shadow: 0 0 12px rgba(217, 178, 106, 0.4);
 }
 
-.theme-toggle svg {
-    width: 20px;
-    height: 20px;
+.theme-icon {
+    font-size: 20px;
+    position: absolute;
+    transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
-/* ===== VILÁGOS MÓD SZÍNEI ===== */
+.sun-icon {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.moon-icon {
+    opacity: 0;
+    transform: scale(0.5);
+}
+
+body.light-mode .sun-icon {
+    opacity: 0;
+    transform: scale(0.5);
+}
+body.light-mode .moon-icon {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Mobilon */
+@media (max-width: 520px) {
+    .theme-toggle {
+        top: 20px;
+        right: 20px;
+    }
+}
+
+/* ===== VILÁGOS MÓD SZÍNEI (Visszafogott) ===== */
 body.light-mode {
-    --bg: #F2F0EA;
-    --bg-2: #F9F8F6;
-    --card: #FFFFFF;
-    --text: #2C2A28;
+    --bg: #E8E6E1;       /* Meleg világosszürke */
+    --bg-2: #F0EEE9;     /* Kicsit világosabb a gradienshez */
+    --card: #F4F3F0;     /* Kártyák háttere */
+    
+    --text: #2A2826;     /* Sötétbarna szöveg */
     --muted: #6B6864;
-    --border: rgba(0, 0, 0, 0.08);
+    --border: rgba(0, 0, 0, 0.1);
+    --gold: #C99F4D;     /* Sötétebb arany a kontraszthoz */
 }
 
+/* Világos módban a rács legyen teljesen láthatatlan */
 body.light-mode .bg-grid {
-    background-image: linear-gradient(rgba(0,0,0,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px);
+    opacity: 0;
+    background-image: none;
 }
 
 body.light-mode .bg-glow-gold {
@@ -650,16 +675,6 @@ body.light-mode .password-strength {
     background: rgba(0, 0, 0, 0.15);
 }
 
-/* Mobilon a gomb igazítása */
-@media (max-width: 520px) {
-    .theme-toggle {
-        top: 20px;
-        right: 20px;
-    }
-    .navbar .theme-toggle {
-        margin-right: 0;
-    }
-}
 /* ===== ADMIN GOMB ===== */
 .admin-btn {
     display: flex;
@@ -696,4 +711,11 @@ body.light-mode .password-strength {
 
 .admin-btn:hover svg {
     transform: rotate(15deg);
+}
+
+/* ===== RÁCS ELTÜNTETÉSE ===== */
+.bg-grid, 
+body.light-mode .bg-grid {
+    opacity: 0;
+    background-image: none;
 }

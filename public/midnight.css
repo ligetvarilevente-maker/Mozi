@@ -156,9 +156,9 @@ h1, h2, h3 {
   position: relative;
   display: flex;
   align-items: center;
-  justify-content: flex-end; /* Tartalom jobbra igazítva */
+  justify-content: flex-end;
   height: 40px;
-  width: 40px; /* Alapból 40x40-es tökéletes kör */
+  width: 40px;
   border: 1px solid var(--border);
   border-radius: 999px;
   color: var(--muted);
@@ -172,19 +172,17 @@ h1, h2, h3 {
   cursor: pointer;
 }
 
-/* Hover alap stílus (színek) */
 .auth-pill:hover {
   background: rgba(217,178,106,0.06);
   border-color: rgba(217,178,106,0.5);
   color: var(--gold);
 }
 
-/* Az ikon a jobb szélen, fix szélességgel */
 .auth-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-width: 40px; /* Fix hely az ikonnak */
+  min-width: 40px;
   height: 100%;
   flex-shrink: 0;
   transition: color 0.25s;
@@ -195,7 +193,7 @@ h1, h2, h3 {
   height: 17px;
 }
 
-/* ===== 1. BEJELENTKEZÉS / REGISZTRÁCIÓ (Szöveges) ===== */
+/* ===== 1. BEJELENTKEZÉS / REGISZTRÁCIÓ ===== */
 .auth-text {
   font-size: 13px;
   font-weight: 500;
@@ -207,28 +205,25 @@ h1, h2, h3 {
   padding-right: 4px;
 }
 
-/* Hoverre a szöveg megjelenik */
 .auth-pill:hover .auth-text {
   opacity: 1;
   transform: translateX(0);
 }
 
-/* Hoverre a kapszula kitágul */
 .auth-pill.left-expand:hover {
-  width: 140px; /* Bejelentkezés */
+  width: 140px;
 }
 .auth-pill.left-expand:last-child:hover {
-  width: 130px; /* Regisztráció */
+  width: 130px;
 }
 
-/* ===== 2. KERESŐ (Inputos) ===== */
+/* ===== 2. KERESŐ ===== */
 .search-pill {
   cursor: text;
 }
 
-/* Az input mező kitölti a maradék helyet, de alapból 0 széles */
 .search-input {
-  width: 0; /* Alapból nem foglal helyet */
+  width: 0;
   opacity: 0;
   border: none;
   background: transparent;
@@ -245,25 +240,70 @@ h1, h2, h3 {
   color: var(--muted);
 }
 
-/* Hoverre VAGY kattintásra (fókuszra) az input megjelenik és kitölti a helyet */
 .search-pill:hover .search-input,
 .search-pill:focus-within .search-input {
   width: 100%;
   opacity: 1;
 }
 
-/* Hoverre VAGY kattintásra a kereső kapszula kitágul */
 .search-pill.left-expand:hover,
 .search-pill.left-expand:focus-within {
-  width: 180px; /* Kereső szélessége */
+  width: 180px;
 }
 
-/* Hoverre VAGY kattintásra a háttér és a szöveg színe is aktív marad */
 .search-pill:hover,
 .search-pill:focus-within {
   background: rgba(217,178,106,0.06);
   border-color: rgba(217,178,106,0.5);
   color: var(--gold);
+}
+
+/* ===== TÉMAVÁLTÓ GOMB ===== */
+.theme-toggle {
+  background: transparent;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 100;
+  flex-shrink: 0;
+}
+
+.theme-toggle:hover {
+  border-color: var(--gold-hover);
+  background: rgba(217, 178, 106, 0.15);
+  box-shadow: 0 0 12px rgba(217, 178, 106, 0.4);
+}
+
+.theme-icon {
+  font-size: 18px;
+  position: absolute;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.sun-icon {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.moon-icon {
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+body.light-mode .sun-icon {
+  opacity: 0;
+  transform: scale(0.5);
+}
+body.light-mode .moon-icon {
+  opacity: 1;
+  transform: scale(1);
 }
 
 /* ===== HERO ===== */
@@ -326,47 +366,40 @@ h1, h2, h3 {
 }
 .btn-gold:hover svg { transform: translateX(4px); }
 
-/* ===== FILMtekercs ===== */
-.filmstrip {
+/* ===== FILMTEKERCS (Marquee-vel) ===== */
+.film-reel-container {
+  position: relative;
+  background: #0D0E14; /* Sötét filmtekercs alap */
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* A lyukak sorai (fent és lent) */
+.reel-holes {
   display: flex;
   justify-content: space-around;
   align-items: center;
   gap: 12px;
-  padding: 12px 0;
-  background: rgba(0,0,0,0.3);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+  padding: 8px 0;
+  background: #0A0B10; /* Kicsit sötétebb sáv a lyukaknak */
+  border-top: 2px solid #1A1B22;
+  border-bottom: 2px solid #1A1B22;
 }
-.filmstrip span {
-  width: 12px; height: 18px;
-  background: var(--gold);
-  opacity: 0.2;
+
+.reel-holes span {
+  width: 12px;
+  height: 16px;
+  background: #D9B26A; /* Arany lyukak */
+  opacity: 0.25;
   border-radius: 2px;
   flex-shrink: 0;
 }
-.filmstrip span:nth-child(3n) { opacity: 0.4; }
 
-/* ===== MARQUEE ===== */
-.marquee {
-  overflow: hidden;
-  background: rgba(0,0,0,0.2);
-  border-bottom: 1px solid var(--border);
-  padding: 18px 0;
-  position: relative;
-}
-.marquee::before, .marquee::after {
-  content: '';
-  position: absolute; top: 0; bottom: 0; width: 100px;
-  z-index: 2; pointer-events: none;
-}
-.marquee::before {
-  left: 0;
-  background: linear-gradient(90deg, var(--bg) 10%, transparent);
-}
-.marquee::after {
-  right: 0;
-  background: linear-gradient(-90deg, var(--bg) 10%, transparent);
-}
+/* A futó szöveg (marquee) */
 .marquee-track {
   display: flex;
   align-items: center;
@@ -374,7 +407,9 @@ h1, h2, h3 {
   white-space: nowrap;
   animation: marquee 40s linear infinite;
   width: max-content;
+  padding: 16px 0;
 }
+
 .marquee-track span {
   font-family: 'Playfair Display', serif;
   font-size: 20px;
@@ -384,16 +419,69 @@ h1, h2, h3 {
   text-transform: uppercase;
   font-weight: 500;
 }
+
 .marquee-track .dot {
   font-size: 10px;
   color: var(--muted);
   opacity: 0.5;
 }
+
+/* A szélek elhalványítása (maszk) */
+.film-reel-container::before,
+.film-reel-container::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 100px;
+  z-index: 2;
+  pointer-events: none;
+}
+.film-reel-container::before {
+  left: 0;
+  background: linear-gradient(90deg, #0D0E14 10%, transparent);
+}
+.film-reel-container::after {
+  right: 0;
+  background: linear-gradient(-90deg, #0D0E14 10%, transparent);
+}
+
 @keyframes marquee {
   from { transform: translateX(0); }
   to   { transform: translateX(-50%); }
 }
 
+/* Mobilnézet */
+@media (max-width: 520px) {
+  .marquee-track span { font-size: 16px; }
+  .marquee-track { gap: 28px; padding: 12px 0; }
+  .reel-holes span { width: 8px; height: 12px; }
+}
+
+/* ===== VILÁGOS MÓD (A filmtekercshez) ===== */
+body.light-mode .film-reel-container {
+  background: #F7F5F0;
+}
+body.light-mode .reel-holes {
+  background: #E8E4DA;
+  border-color: #D1CCC1;
+}
+body.light-mode .reel-holes span {
+  background: var(--gold);
+  opacity: 0.4;
+}
+body.light-mode .film-reel-container::before {
+  background: linear-gradient(90deg, #F7F5F0 10%, transparent);
+}
+body.light-mode .film-reel-container::after {
+  background: linear-gradient(-90deg, #F7F5F0 10%, transparent);
+}
+body.light-mode .marquee-track span {
+  color: var(--gold);
+  opacity: 0.9;
+}
+body.light-mode .marquee-track .dot {
+  color: var(--muted);
+}
 /* ===== FILMEK ===== */
 .movies { max-width: 1400px; margin: 0 auto; padding: 70px 32px 110px; }
 .section-head {
@@ -545,6 +633,7 @@ h1, h2, h3 {
   .filmstrip span { width: 8px; height: 12px; }
   .section-head h2 { font-size: 1.6rem; }
 }
+
 /* ===== MODAL (FELUGRÓ ABLAK) ===== */
 .modal-overlay {
   position: fixed;
@@ -700,7 +789,6 @@ h1, h2, h3 {
   line-height: 1.5;
 }
 
-/* Reszponzív (Mobilon egymás alá kerül) */
 @media (max-width: 768px) {
   .modal-split {
     flex-direction: column;
@@ -715,7 +803,6 @@ h1, h2, h3 {
 }
 
 /* ===== BUFFET OLDAL ===== */
-
 .buffet-page {
   position: relative;
   z-index: 1;
@@ -750,8 +837,6 @@ h1, h2, h3 {
   max-width: 480px;
 }
 
-/* Kategória navigáció */
-
 .buffet-categories {
   display: flex;
   flex-wrap: wrap;
@@ -779,8 +864,6 @@ h1, h2, h3 {
   background: rgba(217,178,106,.07);
 }
 
-/* Kategória szekciók */
-
 .buffet-section {
   margin-bottom: 75px;
   scroll-margin-top: 110px;
@@ -803,15 +886,11 @@ h1, h2, h3 {
   font-size: 13px;
 }
 
-/* Kártyarács */
-
 .buffet-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
   gap: 22px;
 }
-
-/* Termékkártya */
 
 .buffet-card {
   position: relative;
@@ -833,11 +912,7 @@ h1, h2, h3 {
   height: 180px;
   top: -100px;
   right: -80px;
-  background: radial-gradient(
-    circle,
-    rgba(217,178,106,.16),
-    transparent 70%
-  );
+  background: radial-gradient(circle, rgba(217,178,106,.16), transparent 70%);
   opacity: 0;
   transition: opacity .35s;
   pointer-events: none;
@@ -879,8 +954,6 @@ h1, h2, h3 {
   margin-bottom: 18px;
 }
 
-/* Méret és ár */
-
 .buffet-prices {
   display: flex;
   flex-direction: column;
@@ -907,22 +980,17 @@ h1, h2, h3 {
   font-size: 14px;
 }
 
-/* Mobilnézet */
-
 @media (max-width: 820px) {
   .buffet-page {
     padding: 0 22px 70px;
   }
-
   .buffet-hero {
     padding: 70px 0 50px;
   }
-
   .buffet-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
   }
-
   .buffet-card {
     padding: 19px;
   }
@@ -932,23 +1000,82 @@ h1, h2, h3 {
   .buffet-grid {
     grid-template-columns: 1fr;
   }
-
   .buffet-hero h1 {
     font-size: 2.5rem;
   }
-
   .buffet-heading h2 {
     font-size: 1.7rem;
   }
-
   .buffet-categories {
     gap: 8px;
   }
-
   .buffet-categories a {
     padding: 8px 12px;
     font-size: 12px;
   }
 }
 
+/* ========================================= */
+/* ===== VILÁGOS MÓD (Elegáns krém-téma) ==== */
+/* ========================================= */
+body.light-mode {
+  --bg: #F7F5F0;       /* Nagyon világos, meleg krémfehér */
+  --bg-2: #FFFFFF;     /* Tiszta fehér a gradiens aljához */
+  --card: #FFFFFF;     /* Kártyák háttere */
+  
+  --text: #1A1816;     /* Sötétbarna szöveg */
+  --muted: #736E68;    /* Melegszürke */
+  --border: rgba(0, 0, 0, 0.1);
+  --gold: #C99F4D;     /* Élénkebb arany */
+  --gold-hover: #B88D3D;
+}
 
+/* Navbar és háttér elemek világos módban */
+body.light-mode .navbar {
+  background: rgba(247, 245, 240, 0.85);
+}
+body.light-mode .filmstrip {
+  background: rgba(0, 0, 0, 0.03);
+}
+body.light-mode .marquee {
+  background: rgba(0, 0, 0, 0.02);
+}
+body.light-mode .marquee-track span {
+  color: var(--gold);
+  opacity: 0.9;
+}
+body.light-mode .marquee-track .dot {
+  color: var(--muted);
+}
+body.light-mode .filmstrip span {
+  background: var(--gold);
+  opacity: 0.3;
+}
+
+/* Kártyák (film poszterek, büfé kártyák, modal) világos módban */
+body.light-mode .poster {
+  background: linear-gradient(160deg, #F0EDE6, #E8E4DA);
+}
+body.light-mode .buffet-card {
+  background: linear-gradient(145deg, #FFFFFF, #F7F5F0);
+}
+body.light-mode .modal-left {
+  background: #F0EDE6;
+}
+
+/* Háttér animációk (filmtekercsek, rács) elhalványítása */
+body.light-mode .bg-grid {
+  opacity: 0;
+  background-image: none;
+}
+body.light-mode .bg-filmstrip-1,
+body.light-mode .bg-filmstrip-2 {
+  opacity: 0.05;
+  filter: sepia(1) brightness(1.5);
+}
+
+/* Alapból is eltüntetjük a rácsot, ha véletlenül látszana */
+.bg-grid {
+  opacity: 0;
+  background-image: none;
+}

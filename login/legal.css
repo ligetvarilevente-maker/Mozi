@@ -25,6 +25,7 @@ body {
     line-height: 1.7;
     position: relative;
     overflow-x: hidden;
+    transition: background 0.5s ease, color 0.5s ease;
 }
 
 h1,
@@ -82,25 +83,11 @@ h3 {
 }
 
 @keyframes grainShift {
-    0% {
-        transform: translate(0, 0);
-    }
-
-    25% {
-        transform: translate(-2%, -1%);
-    }
-
-    50% {
-        transform: translate(1%, 2%);
-    }
-
-    75% {
-        transform: translate(-1%, 1%);
-    }
-
-    100% {
-        transform: translate(0, 0);
-    }
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(-2%, -1%); }
+    50% { transform: translate(1%, 2%); }
+    75% { transform: translate(-1%, 1%); }
+    100% { transform: translate(0, 0); }
 }
 
 /* ===== VISSZA GOMB ===== */
@@ -148,6 +135,7 @@ h3 {
     border-radius: 20px;
     padding: 50px;
     box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+    transition: background 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
 }
 
 /* ===== FEJLÉC ===== */
@@ -262,26 +250,26 @@ h3 {
         font-size: 14px;
     }
 }
-/* ===== TÉMA VÁLTÓ GOMB ===== */
+
+/* ===== EMOJIS TÉMAVÁLTÓ ===== */
 .theme-toggle {
-    position: absolute;
-    top: 30px;
-    right: 30px;
     background: transparent;
     border: 1px solid var(--border);
     border-radius: 50%;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--muted);
     cursor: pointer;
+    color: var(--muted);
     transition: all 0.3s ease;
+    position: absolute;
+    top: 70px; /* Lejjebb tolva, hogy ne érjen össze a vissza gombbal */
+    right: 30px;
     z-index: 100;
 }
 
-/* A főoldalon a navbar-ban fixen van, ott relatív */
 .navbar .theme-toggle {
     position: relative;
     top: 0;
@@ -294,98 +282,140 @@ h3 {
     background: rgba(217, 178, 106, 0.1);
 }
 
-.theme-toggle svg {
-    width: 20px;
-    height: 20px;
+/* Az emoji ikonok alapbeállítása */
+.theme-icon {
+    font-size: 20px;
+    position: absolute;
+    transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
-/* ===== VILÁGOS MÓD SZÍNEI ===== */
+/* Alapból (sötét módban) a villanykörte látszik */
+.sun-icon {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Alapból a hold rejtve van */
+.moon-icon {
+    opacity: 0;
+    transform: scale(0.5);
+}
+
+/* Ha világos módban vagyunk, a villanykörte eltűnik, a hold megjelenik */
+body.light-mode .sun-icon {
+    opacity: 0;
+    transform: scale(0.5);
+}
+body.light-mode .moon-icon {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* ===== TELJES OLDALAS ÁTMENET ===== */
+body, .navbar, .auth-container, .main-content, .sidebar, .product-card, .legal-container {
+    transition: background 0.5s ease, background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease !important;
+}
+
+/* ===== VILÁGOS MÓD SZÍNEI (Visszafogottabb) ===== */
 body.light-mode {
-    --bg: #F2F0EA;
-    --bg-2: #F9F8F6;
-    --card: #FFFFFF;
-    --text: #2C2A28;
+    --bg: #E8E6E1;       /* Meleg világosszürke */
+    --bg-2: #F0EEE9;     /* Kicsit világosabb a gradienshez */
+    --card: #F4F3F0;     /* A kártyák háttere se legyen hófehér */
+    
+    --text: #2A2826;     /* Sötétbarna szöveg a tiszta fekete helyett */
     --muted: #6B6864;
-    --border: rgba(0, 0, 0, 0.08);
+    --border: rgba(0, 0, 0, 0.1);
+    --gold: #C99F4D;     /* Sötétebb arany, hogy látszódjon a világos háttéren */
 }
 
+/* Világos módban a rács legyen teljesen láthatatlan */
 body.light-mode .bg-grid {
-    background-image: linear-gradient(rgba(0,0,0,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px);
+    opacity: 0;
+    background-image: none;
 }
 
 body.light-mode .bg-glow-gold {
-    background: radial-gradient(circle, rgba(217,178,106,0.25), transparent 70%);
+    background: radial-gradient(circle, rgba(201, 159, 77, 0.2), transparent 70%);
 }
 
 body.light-mode .bg-glow-wine {
-    background: radial-gradient(circle, rgba(107,46,58,0.1), transparent 70%);
+    background: radial-gradient(circle, rgba(107, 46, 58, 0.08), transparent 70%);
 }
 
-body.light-mode .auth-container,
-body.light-mode .profile-container,
 body.light-mode .legal-container {
-    background: rgba(255, 255, 255, 0.9);
-    box-shadow: 0 15px 45px rgba(0,0,0,0.08);
-}
-
-body.light-mode .input-group input {
-    background: rgba(0,0,0,0.02);
-    color: var(--text);
-}
-
-body.light-mode .input-group input:focus {
-    background: #FFF;
-    box-shadow: 0 0 0 3px rgba(217,178,106,0.2);
-}
-
-body.light-mode .auth-tabs {
-    background: rgba(0,0,0,0.04);
-}
-
-body.light-mode .modal-content {
-    background: var(--card);
-}
-
-body.light-mode .password-display-box {
-    background: rgba(0,0,0,0.04);
-}
-
-body.light-mode .profile-sidebar {
-    background: rgba(0,0,0,0.02);
-}
-
-body.light-mode .nav-btn:hover {
-    background: rgba(0,0,0,0.05);
-}
-
-body.light-mode .empty-state {
-    background: rgba(0,0,0,0.03);
+    background: rgba(244, 243, 240, 0.9);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.08);
 }
 
 /* Filmtekercsek világos módban */
 body.light-mode .bg-filmstrip-1 {
-    opacity: 0.3;
-    box-shadow: 0 10px 40px rgba(217,178,106,0.15);
+    opacity: 0.15;
+    box-shadow: 0 10px 40px rgba(201, 159, 77, 0.1);
     filter: sepia(0.4) saturate(1.5) brightness(0.85);
 }
 
 body.light-mode .bg-filmstrip-2 {
-    opacity: 0.25;
-    box-shadow: 0 10px 40px rgba(107,46,58,0.1);
+    opacity: 0.1;
+    box-shadow: 0 10px 40px rgba(107, 46, 58, 0.05);
     filter: sepia(0.4) saturate(1.5) brightness(0.85);
 }
-
-body.light-mode .password-strength {
-    background: rgba(0, 0, 0, 0.15);
+.bg-grid {
+    opacity: 0;
+    background-image: none;
+}
+/* ===== TÉMAVÁLTÓ GOMB ===== */
+.theme-toggle {
+    background: transparent;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    z-index: 100;
 }
 
-/* Mobilon a gomb igazítása */
+.theme-toggle:hover {
+    border-color: var(--gold-hover);
+    background: rgba(217, 178, 106, 0.15);
+    box-shadow: 0 0 12px rgba(217, 178, 106, 0.4);
+}
+
+.theme-icon {
+    font-size: 20px;
+    position: absolute;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.sun-icon {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.moon-icon {
+    opacity: 0;
+    transform: scale(0.5);
+}
+
+body.light-mode .sun-icon {
+    opacity: 0;
+    transform: scale(0.5);
+}
+body.light-mode .moon-icon {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Mobilon */
 @media (max-width: 520px) {
     .theme-toggle {
         top: 20px;
         right: 20px;
-    }
-    .navbar .theme-toggle {
-        margin-right: 0;
     }
 }

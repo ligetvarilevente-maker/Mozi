@@ -39,7 +39,7 @@
       </nav>
 
       <div class="nav-actions">
-        <!-- Kereső -->
+        <!-- 1. Kereső -->
         <div class="auth-pill search-pill left-expand" aria-label="Keresés">
           <input type="text" class="search-input" placeholder="Keresés..." />
           <span class="auth-icon">
@@ -50,7 +50,7 @@
           </span>
         </div>
 
-        <!-- Vendég gombok (bejelentkezés / regisztráció) -->
+        <!-- 2. Vendég gombok (bejelentkezés / regisztráció) -->
         <div id="guest-buttons" style="display: flex; gap: 14px;">
           <a href="login.html" class="auth-pill left-expand" aria-label="Bejelentkezés">
             <span class="auth-text">Bejelentkezés</span>
@@ -75,9 +75,9 @@
           </a>
         </div>
 
-        <!-- Bejelentkezett felhasználó profilja (alapból rejtve) -->
+        <!-- 3. Bejelentkezett felhasználó profilja (alapból rejtve) -->
         <div id="user-profile" style="display: none; align-items: center; gap: 14px;">
-          <!-- Profil ikon kapszula (JAVÍTVA: profile.html) -->
+          <!-- Profil ikon kapszula -->
           <a href="profile.html" class="auth-pill left-expand" aria-label="Profil">
             <span class="auth-text">Profilom</span>
             <span class="auth-icon">
@@ -100,6 +100,12 @@
             </span>
           </button>
         </div>
+
+        <!-- 4. TÉMA VÁLTÓ GOMB (a legvégén, teljesen jobbra) -->
+        <button id="theme-toggle" class="theme-toggle" aria-label="Téma váltása">
+          <span class="theme-icon sun-icon">💡</span>
+          <span class="theme-icon moon-icon">🌙</span>
+        </button>
       </div>
     </div>
   </header>
@@ -119,18 +125,21 @@
     </div>
   </section>
 
-  <!-- Filmtekercs elválasztó -->
-  <div class="filmstrip" aria-hidden="true">
-    <span></span><span></span><span></span><span></span><span></span>
-    <span></span><span></span><span></span><span></span><span></span>
-    <span></span><span></span><span></span><span></span><span></span>
-    <span></span><span></span><span></span><span></span><span></span>
-    <span></span><span></span><span></span><span></span><span></span>
-    <span></span><span></span><span></span><span></span><span></span>
-  </div>
+  <!-- Filmtekercs (Marquee-vel egybeépítve) -->
+  <div class="film-reel-container" aria-label="Most vetítjük">
+    <!-- Felső lyuksor -->
+    <div class="reel-holes" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
 
-  <!-- MARQUEE -->
-  <div class="marquee" aria-label="Most vetítjük">
+    <!-- Futó szöveg -->
     <div class="marquee-track">
       <span>Most vetítjük</span>
       <span class="dot">◆</span>
@@ -160,6 +169,18 @@
       <span class="dot">◆</span>
       <span>Csillagpor</span>
       <span class="dot">◆</span>
+    </div>
+
+    <!-- Alsó lyuksor -->
+    <div class="reel-holes" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
     </div>
   </div>
 
@@ -363,6 +384,22 @@
         // Nincs bejelentkezve: megjelenítjük a vendég gombokat, elrejtjük a profilt
         document.getElementById('guest-buttons').style.display = 'flex';
         document.getElementById('user-profile').style.display = 'none';
+      }
+
+      // ===== SÖTÉT / VILÁGOS MÓD LOGIKA =====
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      const currentTheme = localStorage.getItem('theme');
+
+      if (currentTheme === 'light') {
+          document.body.classList.add('light-mode');
+      }
+
+      if (themeToggleBtn) {
+          themeToggleBtn.addEventListener('click', () => {
+              document.body.classList.toggle('light-mode');
+              const isLight = document.body.classList.contains('light-mode');
+              localStorage.setItem('theme', isLight ? 'light' : 'dark');
+          });
       }
     });
 
