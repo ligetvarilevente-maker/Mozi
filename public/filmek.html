@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="hu">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filmek | Midnight Cinema</title>
+    <link rel="stylesheet" href="filmek.css">
+</head>
+
+<body>
+
+    <!-- HÁTTÉR -->
+    <div class="bg-layer bg-grid"></div>
+    <div class="bg-layer bg-grain"></div>
+    <div class="bg-glow bg-glow-gold"></div>
+    <div class="bg-glow bg-glow-wine"></div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+
+        <div class="navbar-topline"></div>
+
+        <div class="nav-inner">
+
+            <a href="midnight.html" class="logo">
+                <span class="logo-text">MIDNIGHT <span>CINEMA</span></span>
+            </a>
+
+            <div class="nav-links">
+                <a href="midnight.html">Kezdőlap</a>
+                <a href="filmek.html" class="active">Filmek</a>
+                <a href="mozik.html">Mozik</a>
+                <a href="bufe.html">Büfé</a>
+            </div>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle" type="button">
+                    <span class="theme-icon sun-icon">☀</span>
+                    <span class="theme-icon moon-icon">☾</span>
+                </button>
+            </div>
+
+        </div>
+
+    </nav>
+
+    <!-- FILMEK OLDAL -->
+    <main class="movies-page">
+
+        <section class="movies-hero">
+
+            <p class="hero-kicker">MIDNIGHT CINEMA</p>
+
+            <h1>Fedezd fel a<br>filmek világát.</h1>
+
+            <p>
+                Válogass aktuális kínálatunkból, és találd meg
+                a következő kedvenc filmedet.
+            </p>
+
+        </section>
+
+        <!-- FILMEK -->
+        <section class="movies">
+
+            <div class="section-head">
+                <h2>Aktuális filmek</h2>
+                <span id="film-darabszam">Filmek betöltése...</span>
+            </div>
+
+            <div class="grid" id="film-container">
+
+                <p class="loading-text">Filmek betöltése...</p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        © 2026 Midnight Cinema – Minden jog fenntartva.
+    </footer>
+
+
+    <!-- FILMEK BETÖLTÉSE -->
+    <script>
+
+        async function filmekBetoltese() {
+
+            const filmContainer = document.getElementById("film-container");
+            const filmDarabszam = document.getElementById("film-darabszam");
+
+            try {
+
+                const valasz = await fetch("/api/filmek");
+
+                if (!valasz.ok) {
+                    throw new Error("Hiba a filmek lekérésekor.");
+                }
+
+                const filmek = await valasz.json();
+
+                filmContainer.innerHTML = "";
+
+                if (filmek.length === 0) {
+                    filmContainer.innerHTML = "<p>Jelenleg nincs elérhető film.</p>";
+                    filmDarabszam.textContent = "0 film";
+                    return;
+                }
+
+                filmDarabszam.textContent = filmek.length + " film";
+
+                filmek.forEach(film => {
+
+                    const kartya = document.createElement("div");
+                    kartya.classList.add("card");
+
+                    let kep = "";
+
+                    switch (film.film_id) {
+                        case 1:
+                            kep = "/kepek/jottmentbohocsantha.png";
+                            break;
+
+                        case 2:
+                            kep = "/kepek/orrbajnokkalandjai.png";
+                            break;
+
+                        case 3:
+                            kep = "/kepek/pancserbotond.png";
+                            break;
+
+                        case 4:
+                            kep = "/kepek/Sargalapos.jpeg";
+                            break;
+
+                        case 5:
+                            kep = "/kepek/kemenyseprofustjeles.jpeg";
+                            break;
+                    }
+
+                    kartya.innerHTML = `
+                        <div class="poster">
+
+                            <img
+                                src="${kep}"
+                                alt="${film.cim}"
+                                class="film-poster"
+                            >
+
+                            <div class="poster-overlay">
+
+                                <h3>${film.cim}</h3>
+
+                                <p class="poster-meta">
+                                    ${film.mufaj}
+                                    • ${film.hossz_perc} perc
+                                    • ${film.korhatar}+
+                                </p>
+
+                            </div>
+
+                            <a
+                                href="vetitesek.html?film_id=${film.film_id}"
+                                class="ticket-btn"
+                            >
+                                Vetítések megtekintése →
+                            </a>
+
+                        </div>
+                    `;
+
+                    filmContainer.appendChild(kartya);
+
+                });
+
+            } catch (error) {
+
+                console.error("Hiba:", error);
+
+                filmContainer.innerHTML =
+                    "<p class='error-text'>Nem sikerült betölteni a filmeket.</p>";
+
+                filmDarabszam.textContent = "Hiba";
+
+            }
+
+        }
+
+
+        // ===== TÉMAVÁLTÁS =====
+
+        const themeToggle = document.getElementById("theme-toggle");
+
+        if (localStorage.getItem("theme") === "light") {
+            document.body.classList.add("light-mode");
+        }
+
+        themeToggle.addEventListener("click", function () {
+
+            document.body.classList.toggle("light-mode");
+
+            if (document.body.classList.contains("light-mode")) {
+                localStorage.setItem("theme", "light");
+            } else {
+                localStorage.setItem("theme", "dark");
+            }
+
+        });
+
+
+        // ===== INDÍTÁS =====
+
+        filmekBetoltese();
+
+    </script>
+
+</body>
+
+</html>
