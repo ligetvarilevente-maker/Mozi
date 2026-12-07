@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Gép: 127.0.0.1
--- Létrehozás ideje: 2026. Dec 06. 14:21
+-- Létrehozás ideje: 2026. Dec 07. 20:20
 -- Kiszolgáló verziója: 10.11.19-MariaDB
 -- PHP verzió: 8.5.13
 
@@ -208,9 +208,61 @@ INSERT INTO `regisztracio` (`id`, `nev`, `emailcim`, `telszam`, `szuletesi_datum
 (2, 'ligetvari levente ', 'levente@gmail.com', '06204588855', '2000-02-02', 'Levente123@', 'admin', '2026-12-06 11:35:08'),
 (7, 'bandi bandi ', 'bandi@gmail.com', '06204588856', '2000-12-12', 'Bandi123@', 'user', '2026-12-06 12:24:44');
 
+-- --------------------------------------------------------
+
+--
+-- Tábla szerkezet ehhez a táblához `sorok`
+--
+
+CREATE TABLE `sorok` (
+  `sor_id` int(11) NOT NULL,
+  `terem_id` int(11) NOT NULL,
+  `sor_szam` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_hungarian_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Tábla szerkezet ehhez a táblához `ulesek`
+--
+
+CREATE TABLE `ulesek` (
+  `ules_id` int(11) NOT NULL,
+  `sor_id` int(11) NOT NULL,
+  `ules_szam` int(11) NOT NULL,
+  `ules_tipus` varchar(30) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_hungarian_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Tábla szerkezet ehhez a táblához `vetitesek`
+--
+
+CREATE TABLE `vetitesek` (
+  `vetites_id` int(11) NOT NULL,
+  `film_id` int(11) NOT NULL,
+  `terem_id` int(11) NOT NULL,
+  `kezdes` datetime NOT NULL,
+  `befejezes` datetime NOT NULL,
+  `jegyar` decimal(10,2) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_hungarian_ci;
+
 --
 -- Indexek a kiírt táblákhoz
 --
+
+--
+-- A tábla indexei `filmek`
+--
+ALTER TABLE `filmek`
+  ADD PRIMARY KEY (`film_id`);
+
+--
+-- A tábla indexei `mozitermek`
+--
+ALTER TABLE `mozitermek`
+  ADD PRIMARY KEY (`terem_id`);
 
 --
 -- A tábla indexei `regisztracio`
@@ -221,6 +273,28 @@ ALTER TABLE `regisztracio`
   ADD UNIQUE KEY `telszam_egyedi` (`telszam`);
 
 --
+-- A tábla indexei `sorok`
+--
+ALTER TABLE `sorok`
+  ADD PRIMARY KEY (`sor_id`),
+  ADD KEY `terem_id` (`terem_id`);
+
+--
+-- A tábla indexei `ulesek`
+--
+ALTER TABLE `ulesek`
+  ADD PRIMARY KEY (`ules_id`),
+  ADD KEY `sor_id` (`sor_id`);
+
+--
+-- A tábla indexei `vetitesek`
+--
+ALTER TABLE `vetitesek`
+  ADD PRIMARY KEY (`vetites_id`),
+  ADD KEY `film_id` (`film_id`),
+  ADD KEY `terem_id` (`terem_id`);
+
+--
 -- A kiírt táblák AUTO_INCREMENT értéke
 --
 
@@ -229,6 +303,47 @@ ALTER TABLE `regisztracio`
 --
 ALTER TABLE `regisztracio`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+
+--
+-- AUTO_INCREMENT a táblához `sorok`
+--
+ALTER TABLE `sorok`
+  MODIFY `sor_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT a táblához `ulesek`
+--
+ALTER TABLE `ulesek`
+  MODIFY `ules_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT a táblához `vetitesek`
+--
+ALTER TABLE `vetitesek`
+  MODIFY `vetites_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- Megkötések a kiírt táblákhoz
+--
+
+--
+-- Megkötések a táblához `sorok`
+--
+ALTER TABLE `sorok`
+  ADD CONSTRAINT `sorok_ibfk_1` FOREIGN KEY (`terem_id`) REFERENCES `mozitermek` (`terem_id`);
+
+--
+-- Megkötések a táblához `ulesek`
+--
+ALTER TABLE `ulesek`
+  ADD CONSTRAINT `ulesek_ibfk_1` FOREIGN KEY (`sor_id`) REFERENCES `sorok` (`sor_id`);
+
+--
+-- Megkötések a táblához `vetitesek`
+--
+ALTER TABLE `vetitesek`
+  ADD CONSTRAINT `vetitesek_ibfk_1` FOREIGN KEY (`film_id`) REFERENCES `filmek` (`film_id`),
+  ADD CONSTRAINT `vetitesek_ibfk_2` FOREIGN KEY (`terem_id`) REFERENCES `mozitermek` (`terem_id`);
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
