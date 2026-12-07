@@ -7,7 +7,9 @@
   <title>Fiók - Midnight Cinema</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="login.css" />
 </head>
 
@@ -23,7 +25,8 @@
 
   <!-- Vissza gomb -->
   <a href="midnight.html" class="back-link">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round">
       <path d="M19 12H5M12 19l-7-7 7-7" />
     </svg>
     Vissza a főoldalra
@@ -31,7 +34,8 @@
 
   <!-- TÉMA VÁLTÓ GOMB -->
   <button id="theme-toggle" class="theme-toggle" aria-label="Téma váltása">
-    <svg id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <svg id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round">
       <circle cx="12" cy="12" r="5"></circle>
       <line x1="12" y1="1" x2="12" y2="3"></line>
       <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -42,7 +46,8 @@
       <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
       <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
     </svg>
-    <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+    <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round" style="display: none;">
       <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
     </svg>
   </button>
@@ -54,7 +59,8 @@
       <!-- Logó -->
       <div class="auth-header">
         <a href="midnight.html" class="logo">
-          <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+            stroke-linecap="round" stroke-linejoin="round">
             <rect x="2" y="6" width="20" height="12" rx="2" />
             <path d="M6 6v12M18 6v12M2 10h4M2 14h4M18 10h4M18 14h4" />
           </svg>
@@ -90,7 +96,8 @@
             <div class="password-wrapper">
               <input type="password" id="login-password" name="login_password" placeholder="••••••••" required>
               <button type="button" class="toggle-password" onclick="togglePassword('login-password', this)">
-                <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
                   <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
                   <circle cx="12" cy="12" r="3"></circle>
                 </svg>
@@ -108,7 +115,8 @@
 
           <button type="submit" class="btn-gold btn-full">
             Bejelentkezés
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
               <path d="M5 12h14M13 6l6 6-6 6" />
             </svg>
           </button>
@@ -134,23 +142,25 @@
             <label for="reg-birth">Születési dátum</label>
             <input type="date" id="reg-birth" name="szuletesi_datum" min="1900-01-01" required>
           </div>
-          
+
           <div class="input-group">
             <label for="reg-password">Jelszó</label>
             <div class="password-wrapper">
               <input type="password" id="reg-password" name="jelszo" placeholder="••••••••" required>
               <button type="button" class="toggle-password" onclick="togglePassword('reg-password', this)">
-                <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
                   <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
                   <circle cx="12" cy="12" r="3"></circle>
                 </svg>
               </button>
             </div>
-            
+
             <div class="password-strength" id="password-strength">
               <div class="strength-bar" id="strength-bar"></div>
             </div>
-            <p class="password-hint" id="password-hint">A jelszónak tartalmaznia kell kis- és nagybetűt, számot és speciális karaktert.</p>
+            <p class="password-hint" id="password-hint">A jelszónak tartalmaznia kell kis- és nagybetűt, számot és
+              speciális karaktert.</p>
           </div>
 
           <div class="form-options">
@@ -160,14 +170,16 @@
                 <span class="checkmark"></span>
               </label>
               <span class="terms-text">
-                Elolvastam és elfogadom az <a href="aszf.html" target="_blank">Általános Szerződési Feltételeket</a>, valamint az <a href="privacy.html" target="_blank">Adatvédelmi Tájékoztatót</a>.
+                Elolvastam és elfogadom az <a href="aszf.html" target="_blank">Általános Szerződési Feltételeket</a>,
+                valamint az <a href="privacy.html" target="_blank">Adatvédelmi Tájékoztatót</a>.
               </span>
             </div>
           </div>
 
           <button type="submit" class="btn-gold btn-full">
             Fiók létrehozása
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
               <path d="M5 12h14M13 6l6 6-6 6" />
             </svg>
           </button>
@@ -181,11 +193,13 @@
   <div id="forgot-modal" class="modal-overlay" style="display: none;">
     <div class="modal-content" style="max-width: 400px;">
       <button class="modal-close" id="forgot-close-btn" style="display: none;">&times;</button>
-      
+
       <div style="padding: 40px;">
-        <h2 style="font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 10px; color: var(--text);">Elfelejtett jelszó</h2>
-        <p id="forgot-desc" style="color: var(--muted); font-size: 14px; margin-bottom: 20px;">Add meg az e-mail címedet, és generálunk egy új ideiglenes jelszót.</p>
-        
+        <h2 style="font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 10px; color: var(--text);">
+          Elfelejtett jelszó</h2>
+        <p id="forgot-desc" style="color: var(--muted); font-size: 14px; margin-bottom: 20px;">Add meg az e-mail
+          címedet, és generálunk egy új ideiglenes jelszót.</p>
+
         <div id="forgotMessage" class="form-message"></div>
 
         <form id="forgotForm">
@@ -200,13 +214,15 @@
           <div class="password-display-box">
             <span id="generated-password-text"></span>
             <button type="button" class="copy-btn" id="copy-password-btn" title="Jelszó másolása">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
                 <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                 <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
               </svg>
             </button>
           </div>
-          <button type="button" class="btn-gold btn-full" id="finish-forgot-btn" style="margin-top: 15px;" disabled>Kimásoltam, vissza a bejelentkezéshez</button>
+          <button type="button" class="btn-gold btn-full" id="finish-forgot-btn" style="margin-top: 15px;"
+            disabled>Kimásoltam, vissza a bejelentkezéshez</button>
         </div>
 
       </div>
@@ -217,12 +233,15 @@
   <div id="success-modal" class="modal-overlay" style="display: none; z-index: 2000;">
     <div class="modal-content" style="max-width: 350px; text-align: center; padding: 40px;">
       <!-- Zöld pipa ikon -->
-      <svg viewBox="0 0 24 24" fill="none" stroke="#7FE7C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 60px; height: 60px; margin-bottom: 20px;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#7FE7C4" stroke-width="2" stroke-linecap="round"
+        stroke-linejoin="round" style="width: 60px; height: 60px; margin-bottom: 20px;">
         <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
         <polyline points="22 4 12 14.01 9 11.01"></polyline>
       </svg>
-      <h2 style="font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 10px; color: var(--text);">Sikeres regisztráció!</h2>
-      <p style="color: var(--muted); font-size: 14px; margin-bottom: 25px;">Most már bejelentkezhetsz az új fiókodba.</p>
+      <h2 style="font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 10px; color: var(--text);">
+        Sikeres regisztráció!</h2>
+      <p style="color: var(--muted); font-size: 14px; margin-bottom: 25px;">Most már bejelentkezhetsz az új fiókodba.
+      </p>
       <button id="close-success-btn" class="btn-gold btn-full">Tovább a bejelentkezéshez</button>
     </div>
   </div>
@@ -266,40 +285,40 @@
     const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/;
 
     function updatePasswordStrength() {
-        if (!regPasswordInput || !strengthBar || !passwordHint) return;
-        const val = regPasswordInput.value;
+      if (!regPasswordInput || !strengthBar || !passwordHint) return;
+      const val = regPasswordInput.value;
 
-        const hasLength = val.length >= 8;
-        const hasLowerAndUpper = /[a-z]/.test(val) && /[A-Z]/.test(val);
-        const hasNumber = /\d/.test(val);
-        const hasSpecial = /[@$!%*?&]/.test(val);
+      const hasLength = val.length >= 8;
+      const hasLowerAndUpper = /[a-z]/.test(val) && /[A-Z]/.test(val);
+      const hasNumber = /\d/.test(val);
+      const hasSpecial = /[@$!%*?&]/.test(val);
 
-        let strength = 0;
-        if (hasLength) strength++;
-        if (hasLowerAndUpper) strength++;
-        if (hasNumber) strength++;
-        if (hasSpecial) strength++;
+      let strength = 0;
+      if (hasLength) strength++;
+      if (hasLowerAndUpper) strength++;
+      if (hasNumber) strength++;
+      if (hasSpecial) strength++;
 
-        strengthBar.className = 'strength-bar';
-        strengthBar.style.width = '';
-        passwordHint.className = 'password-hint';
+      strengthBar.className = 'strength-bar';
+      strengthBar.style.width = '';
+      passwordHint.className = 'password-hint';
 
-        if (val.length === 0) return;
+      if (val.length === 0) return;
 
-        if (strength <= 2) {
-            strengthBar.classList.add('weak');
-        } else if (strength === 3) {
-            strengthBar.classList.add('medium');
-        } else if (strength === 4 && passwordRegex.test(val)) {
-            strengthBar.classList.add('strong');
-            passwordHint.classList.add('valid');
-        }
+      if (strength <= 2) {
+        strengthBar.classList.add('weak');
+      } else if (strength === 3) {
+        strengthBar.classList.add('medium');
+      } else if (strength === 4 && passwordRegex.test(val)) {
+        strengthBar.classList.add('strong');
+        passwordHint.classList.add('valid');
+      }
     }
 
     if (regPasswordInput) {
-        regPasswordInput.addEventListener('input', updatePasswordStrength);
-        regPasswordInput.addEventListener('change', updatePasswordStrength);
-        updatePasswordStrength();
+      regPasswordInput.addEventListener('input', updatePasswordStrength);
+      regPasswordInput.addEventListener('change', updatePasswordStrength);
+      updatePasswordStrength();
     }
     window.addEventListener('pageshow', updatePasswordStrength);
 
@@ -313,7 +332,7 @@
 
       const termsCheckbox = document.getElementById('terms-checkbox');
       const termsContainer = document.getElementById('terms-container');
-      
+
       const nevInput = document.getElementById('reg-name');
       const emailInput = document.getElementById('reg-email');
       const telInput = document.getElementById('reg-tel');
@@ -325,80 +344,80 @@
 
       // 1. Név ellenőrzése
       if (!nevInput.value.trim()) {
-          nevInput.classList.add('input-error');
-          isValid = false;
-          if (!firstError) firstError = nevInput;
+        nevInput.classList.add('input-error');
+        isValid = false;
+        if (!firstError) firstError = nevInput;
       } else {
-          nevInput.classList.remove('input-error');
+        nevInput.classList.remove('input-error');
       }
 
       // 2. Szigorúbb Email formátum ellenőrzése
       const emailRegex = /^[a-zA-Z0-9._%+-]+@(gmail|yahoo|hotmail|freemail|citromail|outlook)\.[a-z]{2,}$/i;
       if (!emailInput.value.trim() || !emailRegex.test(emailInput.value)) {
-          emailInput.classList.add('input-error');
-          isValid = false;
-          if (!firstError) firstError = emailInput;
+        emailInput.classList.add('input-error');
+        isValid = false;
+        if (!firstError) firstError = emailInput;
       } else {
-          emailInput.classList.remove('input-error');
+        emailInput.classList.remove('input-error');
       }
 
       // 3. Telefonszám ellenőrzése (Magyar formátum: 06 vagy +36, majd 9 számjegy)
       const telRegex = /^(\+36|06)[0-9]{9}$/;
       const cleanTel = telInput.value.replace(/[\s-]/g, '');
-      
+
       if (!telInput.value.trim() || !telRegex.test(cleanTel)) {
-          telInput.classList.add('input-error');
-          isValid = false;
-          if (!firstError) firstError = telInput;
+        telInput.classList.add('input-error');
+        isValid = false;
+        if (!firstError) firstError = telInput;
       } else {
-          telInput.classList.remove('input-error');
+        telInput.classList.remove('input-error');
       }
 
       // 4. Dátum ellenőrzése
       if (!birthInput.value) {
-          birthInput.classList.add('input-error');
-          isValid = false;
-          if (!firstError) firstError = birthInput;
+        birthInput.classList.add('input-error');
+        isValid = false;
+        if (!firstError) firstError = birthInput;
       } else {
-          birthInput.classList.remove('input-error');
+        birthInput.classList.remove('input-error');
       }
 
       // 5. Jelszó mező ürességének ellenőrzése
       if (!passInput.value) {
-          passInput.classList.add('input-error');
-          isValid = false;
-          if (!firstError) firstError = passInput;
+        passInput.classList.add('input-error');
+        isValid = false;
+        if (!firstError) firstError = passInput;
       } else {
-          passInput.classList.remove('input-error');
+        passInput.classList.remove('input-error');
       }
 
       // 6. Checkbox ellenőrzése
       if (!termsCheckbox.checked) {
-          termsContainer.classList.add('checkbox-error');
-          isValid = false;
-          if (!firstError) firstError = termsCheckbox;
+        termsContainer.classList.add('checkbox-error');
+        isValid = false;
+        if (!firstError) firstError = termsCheckbox;
       } else {
-          termsContainer.classList.remove('checkbox-error');
+        termsContainer.classList.remove('checkbox-error');
       }
 
       // Ha bármi hiba van, megállunk
       if (!isValid) {
-          msgBox.textContent = 'Kérjük, tölts ki minden mezőt helyesen, és fogadd el a feltételeket!';
-          msgBox.classList.add('error');
-          
-          if (firstError) {
-              firstError.focus({ preventScroll: true });
-              firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          }
-          return; 
+        msgBox.textContent = 'Kérjük, tölts ki minden mezőt helyesen, és fogadd el a feltételeket!';
+        msgBox.classList.add('error');
+
+        if (firstError) {
+          firstError.focus({ preventScroll: true });
+          firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        return;
       }
 
       // 7. Jelszó erősség ellenőrzése
       const jelszo = passInput.value;
       if (!passwordRegex.test(jelszo)) {
-          msgBox.textContent = 'A jelszónak legalább 8 karakter hosszúnak kell lennie, és tartalmaznia kell kisbetűt, nagybetűt, számot, valamint speciális karaktert (@$!%*?&).';
-          msgBox.classList.add('error');
-          return; 
+        msgBox.textContent = 'A jelszónak legalább 8 karakter hosszúnak kell lennie, és tartalmaznia kell kisbetűt, nagybetűt, számot, valamint speciális karaktert (@$!%*?&).';
+        msgBox.classList.add('error');
+        return;
       }
 
       // 8. Adatok küldése
@@ -419,10 +438,10 @@
         if (result.success) {
           msgBox.textContent = 'Sikeres regisztráció! Most már bejelentkezhetsz.';
           msgBox.classList.add('success');
-          
+
           document.getElementById('tab-login').checked = true;
           document.getElementById('registerForm').reset();
-          
+
           strengthBar.style.width = '0%';
           strengthBar.className = 'strength-bar';
           passwordHint.className = 'password-hint';
@@ -443,7 +462,7 @@
     });
 
     // 6. Bejelentkezés kezelése
-    document.querySelector('.form-login').addEventListener('submit', async function(e) {
+    document.querySelector('.form-login').addEventListener('submit', async function (e) {
       e.preventDefault();
       const msgBox = document.getElementById('loginMessage');
       msgBox.className = 'form-message';
@@ -481,7 +500,7 @@
     const forgotCloseBtn = document.getElementById('forgot-close-btn');
     const forgotForm = document.getElementById('forgotForm');
     const forgotMessage = document.getElementById('forgotMessage');
-    
+
     const newPasswordSection = document.getElementById('new-password-section');
     const generatedPasswordText = document.getElementById('generated-password-text');
     const copyPasswordBtn = document.getElementById('copy-password-btn');
@@ -495,13 +514,13 @@
         e.preventDefault();
         forgotModal.style.display = 'flex';
         setTimeout(() => forgotModal.classList.add('active'), 10);
-        
+
         forgotMessage.className = 'form-message';
         forgotMessage.textContent = '';
         forgotForm.style.display = 'block';
         newPasswordSection.style.display = 'none';
         forgotDesc.style.display = 'block';
-        forgotCloseBtn.style.display = 'none'; 
+        forgotCloseBtn.style.display = 'none';
         copyPasswordBtn.classList.remove('copied');
         finishForgotBtn.disabled = true;
         finishForgotBtn.textContent = 'Kimásoltam, vissza a bejelentkezéshez';
@@ -531,7 +550,7 @@
       forgotForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const email = document.getElementById('forgot-email').value;
-        
+
         forgotMessage.className = 'form-message';
         forgotMessage.textContent = '';
 
@@ -546,12 +565,12 @@
 
           if (result.success) {
             generatedPassword = result.ujJelszo;
-            
+
             forgotForm.style.display = 'none';
             forgotDesc.style.display = 'none';
             newPasswordSection.style.display = 'block';
             generatedPasswordText.textContent = generatedPassword;
-            
+
             forgotMessage.textContent = 'Sikeres jelszócsere! Kérjük, másold ki az új jelszót.';
             forgotMessage.classList.add('success');
           } else {
@@ -570,15 +589,15 @@
       copyPasswordBtn.addEventListener('click', async () => {
         try {
           await navigator.clipboard.writeText(generatedPassword);
-          
+
           copyPasswordBtn.classList.add('copied');
           finishForgotBtn.disabled = false;
           finishForgotBtn.textContent = 'Tovább a bejelentkezéshez';
-          
+
           copyPasswordBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
-          
+
           forgotCloseBtn.style.display = 'block';
-          
+
         } catch (err) {
           alert('Nem sikerült a másolás. Kérjük, jelöld ki kézzel a jelszót!');
         }
@@ -589,12 +608,12 @@
       finishForgotBtn.addEventListener('click', () => {
         forgotModal.classList.remove('active');
         setTimeout(() => forgotModal.style.display = 'none', 300);
-        
+
         const emailInput = document.getElementById('forgot-email').value;
         if (emailInput) {
           document.getElementById('login-email').value = emailInput;
         }
-        
+
         document.getElementById('login-password').focus();
       });
     }
@@ -606,47 +625,47 @@
 
     const currentTheme = localStorage.getItem('theme');
     if (currentTheme === 'light') {
-        document.body.classList.add('light-mode');
-        if (iconSun && iconMoon) {
-            iconSun.style.display = 'none';
-            iconMoon.style.display = 'block';
-        }
+      document.body.classList.add('light-mode');
+      if (iconSun && iconMoon) {
+        iconSun.style.display = 'none';
+        iconMoon.style.display = 'block';
+      }
     }
 
     if (themeToggleBtn) {
-        themeToggleBtn.addEventListener('click', () => {
-            document.body.classList.toggle('light-mode');
-            const isLight = document.body.classList.contains('light-mode');
-            if (iconSun && iconMoon) {
-                iconSun.style.display = isLight ? 'none' : 'block';
-                iconMoon.style.display = isLight ? 'block' : 'none';
-            }
-            if (isLight) {
-                localStorage.setItem('theme', 'light');
-            } else {
-                localStorage.setItem('theme', 'dark');
-            }
-        });
+      themeToggleBtn.addEventListener('click', () => {
+        document.body.classList.toggle('light-mode');
+        const isLight = document.body.classList.contains('light-mode');
+        if (iconSun && iconMoon) {
+          iconSun.style.display = isLight ? 'none' : 'block';
+          iconMoon.style.display = isLight ? 'block' : 'none';
+        }
+        if (isLight) {
+          localStorage.setItem('theme', 'light');
+        } else {
+          localStorage.setItem('theme', 'dark');
+        }
+      });
     }
 
     // 9. Piros keret eltüntetése gépeléskor
     const inputsToValidate = document.querySelectorAll('#registerForm input');
-    
-    inputsToValidate.forEach(input => {
-        input.addEventListener('input', function() {
-            if (this.value.trim() !== '') {
-                this.classList.remove('input-error');
-            }
-        });
 
-        if (input.type === 'checkbox') {
-            input.addEventListener('change', function() {
-                const termsContainer = document.getElementById('terms-container');
-                if (this.checked) {
-                    termsContainer.classList.remove('checkbox-error');
-                }
-            });
+    inputsToValidate.forEach(input => {
+      input.addEventListener('input', function () {
+        if (this.value.trim() !== '') {
+          this.classList.remove('input-error');
         }
+      });
+
+      if (input.type === 'checkbox') {
+        input.addEventListener('change', function () {
+          const termsContainer = document.getElementById('terms-container');
+          if (this.checked) {
+            termsContainer.classList.remove('checkbox-error');
+          }
+        });
+      }
     });
 
     // 10. Sikeres regisztráció modal bezárása
