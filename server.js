@@ -46,6 +46,7 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use(express.static(path.join(__dirname, 'login')));
 app.use(express.static(path.join(__dirname, 'public')));
+app.use('/kepek', express.static('E:/kepek'));
 
 app.use((req, res, next) => {
     res.on('finish', () => {
@@ -373,6 +374,71 @@ app.post('/api/admin/bufe', async (req, res) => {
     } catch (err) {
         res.status(500).json({ success: false, error: err.message });
     }
+});
+
+
+// ===== FILMEK LEKÉRÉSE =====
+
+app.get('/api/filmek', async (req, res) => {
+
+    try {
+
+        const [filmek] = await pool.query(
+            'SELECT * FROM filmek ORDER BY film_id'
+        );
+
+        res.json(filmek);
+
+    } catch (error) {
+
+        console.error('Filmek lekérési hiba:', error);
+
+        res.status(500).json({
+            error: 'Nem sikerült lekérni a filmeket.'
+        });
+
+    }
+
+});
+
+
+// ===== EGY FILM LEKÉRÉSE =====
+
+app.get('/api/filmek/:id', async (req, res) => {
+
+    try {
+
+        const filmId = Number(req.params.id);
+
+        if (!Number.isInteger(filmId) || filmId <= 0) {
+            return res.status(400).json({
+                error: 'Érvénytelen filmazonosító.'
+            });
+        }
+
+        const [filmek] = await pool.query(
+            'SELECT * FROM filmek WHERE film_id = ?',
+            [filmId]
+        );
+
+        if (filmek.length === 0) {
+            return res.status(404).json({
+                error: 'A film nem található.'
+            });
+        }
+
+        res.json(filmek[0]);
+
+    } catch (error) {
+
+        console.error('Film lekérési hiba:', error);
+
+        res.status(500).json({
+            error: 'Nem sikerült lekérni a filmet.'
+        });
+
+    }
+
 });
 
 // 404 kezelés
