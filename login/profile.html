@@ -142,7 +142,8 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       // 1. Bejelentkezés ellenőrzése
-      const userString = localStorage.getItem('bejelentkezettUser');
+      // Mindkét tárolóból próbáljuk betölteni
+      const userString = localStorage.getItem('bejelentkezettUser') || sessionStorage.getItem('bejelentkezettUser');
       if (!userString) {
         window.location.href = 'login.html';
         return;
@@ -194,9 +195,9 @@
       // 4. Kijelentkezés
       document.getElementById('logout-btn-sidebar').addEventListener('click', () => {
         localStorage.removeItem('bejelentkezettUser');
+        sessionStorage.removeItem('bejelentkezettUser'); // <-- Ezt add hozzá
         window.location.href = 'midnight.html';
       });
-
       // 5. Jelszó megjelenítése
       window.togglePassword = function(inputId, btn) {
         const input = document.getElementById(inputId);

@@ -405,13 +405,18 @@
         msgBox.classList.add('error');
         return;
       }
+      
+    // 8. Adatok küldése
+      // Név formázása: minden szó első betűje nagy, a többi kicsi
+      const rawNev = nevInput.value.trim();
+      const nev = rawNev.split(' ').map(word => {
+          if (word.length === 0) return '';
+          return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+      }).join(' ');
 
-      // 8. Adatok küldése
-      const nev = nevInput.value;
       const emailcim = emailInput.value;
       const telszam = telInput.value;
       const szuletesi_datum = birthInput.value;
-
       try {
         const response = await fetch('/api/register', {
           method: 'POST',
@@ -467,7 +472,19 @@
         const result = await response.json();
 
         if (result.success) {
-          localStorage.setItem('bejelentkezettUser', JSON.stringify(result.user));
+          // Emlékezz rám checkbox ellenőrzése
+          const rememberMe = document.querySelector('.remember-me input[type="checkbox"]').checked;
+          
+          if (rememberMe) {
+              // Ha be van pipálva, localStorage-ba mentjük (megmarad bezárás után is)
+              localStorage.setItem('bejelentkezettUser', JSON.stringify(result.user));
+              sessionStorage.removeItem('bejelentkezettUser');
+          } else {
+              // Ha nincs bepipálva, csak a munkamenetre (sessionStorage) mentjük
+              sessionStorage.setItem('bejelentkezettUser', JSON.stringify(result.user));
+              localStorage.removeItem('bejelentkezettUser');
+          }
+          
           window.location.href = 'midnight.html';
         } else {
           msgBox.textContent = result.error;

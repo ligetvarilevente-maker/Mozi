@@ -330,7 +330,7 @@
             });
 
             // 1. Admin ellenőrzés
-            const userString = localStorage.getItem('bejelentkezettUser');
+            const userString = localStorage.getItem('bejelentkezettUser') || sessionStorage.getItem('bejelentkezettUser');
             if (!userString) { window.location.href = 'login.html'; return; }
             const user = JSON.parse(userString);
             if (user.szerepkor !== 'admin') {
