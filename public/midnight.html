@@ -374,8 +374,8 @@
   <script>
     // 1. Felhasználói állapot ellenőrzése betöltéskor
     document.addEventListener('DOMContentLoaded', () => {
-      // Először a localStorage-t, majd a sessionStorage-t nézzük
-      const userString = localStorage.getItem('bejelentkezettUser') || sessionStorage.getItem('bejelentkezettUser');
+      const userString = localStorage.getItem('bejelentkezettUser');
+      
       if (userString) {
         // Be van jelentkezve: elrejtjük a vendég gombokat, megjelenítjük a profilt
         document.getElementById('guest-buttons').style.display = 'none';
@@ -407,7 +407,6 @@
     document.addEventListener('click', function(e) {
       if (e.target.closest('#logout-btn')) {
         localStorage.removeItem('bejelentkezettUser');
-        sessionStorage.removeItem('bejelentkezettUser');
         window.location.reload(); // Újratöltjük az oldalt
       }
     });

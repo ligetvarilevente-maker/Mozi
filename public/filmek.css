@@ -316,10 +316,10 @@ body:has(.movies-page) {
    FILM GRID
 ========================================== */
 
-.movies .grid {
+.grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 32px;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 25px;
 }
 
 /* FILMKÁRTYÁK */
