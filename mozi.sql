@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.3
+-- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
 -- Gép: 127.0.0.1
--- Létrehozás ideje: 2026. Dec 08. 01:50
--- Kiszolgáló verziója: 10.11.19-MariaDB
--- PHP verzió: 8.5.13
+-- Létrehozás ideje: 2026. Dec 08. 11:12
+-- Kiszolgáló verziója: 10.4.32-MariaDB
+-- PHP verzió: 8.2.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -186,6 +186,32 @@ INSERT INTO `mozitermek` (`terem_id`, `terem_nev`, `terem_tipus`, `sorok_szama`,
 (3, '3-as terem', 'Normál terem', 10, 160),
 (4, 'MADMINI terem', 'Kisterem', 6, 60),
 (5, 'MADMAX terem', 'Nagyterem', 14, 252);
+
+-- --------------------------------------------------------
+
+--
+-- Tábla szerkezet ehhez a táblához `regisztracio`
+--
+
+CREATE TABLE `regisztracio` (
+  `id` int(11) NOT NULL,
+  `nev` varchar(100) NOT NULL,
+  `emailcim` varchar(150) NOT NULL,
+  `telszam` varchar(30) NOT NULL,
+  `szuletesi_datum` date NOT NULL,
+  `jelszo` varchar(255) NOT NULL,
+  `szerepkor` varchar(20) NOT NULL DEFAULT 'user',
+  `regisztralt_datum` timestamp NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- A tábla adatainak kiíratása `regisztracio`
+--
+
+INSERT INTO `regisztracio` (`id`, `nev`, `emailcim`, `telszam`, `szuletesi_datum`, `jelszo`, `szerepkor`, `regisztralt_datum`) VALUES
+(1, 'Teszt', 'teszt@gmail.com', '06204588854', '1899-11-30', 'Teszt123', 'user', '2026-11-24 19:37:51'),
+(2, 'ligetvari levente ', 'levente@gmail.com', '06204588855', '2000-02-02', 'Levente123@', 'admin', '2026-12-06 10:35:08'),
+(7, 'bandi bandi ', 'bandi@gmail.com', '06204588856', '2000-12-12', 'Bandi123@', 'user', '2026-12-06 11:24:44');
 
 -- --------------------------------------------------------
 
