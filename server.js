@@ -87,12 +87,18 @@ app.post('/api/register', async (req, res) => {
             return res.status(400).json({ success: false, error: 'Minden mező kitöltése kötelező!' });
         }
 
+        // Név formázása a háttérben (így akkor is formázott lesz, ha valaki API-ból küldi)
+        const formattedNev = nev.trim().split(' ').map(word => {
+            if (word.length === 0) return '';
+            return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+        }).join(' ');
+
         const [result] = await pool.query(
             'INSERT INTO regisztracio (nev, emailcim, telszam, szuletesi_datum, jelszo) VALUES (?, ?, ?, ?, ?)',
-            [nev, emailcim, telszam, szuletesi_datum, jelszo]
+            [formattedNev, emailcim, telszam, szuletesi_datum, jelszo]
         );
-
-        const newUser = { id: result.insertId, nev, emailcim, telszam, szuletesi_datum };
+        
+        const newUser = { id: result.insertId, nev: formattedNev, emailcim, telszam, szuletesi_datum };
         writeToJsonFile('REGISZTRACIO', newUser);
         res.status(201).json({ success: true, message: 'Sikeres regisztráció!', data: newUser });
     } catch (err) {
