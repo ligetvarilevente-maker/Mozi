@@ -365,6 +365,17 @@ app.get('/api/bufe', async (req, res) => {
     }
 });
 
+// ÚJ VÉGPONT: A menük lekérése a HTML oldal számára
+app.get('/api/menu', async (req, res) => {
+    try {
+        const [rows] = await pool.query('SELECT * FROM menu');
+        res.status(200).json(rows); 
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+
 // Új büfé termék hozzáadása
 app.post('/api/admin/bufe', async (req, res) => {
     try {
@@ -446,6 +457,238 @@ app.get('/api/filmek/:id', async (req, res) => {
     }
 
 });
+
+// Egy film jövőbeli vetítéseinek lekérése
+app.get('/api/filmek/:id/vetitesek', async (req, res) => {
+    try {
+        const filmId = Number(req.params.id);
+
+        if (!Number.isInteger(filmId) || filmId <= 0) {
+            return res.status(400).json({
+                error: 'Érvénytelen filmazonosító.'
+            });
+        }
+
+        const [vetitesek] = await pool.query(`
+            SELECT
+                v.vetites_id,
+                v.film_id,
+                v.terem_id,
+                DATE_FORMAT(v.kezdes, '%Y-%m-%d %H:%i') AS kezdes,
+                DATE_FORMAT(v.befejezes, '%Y-%m-%d %H:%i') AS befejezes,
+                v.jegyar,
+                f.cim,
+                m.terem_nev,
+                m.terem_tipus
+            FROM vetitesek v
+            INNER JOIN filmek f ON v.film_id = f.film_id
+            INNER JOIN mozitermek m ON v.terem_id = m.terem_id
+            WHERE v.film_id = ?
+            AND v.kezdes >= NOW()
+            ORDER BY v.kezdes ASC
+        `, [filmId]);
+
+        res.json(vetitesek);
+
+    } catch (error) {
+        console.error('Vetítések lekérési hiba:', error);
+
+        res.status(500).json({
+            error: 'Nem sikerült lekérni a vetítéseket.'
+        });
+    }
+});
+
+// Egy vetítés adatainak és székeinek lekérése
+app.get('/api/vetitesek/:id/ulesek', async (req, res) => {
+    try {
+        const vetitesId = Number(req.params.id);
+
+        if (!Number.isInteger(vetitesId) || vetitesId <= 0) {
+            return res.status(400).json({
+                error: 'Érvénytelen vetítésazonosító.'
+            });
+        }
+
+        const [vetitesek] = await pool.query(`
+            SELECT
+                v.vetites_id,
+                v.terem_id,
+                v.jegyar,
+                DATE_FORMAT(v.kezdes, '%Y-%m-%d %H:%i') AS kezdes,
+                f.cim,
+                m.terem_nev
+            FROM vetitesek v
+            INNER JOIN filmek f ON v.film_id = f.film_id
+            INNER JOIN mozitermek m ON v.terem_id = m.terem_id
+            WHERE v.vetites_id = ?
+        `, [vetitesId]);
+
+        if (vetitesek.length === 0) {
+            return res.status(404).json({
+                error: 'A vetítés nem található.'
+            });
+        }
+
+        const vetites = vetitesek[0];
+
+        const [ulesek] = await pool.query(`
+            SELECT
+                u.ules_id,
+                s.sor_szam,
+                u.ules_szam,
+                u.ules_tipus,
+                IF(fh.foglalas_id IS NULL, 0, 1) AS foglalt
+            FROM sorok s
+            INNER JOIN ulesek u ON u.sor_id = s.sor_id
+            LEFT JOIN foglalt_helyek fh
+                ON fh.ules_id = u.ules_id
+                AND fh.vetites_id = ?
+            WHERE s.terem_id = ?
+            ORDER BY s.sor_szam, u.ules_szam
+        `, [vetitesId, vetites.terem_id]);
+
+        res.json({
+            vetites: vetites,
+            ulesek: ulesek
+        });
+
+    } catch (error) {
+        console.error('Ülések lekérési hiba:', error);
+
+        res.status(500).json({
+            error: 'Nem sikerült lekérni az üléseket.'
+        });
+    }
+});
+
+
+// Kiválasztott helyek lefoglalása
+app.post('/api/vetitesek/:id/foglalas', async (req, res) => {
+    let connection;
+
+    try {
+        const vetitesId = Number(req.params.id);
+        const ulesek = req.body.ulesek;
+
+        if (!Number.isInteger(vetitesId) || vetitesId <= 0) {
+            return res.status(400).json({
+                error: 'Érvénytelen vetítésazonosító.'
+            });
+        }
+
+        if (!Array.isArray(ulesek) || ulesek.length === 0) {
+            return res.status(400).json({
+                error: 'Legalább egy helyet ki kell választani.'
+            });
+        }
+
+        const ulesIds = ulesek.map(Number);
+
+        if (
+            ulesIds.some(id => !Number.isInteger(id) || id <= 0) ||
+            new Set(ulesIds).size !== ulesIds.length
+        ) {
+            return res.status(400).json({
+                error: 'Érvénytelen vagy ismétlődő ülésazonosító.'
+            });
+        }
+
+        connection = await pool.getConnection();
+
+        await connection.beginTransaction();
+
+        const [vetitesek] = await connection.query(`
+            SELECT vetites_id, terem_id, jegyar
+            FROM vetitesek
+            WHERE vetites_id = ?
+            FOR UPDATE
+        `, [vetitesId]);
+
+        if (vetitesek.length === 0) {
+            await connection.rollback();
+
+            return res.status(404).json({
+                error: 'A vetítés nem található.'
+            });
+        }
+
+        const vetites = vetitesek[0];
+
+        // Ellenőrizzük, hogy minden kiválasztott szék ehhez a teremhez tartozik-e.
+        const [ervenyesUlesek] = await connection.query(`
+            SELECT u.ules_id
+            FROM ulesek u
+            INNER JOIN sorok s ON u.sor_id = s.sor_id
+            WHERE s.terem_id = ?
+            AND u.ules_id IN (?)
+        `, [vetites.terem_id, ulesIds]);
+
+        if (ervenyesUlesek.length !== ulesIds.length) {
+            await connection.rollback();
+
+            return res.status(400).json({
+                error: 'A kiválasztott helyek között érvénytelen ülés is van.'
+            });
+        }
+
+        // Ellenőrizzük, hogy nincs-e már lefoglalva valamelyik szék.
+        const [foglaltak] = await connection.query(`
+            SELECT ules_id
+            FROM foglalt_helyek
+            WHERE vetites_id = ?
+            AND ules_id IN (?)
+        `, [vetitesId, ulesIds]);
+
+        if (foglaltak.length > 0) {
+            await connection.rollback();
+
+            return res.status(409).json({
+                error: 'A kiválasztott helyek közül időközben már lefoglaltak egyet.'
+            });
+        }
+
+        // A kiválasztott székek mentése.
+        const ertekek = ulesIds.map(ulesId => [vetitesId, ulesId]);
+
+        await connection.query(`
+            INSERT INTO foglalt_helyek (vetites_id, ules_id)
+            VALUES ?
+        `, [ertekek]);
+
+        await connection.commit();
+
+        res.json({
+            success: true,
+            ulesek_szama: ulesIds.length,
+            fizetendo: ulesIds.length * Number(vetites.jegyar)
+        });
+
+    } catch (error) {
+
+        if (connection) {
+            await connection.rollback();
+        }
+
+        if (error.code === 'ER_DUP_ENTRY') {
+            return res.status(409).json({
+                error: 'Az egyik kiválasztott helyet időközben lefoglalták.'
+            });
+        }
+
+        console.error('Foglalási hiba:', error);
+
+        res.status(500).json({
+            error: 'Nem sikerült elmenteni a foglalást.'
+        });
+
+    } finally {
+        if (connection) {
+            connection.release();
+        }
+    }
+});
+
 
 // 404 kezelés
 app.use((req, res) => {

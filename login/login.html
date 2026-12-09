@@ -414,6 +414,8 @@
           return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
       }).join(' ');
 
+
+
       const emailcim = emailInput.value;
       const telszam = telInput.value;
       const szuletesi_datum = birthInput.value;
@@ -484,7 +486,6 @@
               sessionStorage.setItem('bejelentkezettUser', JSON.stringify(result.user));
               localStorage.removeItem('bejelentkezettUser');
           }
-          
           window.location.href = 'midnight.html';
         } else {
           msgBox.textContent = result.error;
@@ -683,3 +684,4 @@
 </body>
 
 </html>
+A2

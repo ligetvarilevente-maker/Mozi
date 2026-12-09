@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="hu">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Helyek kiválasztása | Midnight Cinema</title>
+
+    <link rel="stylesheet" href="filmek.css">
+    <link rel="stylesheet" href="ulesvalasztas.css">
+</head>
+
+<body>
+
+    <main class="ules-oldal">
+
+        <a href="#" id="vissza-link" class="ules-vissza">
+            ← Vissza a vetítésekhez
+        </a>
+
+        <div class="ules-fejlec">
+            <h1 id="film-cim">Helyek kiválasztása</h1>
+            <p id="vetites-adatok">Vetítés adatainak betöltése...</p>
+        </div>
+
+        <div class="ules-panel">
+
+            <div class="vaszon">
+                VÁSZON
+            </div>
+
+            <div class="ules-jelmagyarazat">
+
+                <div class="jelmagyarazat-elem">
+                    <span class="jel szabad"></span>
+                    Szabad
+                </div>
+
+                <div class="jelmagyarazat-elem">
+                    <span class="jel kivalasztott"></span>
+                    Kiválasztott
+                </div>
+
+                <div class="jelmagyarazat-elem">
+                    <span class="jel foglalt"></span>
+                    Foglalt
+                </div>
+
+            </div>
+
+            <div id="ules-terem" class="ules-terem">
+                Ülésrend betöltése...
+            </div>
+
+        </div>
+
+        <div class="ules-osszesito">
+
+            <h2>Foglalás összesítése</h2>
+
+            <p>
+                Kiválasztott helyek:
+                <span id="kivalasztott-helyek">Nincs kiválasztott hely</span>
+            </p>
+
+            <p>
+                Helyek száma:
+                <span id="ulesek-szama">0</span>
+            </p>
+
+            <p class="vegosszeg">
+                Fizetendő:
+                <span id="fizetendo">0 Ft</span>
+            </p>
+
+            <button id="foglalas-gomb" disabled>
+                Helyek lefoglalása
+            </button>
+
+            <p id="foglalas-uzenet"></p>
+
+        </div>
+
+    </main>
+
+    <script>
+
+        const parameterek = new URLSearchParams(window.location.search);
+        const vetitesId = parameterek.get("vetites_id");
+
+        let jegyar = 0;
+        let kivalasztottUlesek = new Map();
+
+        const filmCim = document.getElementById("film-cim");
+        const vetitesAdatok = document.getElementById("vetites-adatok");
+        const ulesTerem = document.getElementById("ules-terem");
+
+        const kivalasztottHelyek = document.getElementById("kivalasztott-helyek");
+        const ulesekSzama = document.getElementById("ulesek-szama");
+        const fizetendo = document.getElementById("fizetendo");
+
+        const foglalasGomb = document.getElementById("foglalas-gomb");
+        const foglalasUzenet = document.getElementById("foglalas-uzenet");
+
+
+        // A kiválasztott helyek és a fizetendő összeg frissítése
+        function osszesitesFrissitese() {
+
+            const helyek = Array.from(kivalasztottUlesek.values());
+
+            helyek.sort((a, b) => {
+                if (a.sor_szam !== b.sor_szam) {
+                    return a.sor_szam - b.sor_szam;
+                }
+
+                return a.ules_szam - b.ules_szam;
+            });
+
+            if (helyek.length === 0) {
+                kivalasztottHelyek.textContent = "Nincs kiválasztott hely";
+            } else {
+
+                const helyekSzovege = helyek.map(ules => {
+                    return ules.sor_szam + ". sor, " + ules.ules_szam + ". szék";
+                });
+
+                kivalasztottHelyek.textContent = helyekSzovege.join(" | ");
+            }
+
+            ulesekSzama.textContent = helyek.length;
+
+            const osszeg = helyek.length * jegyar;
+
+            fizetendo.textContent =
+                osszeg.toLocaleString("hu-HU") + " Ft";
+
+            foglalasGomb.disabled = helyek.length === 0;
+        }
+
+
+        // Egy szék kijelölése vagy a kijelölés megszüntetése
+        function ulesKattintasa(ules, gomb) {
+
+            if (kivalasztottUlesek.has(ules.ules_id)) {
+
+                kivalasztottUlesek.delete(ules.ules_id);
+
+                gomb.classList.remove("kivalasztott");
+                gomb.classList.add("szabad");
+
+            } else {
+
+                kivalasztottUlesek.set(ules.ules_id, ules);
+
+                gomb.classList.remove("szabad");
+                gomb.classList.add("kivalasztott");
+
+            }
+
+            osszesitesFrissitese();
+        }
+
+
+        // A terem ülésrendjének megjelenítése
+        function ulesekMegjelenitese(ulesek) {
+
+            ulesTerem.innerHTML = "";
+
+            if (ulesek.length === 0) {
+                ulesTerem.textContent =
+                    "Ehhez a teremhez még nincsenek feltöltve ülőhelyek.";
+                return;
+            }
+
+            const sorok = new Map();
+
+            // A székek csoportosítása sorok szerint
+            ulesek.forEach(ules => {
+
+                if (!sorok.has(ules.sor_szam)) {
+                    sorok.set(ules.sor_szam, []);
+                }
+
+                sorok.get(ules.sor_szam).push(ules);
+
+            });
+
+
+            // A sorok és székek létrehozása
+            sorok.forEach((szekek, sorSzam) => {
+
+                const sorElem = document.createElement("div");
+                sorElem.classList.add("ules-sor");
+
+                const sorCimke = document.createElement("span");
+                sorCimke.classList.add("sor-cimke");
+                sorCimke.textContent = sorSzam + ". sor";
+
+                const szekekElem = document.createElement("div");
+                szekekElem.classList.add("szekek-sora");
+
+
+                szekek.forEach(ules => {
+
+                    const gomb = document.createElement("button");
+
+                    gomb.type = "button";
+                    gomb.classList.add("ules-gomb");
+
+                    gomb.textContent = ules.ules_szam;
+
+                    gomb.title =
+                        sorSzam + ". sor, " +
+                        ules.ules_szam + ". szék – " +
+                        ules.ules_tipus;
+
+                    if (Number(ules.foglalt) === 1) {
+
+                        gomb.classList.add("foglalt");
+                        gomb.disabled = true;
+
+                    } else {
+
+                        gomb.classList.add("szabad");
+
+                        gomb.addEventListener("click", function () {
+                            ulesKattintasa(ules, gomb);
+                        });
+
+                    }
+
+                    szekekElem.appendChild(gomb);
+
+                });
+
+
+                sorElem.appendChild(sorCimke);
+                sorElem.appendChild(szekekElem);
+
+                ulesTerem.appendChild(sorElem);
+
+            });
+
+        }
+
+
+        // Vetítés és hozzá tartozó helyek betöltése
+        async function adatokBetoltese() {
+
+            try {
+
+                if (!vetitesId) {
+                    throw new Error("Nincs megadva vetítésazonosító.");
+                }
+
+                const valasz = await fetch(
+                    "/api/vetitesek/" + vetitesId + "/ulesek"
+                );
+
+                if (!valasz.ok) {
+                    throw new Error("Nem sikerült lekérni a vetítés adatait.");
+                }
+
+                const adatok = await valasz.json();
+
+                const vetites = adatok.vetites;
+                const ulesek = adatok.ulesek;
+
+                jegyar = Number(vetites.jegyar);
+
+                document.title = vetites.cim + " | Helyek kiválasztása";
+
+                filmCim.textContent = vetites.cim;
+
+                const datum = new Date(
+                    vetites.kezdes.replace(" ", "T")
+                );
+
+                const datumSzoveg = datum.toLocaleString("hu-HU", {
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric",
+                    hour: "2-digit",
+                    minute: "2-digit"
+                });
+
+                vetitesAdatok.textContent =
+                    vetites.terem_nev + " • " +
+                    datumSzoveg + " • " +
+                    jegyar.toLocaleString("hu-HU") + " Ft / jegy";
+
+                document.getElementById("vissza-link").href =
+                    "vetitesek.html?film_id=" + vetites.film_id;
+
+                ulesekMegjelenitese(ulesek);
+
+                osszesitesFrissitese();
+
+            } catch (error) {
+
+                console.error("Hiba:", error);
+
+                ulesTerem.textContent =
+                    "Nem sikerült betölteni az ülésrendet.";
+
+                foglalasUzenet.textContent = error.message;
+
+            }
+
+        }
+
+
+        // A kiválasztott székek lefoglalása
+        async function helyekLefoglalasa() {
+
+            const helyek = Array.from(kivalasztottUlesek.keys());
+
+            if (helyek.length === 0) {
+                return;
+            }
+
+            foglalasGomb.disabled = true;
+            foglalasUzenet.textContent = "Foglalás folyamatban...";
+
+            try {
+
+                const valasz = await fetch(
+                    "/api/vetitesek/" + vetitesId + "/foglalas",
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            ulesek: helyek
+                        })
+                    }
+                );
+
+                const eredmeny = await valasz.json();
+
+                if (!valasz.ok) {
+
+                    throw new Error(
+                        eredmeny.error || "Nem sikerült a foglalás."
+                    );
+
+                }
+
+                alert(
+                    "Sikeres foglalás!\n\n" +
+                    "Lefoglalt helyek: " + eredmeny.ulesek_szama +
+                    "\nFizetendő: " +
+                    Number(eredmeny.fizetendo).toLocaleString("hu-HU") +
+                    " Ft"
+                );
+
+                kivalasztottUlesek.clear();
+                foglalasUzenet.textContent = "";
+
+                // Frissítjük az ülésrendet, így a lefoglalt helyek szürkék lesznek.
+                await adatokBetoltese();
+
+            } catch (error) {
+
+                console.error("Foglalási hiba:", error);
+
+                foglalasUzenet.textContent = error.message;
+
+                kivalasztottUlesek.clear();
+
+                await adatokBetoltese();
+
+            }
+
+        }
+
+
+        foglalasGomb.addEventListener("click", helyekLefoglalasa);
+
+        adatokBetoltese();
+
+    </script>
+
+</body>
+</html>

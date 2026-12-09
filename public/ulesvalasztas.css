@@ -1,0 +1,263 @@
+.ules-oldal {
+    width: min(1150px, 92%);
+    margin: 55px auto;
+    color: #F2F1EC;
+}
+
+.ules-vissza {
+    display: inline-block;
+    color: #F2F1EC;
+    text-decoration: none;
+    margin-bottom: 30px;
+    transition: color 0.2s;
+}
+
+.ules-vissza:hover {
+    color: #c9a45c;
+}
+
+.ules-fejlec {
+    margin-bottom: 35px;
+}
+
+.ules-fejlec h1 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.ules-fejlec p {
+    color: #999;
+    font-size: 14px;
+}
+
+
+/* TEREM */
+
+.ules-panel {
+    background: #14151B;
+    border: 1px solid #292a32;
+    border-radius: 14px;
+    padding: 35px 20px;
+    overflow-x: auto;
+}
+
+.vaszon {
+    width: min(600px, 90%);
+    margin: 0 auto 55px;
+    padding: 14px;
+    text-align: center;
+    color: #101015;
+    font-weight: bold;
+    letter-spacing: 5px;
+    background: linear-gradient(90deg, #9b7940, #e0bd78, #9b7940);
+    border-radius: 50% 50% 8px 8px;
+    box-shadow: 0 8px 25px rgba(201, 164, 92, 0.2);
+}
+
+
+/* JELMAGYARÁZAT */
+
+.ules-jelmagyarazat {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+.jelmagyarazat-elem {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #aaa;
+    font-size: 13px;
+}
+
+.jel {
+    width: 18px;
+    height: 18px;
+    display: inline-block;
+    border-radius: 5px;
+}
+
+.jel.szabad {
+    background: #343943;
+    border: 1px solid #687080;
+}
+
+.jel.kivalasztott {
+    background: #c9a45c;
+}
+
+.jel.foglalt {
+    background: #555;
+    opacity: 0.6;
+}
+
+
+/* ÜLÉSSOROK */
+
+.ules-terem {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    min-width: 550px;
+    padding: 10px 0;
+}
+
+.ules-sor {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+}
+
+.sor-cimke {
+    width: 55px;
+    color: #888;
+    font-size: 12px;
+    text-align: right;
+}
+
+.szekek-sora {
+    display: flex;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: 8px;
+}
+
+
+/* SZÉKEK */
+
+.ules-gomb {
+    width: 36px;
+    height: 34px;
+    border-radius: 6px 6px 10px 10px;
+    border: 1px solid #687080;
+    font-size: 12px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.ules-gomb.szabad {
+    background: #343943;
+    color: #F2F1EC;
+    cursor: pointer;
+}
+
+.ules-gomb.szabad:hover {
+    background: #686f7b;
+    transform: translateY(-3px);
+}
+
+.ules-gomb.kivalasztott {
+    background: #c9a45c;
+    border-color: #e0bd78;
+    color: #101015;
+    cursor: pointer;
+}
+
+.ules-gomb.foglalt {
+    background: #555;
+    border-color: #555;
+    color: #999;
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+
+/* FOGLALÁS ÖSSZESÍTÉSE */
+
+.ules-osszesito {
+    margin-top: 30px;
+    padding: 30px;
+    background: #14151B;
+    border: 1px solid #292a32;
+    border-radius: 14px;
+}
+
+.ules-osszesito h2 {
+    font-size: 21px;
+    margin-bottom: 22px;
+}
+
+.ules-osszesito p {
+    color: #aaa;
+    margin-bottom: 13px;
+    line-height: 1.6;
+}
+
+.ules-osszesito p span {
+    color: #F2F1EC;
+}
+
+.ules-osszesito .vegosszeg {
+    color: #c9a45c;
+    font-size: 19px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.ules-osszesito .vegosszeg span {
+    color: #c9a45c;
+}
+
+#foglalas-gomb {
+    width: 100%;
+    margin-top: 12px;
+    padding: 14px;
+    border: none;
+    border-radius: 7px;
+    background: #c9a45c;
+    color: #101015;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#foglalas-gomb:hover:not(:disabled) {
+    background: #e0bd78;
+}
+
+#foglalas-gomb:disabled {
+    background: #555;
+    color: #999;
+    cursor: not-allowed;
+}
+
+#foglalas-uzenet {
+    margin-top: 15px;
+    color: #e0bd78;
+}
+
+
+/* MOBILNÉZET */
+
+@media (max-width: 600px) {
+
+    .ules-oldal {
+        width: 96%;
+        margin: 30px auto;
+    }
+
+    .ules-fejlec h1 {
+        font-size: 25px;
+    }
+
+    .ules-panel {
+        padding: 25px 10px;
+    }
+
+    .ules-osszesito {
+        padding: 20px;
+    }
+
+    .ules-gomb {
+        width: 30px;
+        height: 30px;
+        font-size: 10px;
+    }
+
+}

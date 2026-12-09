@@ -214,21 +214,3 @@
 [2026-12-07T14:33:44.951Z] [304] [GET] /api/admin/users 
 [2026-12-07T14:33:44.953Z] [304] [GET] /api/admin/movies 
 [2026-12-07T14:33:44.954Z] [304] [GET] /api/admin/bufe 
-[2026-12-07T23:45:48.797Z] [200] [DB] CONNECT Adatbázis: Mozi
-[2026-12-07T23:45:48.801Z] [200] [SERVER] START Port: 3000
-[2026-12-07T23:49:24.905Z] [404] [GET] /favicon.ico 
-[2026-12-07T23:49:45.805Z] [200] [GET] /api/filmek 
-[2026-12-07T23:49:45.833Z] [404] [GET] /kepek/jottmentbohocsantha.png 
-[2026-12-07T23:49:45.839Z] [404] [GET] /kepek/orrbajnokkalandjai.png 
-[2026-12-07T23:49:45.840Z] [404] [GET] /kepek/pancserbotond.png 
-[2026-12-07T23:49:45.849Z] [404] [GET] /kepek/Sargalapos.jpeg 
-[2026-12-07T23:49:45.850Z] [404] [GET] /kepek/kemenyseprofustjeles.jpeg 
-[2026-12-07T23:50:36.187Z] [200] [POST] /api/forgot-password 
-[2026-12-07T23:50:43.691Z] [200] [POST] /api/login 
-[2026-12-07T23:51:00.687Z] [200] [PATCH] /api/update-profile 
-[2026-12-07T23:55:49.448Z] [200] [DB] CONNECT Adatbázis: Mozi
-[2026-12-07T23:55:49.453Z] [200] [SERVER] START Port: 3000
-[2026-12-07T23:56:29.715Z] [201] [POST] /api/register 
-[2026-12-08T00:21:29.584Z] [200] [DB] CONNECT Adatbázis: Mozi
-[2026-12-08T00:21:29.588Z] [200] [SERVER] START Port: 3000
-[2026-12-08T00:22:13.420Z] [200] [POST] /api/login 
