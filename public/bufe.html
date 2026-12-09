@@ -100,13 +100,29 @@
     <p>Válaszd ki kedvenc mozis nassolnivalódat és italodat!</p>
   </section>
 
-  <nav class="buffet-categories">
-    <a href="#popcorn">🍿 Popcorn</a>
-    <a href="#nachos">🧀 Nachos</a>
-    <a href="#italok">🥤 Italok</a>
-    <a href="#szoszok">🥣 Szószok</a>
-    <a href="#jegkasa">🧊 Jégkása</a>
-    <a href="#filmfalat">🍬 Film Falat</a>
+    <nav style="display: flex; justify-content: center; gap: 20px; margin-bottom: 20px;">
+    <button onclick="valtFőMenu('termekek')" class="kosar-gomb" style="width: auto; padding: 12px 30px; border-radius: 8px; font-size: 16px;">🍿 Büfé termékek</button>
+    <button onclick="valtFőMenu('menuk')" class="kosar-gomb" style="width: auto; padding: 12px 30px; border-radius: 8px; font-size: 16px;">🍱 Menük</button>
+  </nav>
+
+  <!-- ALMENÜK (Alapból rejtve) -->
+  <nav id="submenu-termekek" class="buffet-categories" style="display: none; justify-content: center; margin-bottom: 40px;">
+    <a href="#popcorn" onclick="gorget('popcorn')">🍿 Popcorn</a>
+    <a href="#nachos" onclick="gorget('nachos')">🧀 Nachos</a>
+    <a href="#italok" onclick="gorget('italok')">🥤 Italok</a>
+    <a href="#szoszok" onclick="gorget('szoszok')">🥣 Szószok</a>
+    <a href="#jegkasa" onclick="gorget('jegkasa')">🧊 Jégkása</a>
+    <a href="#filmfalat" onclick="gorget('filmfalat')">🍬 Film Falat</a>
+  </nav>
+
+    <nav id="submenu-menuk" class="buffet-categories" style="display: none; justify-content: center; margin-bottom: 40px;">
+    <a href="javascript:void(0)" onclick="gorget('popcorn-menu')">🍿 Popcorn menük</a>
+    <a href="javascript:void(0)" onclick="gorget('nachos-menu')">🧀 Nachos menük</a>
+    <a href="javascript:void(0)" onclick="gorget('egyeb-menu')">🍱 Egyéb menük</a>
+  </nav>
+
+  <div id="termekek" style="margin-top: 80px; scroll-margin-top: 110px;">
+    <h1 style="font-size: 2.5rem; margin-bottom: 30px; border-top: 1px solid var(--border); padding-top: 40px; border-bottom: 1px solid var(--border); padding-bottom: 15px;">🍱 Termékek</h1>
   </nav>
   <!-- POPCORN -->
   <section class="buffet-section" id="popcorn">
@@ -155,6 +171,29 @@
     </div>
     <div class="buffet-grid" id="filmfalat-grid"></div>
   </section>
+
+     <!-- ================= MENÜK ================= -->
+  <div id="menuk" style="margin-top: 80px; scroll-margin-top: 110px;">
+    <h1 style="font-size: 2.5rem; margin-bottom: 30px; border-top: 1px solid var(--border); padding-top: 40px; border-bottom: 1px solid var(--border); padding-bottom: 15px;">🍱 Menük</h1>
+    
+    <section class="buffet-section" id="popcorn-menu">
+      <div class="buffet-heading"><div><span>CSOMAGAJÁNLAT</span><h2>🍿 Popcorn menük</h2></div></div>
+      <div class="buffet-grid" id="popcorn-menu-grid"></div>
+    </section>
+
+    <section class="buffet-section" id="nachos-menu">
+      <div class="buffet-heading"><div><span>CSOMAGAJÁNLAT</span><h2>🧀 Nachos menük</h2></div></div>
+      <div class="buffet-grid" id="nachos-menu-grid"></div>
+    </section>
+
+    <section class="buffet-section" id="egyeb-menu">
+      <div class="buffet-heading"><div><span>CSOMAGAJÁNLAT</span><h2>🍱 Családi, Páros és Egyéb menük</h2></div></div>
+      <div class="buffet-grid" id="egyeb-menu-grid"></div>
+    </section>
+  </div>
+  <!-- ========================================= -->
+  
+
 
 
 </main>
@@ -248,12 +287,65 @@
         renderTermekek('Jégkása', 'jegkasa-grid', '');
         renderTermekek('Film Falat', 'filmfalat-grid', '');
 
+               // --- MENÜK BETÖLTÉSE ---
+        const menuResponse = await fetch('http://localhost:3000/api/menu');
+        const menuk = await menuResponse.json();
+
+        const renderMenu = (filterFn, gridId) => {
+            const grid = document.getElementById(gridId);
+            if (!grid) return;
+            const szurt = menuk.filter(filterFn);
+            grid.innerHTML = szurt.map(m => `
+                <div class="buffet-card">
+                  <img src="${m.kep_url}" alt="${m.nev}" class="buffet-img">
+                  <h3>${m.nev}</h3>
+                  <div class="buffet-prices">
+                    <div><span>${m.leiras}</span><strong>${m.ar} Ft</strong></div>
+                  </div>
+                  <div class="kartya-akciok">
+                    <div class="darabszam-valaszto">
+                      <button onclick="darabValtoztat('m-${m.id}', -1, ${m.ar})">-</button>
+                      <span id="qty-m-${m.id}">0</span>
+                      <button onclick="darabValtoztat('m-${m.id}', 1, ${m.ar})">+</button>
+                    </div>
+                    <button class="kosar-gomb" onclick="kosarbaTesz('m-${m.id}', '${m.nev}', ${m.ar})">Kosárba</button>
+                  </div>
+                  <div class="reszosszeg" id="subtotal-m-${m.id}">Részösszeg: 0 Ft</div>
+                </div>
+            `).join('');
+        };
+        renderMenu(m => m.nev.includes('Popcorn menü'), 'popcorn-menu-grid');
+        renderMenu(m => m.nev.includes('Nachos menü'), 'nachos-menu-grid');
+        renderMenu(m => m.nev.includes('Családi menü') || m.nev.includes('Páros menü') || m.nev.includes('Jégkása menü') || m.nev.includes('Dupla jégkása menü') || m.nev.includes('Film Falat menü'), 'egyeb-menu-grid');
+
       } catch (error) {
         console.error("Hiba az adatok betöltésekor:", error);
       }
     }
 
     document.addEventListener('DOMContentLoaded', betoltBufe);
+
+    // ÚJ: Menük váltása
+    function valtFőMenu(melyik) {
+      const termekekNav = document.getElementById('submenu-termekek');
+      const menukNav = document.getElementById('submenu-menuk');
+      
+      if (melyik === 'termekek') {
+        termekekNav.style.display = 'flex';
+        menukNav.style.display = 'none';
+      } else {
+        termekekNav.style.display = 'none';
+        menukNav.style.display = 'flex';
+      }
+    }
+
+    // ÚJ: Görgetés a megfelelő szekcióhoz
+    function gorget(id) {
+      const elem = document.getElementById(id);
+      if (elem) {
+        elem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
 
 
     </script>

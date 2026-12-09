@@ -359,6 +359,17 @@ app.get('/api/bufe', async (req, res) => {
     }
 });
 
+// ÚJ VÉGPONT: A menük lekérése a HTML oldal számára
+app.get('/api/menu', async (req, res) => {
+    try {
+        const [rows] = await pool.query('SELECT * FROM menu');
+        res.status(200).json(rows); 
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+
 // Új büfé termék hozzáadása
 app.post('/api/admin/bufe', async (req, res) => {
     try {
