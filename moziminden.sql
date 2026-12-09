@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Gép: 127.0.0.1
--- Létrehozás ideje: 2026. Dec 09. 19:05
+-- Létrehozás ideje: 2026. Dec 09. 21:16
 -- Kiszolgáló verziója: 10.11.19-MariaDB
 -- PHP verzió: 8.5.13
 
@@ -33,70 +33,67 @@ CREATE TABLE `bufe_termek` (
   `fajta` varchar(50) NOT NULL,
   `meret` varchar(20) NOT NULL,
   `ar` int(10) NOT NULL,
-  `kategoria` varchar(20) NOT NULL
+  `kategoria` varchar(20) NOT NULL,
+  `kep_url` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- A tábla adatainak kiíratása `bufe_termek`
 --
 
-INSERT INTO `bufe_termek` (`id`, `nev`, `fajta`, `meret`, `ar`, `kategoria`) VALUES
-(1, 'Popcorn', 'sos', 'kicsi', 700, 'sos'),
-(2, 'Popcorn', 'sos', 'kozepes', 1000, 'sos'),
-(3, 'Popcorn', 'sos', 'nagy', 1300, 'sos'),
-(4, 'Popcorn', 'baconos', 'kicsi', 800, 'sos'),
-(5, 'Popcorn', 'baconos', 'kozepes', 1100, 'sos'),
-(6, 'Popcorn', 'baconos', 'nagy', 1400, 'sos'),
-(7, 'Popcorn', 'sajtos', 'kicsi', 800, 'sos'),
-(8, 'Popcorn', 'sajtos', 'kozepes', 1100, 'sos'),
-(9, 'Popcorn', 'sajtos', 'nagy', 1400, 'sos'),
-(10, 'Nachos', 'sos', 'kicsi', 900, 'sos'),
-(11, 'Nachos', 'sos', 'kozepes', 1200, 'sos'),
-(12, 'Nachos', 'sos', 'nagy', 1500, 'sos'),
-(13, 'Nachos', 'baconos', 'kicsi', 1000, 'sos'),
-(14, 'Nachos', 'baconos', 'kozepes', 1300, 'sos'),
-(15, 'Nachos', 'baconos', 'nagy', 1600, 'sos'),
-(16, 'Nachos', 'sajtos', 'kicsi', 1000, 'sos'),
-(17, 'Nachos', 'sajtos', 'kozepes', 1300, 'sos'),
-(18, 'Nachos', 'sajtos', 'nagy', 1600, 'sos'),
-(19, 'Ital', 'Buborék Kóla', 'kicsi', 500, 'ital'),
-(20, 'Ital', 'Buborék Kóla', 'kozepes', 700, 'ital'),
-(21, 'Ital', 'Buborék Kóla', 'nagy', 900, 'ital'),
-(22, 'Ital', 'Citrom Limonádé', 'kicsi', 500, 'ital'),
-(23, 'Ital', 'Citrom Limonádé', 'kozepes', 700, 'ital'),
-(24, 'Ital', 'Citrom Limonádé', 'nagy', 900, 'ital'),
-(25, 'Ital', 'Narancs Szóda', 'kicsi', 500, 'ital'),
-(26, 'Ital', 'Narancs Szóda', 'kozepes', 700, 'ital'),
-(27, 'Ital', 'Narancs Szóda', 'nagy', 900, 'ital'),
-(28, 'Ital', 'Alma Friss', 'kicsi', 500, 'ital'),
-(29, 'Ital', 'Alma Friss', 'kozepes', 700, 'ital'),
-(30, 'Ital', 'Alma Friss', 'nagy', 900, 'ital'),
-(31, 'Ital', 'Szölő Buborék', 'kicsi', 500, 'ital'),
-(32, 'Ital', 'Szölő Buborék', 'kozepes', 700, 'ital'),
-(33, 'Ital', 'Szölő Buborék', 'nagy', 900, 'ital'),
-(34, 'Ital', 'Tropi Mix', 'kicsi', 500, 'ital'),
-(35, 'Ital', 'Tropi Mix', 'kozepes', 700, 'ital'),
-(36, 'Ital', 'Tropi Mix', 'nagy', 900, 'ital'),
-(37, 'Szósz', 'sajtos', 'kicsi', 300, 'szosz'),
-(38, 'Szósz', 'sajtos', 'nagy', 500, 'szosz'),
-(39, 'Szósz', 'salsa', 'kicsi', 300, 'szosz'),
-(40, 'Szósz', 'salsa', 'nagy', 500, 'szosz'),
-(41, 'Szósz', 'sajtos', 'kicsi', 300, 'szosz'),
-(42, 'Szósz', 'sajtos', 'nagy', 500, 'szosz'),
-(43, 'Szósz', 'salsa', 'kicsi', 300, 'szosz'),
-(44, 'Szósz', 'salsa', 'nagy', 500, 'szosz'),
-(45, 'Jégkása', 'cseresznyés', 'kicsi', 500, 'ital'),
-(46, 'Jégkása', 'cseresznyés', 'nagy', 700, 'ital'),
-(47, 'Jégkása', 'szőlős', 'kicsi', 500, 'ital'),
-(48, 'Jégkása', 'szőlős', 'nagy', 700, 'ital'),
-(49, 'Film Falat', 'cseresznyés', 'kicsi', 400, 'edes'),
-(50, 'Film Falat', 'cseresznyés', 'nagy', 600, 'edes'),
-(51, 'Film Falat', 'kekszes', 'kicsi', 400, 'edes'),
-(52, 'Film Falat', 'kekszes', 'nagy', 600, 'edes'),
-(53, 'Film Falat', 'csokis', 'kicsi', 400, 'edes'),
-(54, 'Film Falat', 'csokis', 'nagy', 600, 'edes'),
-(55, 'Film Falat', 'vaníliás', 'kicsi', 400, 'edes'),
-(56, 'Film Falat', 'vaníliás', 'nagy', 600, 'edes');
+INSERT INTO `bufe_termek` (`id`, `nev`, `fajta`, `meret`, `ar`, `kategoria`, `kep_url`) VALUES
+(1, 'Popcorn', 'sos', 'kicsi', 700, 'sos', 'https://i.postimg.cc/mhGX18HL/sos-popcorn.jpg'),
+(2, 'Popcorn', 'sos', 'kozepes', 1000, 'sos', 'https://i.postimg.cc/mhGX18HL/sos-popcorn.jpg'),
+(3, 'Popcorn', 'sos', 'nagy', 1300, 'sos', 'https://i.postimg.cc/mhGX18HL/sos-popcorn.jpg'),
+(4, 'Popcorn', 'baconos', 'kicsi', 800, 'sos', 'https://i.postimg.cc/ctm8vs8z/baconos-popcorn.jpg'),
+(5, 'Popcorn', 'baconos', 'kozepes', 1100, 'sos', 'https://i.postimg.cc/ctm8vs8z/baconos-popcorn.jpg'),
+(6, 'Popcorn', 'baconos', 'nagy', 1400, 'sos', 'https://i.postimg.cc/ctm8vs8z/baconos-popcorn.jpg'),
+(7, 'Popcorn', 'sajtos', 'kicsi', 800, 'sos', 'https://i.postimg.cc/ThX75CDT/sajtos-popcorn.jpg'),
+(8, 'Popcorn', 'sajtos', 'kozepes', 1100, 'sos', 'https://i.postimg.cc/ThX75CDT/sajtos-popcorn.jpg'),
+(9, 'Popcorn', 'sajtos', 'nagy', 1400, 'sos', 'https://i.postimg.cc/ThX75CDT/sajtos-popcorn.jpg'),
+(10, 'Nachos', 'sos', 'kicsi', 900, 'sos', 'https://i.postimg.cc/RJRnWMHr/nachos-sos.jpg'),
+(11, 'Nachos', 'sos', 'kozepes', 1200, 'sos', 'https://i.postimg.cc/RJRnWMHr/nachos-sos.jpg'),
+(12, 'Nachos', 'sos', 'nagy', 1500, 'sos', 'https://i.postimg.cc/RJRnWMHr/nachos-sos.jpg'),
+(13, 'Nachos', 'baconos', 'kicsi', 1000, 'sos', 'https://i.postimg.cc/sGcZMVZt/nachos-baconos.jpg'),
+(14, 'Nachos', 'baconos', 'kozepes', 1300, 'sos', 'https://i.postimg.cc/sGcZMVZt/nachos-baconos.jpg'),
+(15, 'Nachos', 'baconos', 'nagy', 1600, 'sos', 'https://i.postimg.cc/sGcZMVZt/nachos-baconos.jpg'),
+(16, 'Nachos', 'sajtos', 'kicsi', 1000, 'sos', 'https://i.postimg.cc/q6LCNkCP/nachos-sajtos.jpg'),
+(17, 'Nachos', 'sajtos', 'kozepes', 1300, 'sos', 'https://i.postimg.cc/q6LCNkCP/nachos-sajtos.jpg'),
+(18, 'Nachos', 'sajtos', 'nagy', 1600, 'sos', 'https://i.postimg.cc/q6LCNkCP/nachos-sajtos.jpg'),
+(19, 'Ital', 'Buborék Kóla', 'kicsi', 500, 'ital', 'https://i.postimg.cc/N24rKgrZ/buborek-kula.jpg'),
+(20, 'Ital', 'Buborék Kóla', 'kozepes', 700, 'ital', 'https://i.postimg.cc/N24rKgrZ/buborek-kula.jpg'),
+(21, 'Ital', 'Buborék Kóla', 'nagy', 900, 'ital', 'https://i.postimg.cc/N24rKgrZ/buborek-kula.jpg'),
+(22, 'Ital', 'Citrom Limonádé', 'kicsi', 500, 'ital', 'https://i.postimg.cc/SYrznyz3/citrom-limonade.jpg'),
+(23, 'Ital', 'Citrom Limonádé', 'kozepes', 700, 'ital', 'https://i.postimg.cc/SYrznyz3/citrom-limonade.jpg'),
+(24, 'Ital', 'Citrom Limonádé', 'nagy', 900, 'ital', 'https://i.postimg.cc/SYrznyz3/citrom-limonade.jpg'),
+(25, 'Ital', 'Narancs Szóda', 'kicsi', 500, 'ital', 'https://i.postimg.cc/p5Znm2Fb/narancs.jpg'),
+(26, 'Ital', 'Narancs Szóda', 'kozepes', 700, 'ital', 'https://i.postimg.cc/p5Znm2Fb/narancs.jpg'),
+(27, 'Ital', 'Narancs Szóda', 'nagy', 900, 'ital', 'https://i.postimg.cc/p5Znm2Fb/narancs.jpg'),
+(28, 'Ital', 'Alma Friss', 'kicsi', 500, 'ital', 'https://i.postimg.cc/WqnJd2JH/alma-friss.jpg'),
+(29, 'Ital', 'Alma Friss', 'kozepes', 700, 'ital', 'https://i.postimg.cc/WqnJd2JH/alma-friss.jpg'),
+(30, 'Ital', 'Alma Friss', 'nagy', 900, 'ital', 'https://i.postimg.cc/WqnJd2JH/alma-friss.jpg'),
+(31, 'Ital', 'Szölő Buborék', 'kicsi', 500, 'ital', 'https://i.postimg.cc/RqzsJXHV/szolos-udi.jpg'),
+(32, 'Ital', 'Szölő Buborék', 'kozepes', 700, 'ital', 'https://i.postimg.cc/RqzsJXHV/szolos-udi.jpg'),
+(33, 'Ital', 'Szölő Buborék', 'nagy', 900, 'ital', 'https://i.postimg.cc/RqzsJXHV/szolos-udi.jpg'),
+(34, 'Ital', 'Tropi Mix', 'kicsi', 500, 'ital', 'https://i.postimg.cc/f37TN2cv/tropi.jpg'),
+(35, 'Ital', 'Tropi Mix', 'kozepes', 700, 'ital', 'https://i.postimg.cc/f37TN2cv/tropi.jpg'),
+(36, 'Ital', 'Tropi Mix', 'nagy', 900, 'ital', 'https://i.postimg.cc/f37TN2cv/tropi.jpg'),
+(37, 'Szósz', 'sajtos', 'kicsi', 300, 'szosz', 'https://i.postimg.cc/HjCZ8Byd/sajt-szosz.jpg'),
+(38, 'Szósz', 'sajtos', 'nagy', 500, 'szosz', 'https://i.postimg.cc/HjCZ8Byd/sajt-szosz.jpg'),
+(39, 'Szósz', 'salsa', 'kicsi', 300, 'szosz', 'https://i.postimg.cc/JtW6HPk1/salsa.jpg'),
+(40, 'Szósz', 'salsa', 'nagy', 500, 'szosz', 'https://i.postimg.cc/JtW6HPk1/salsa.jpg'),
+(45, 'Jégkása', 'cseresznyés', 'kicsi', 500, 'ital', 'https://i.postimg.cc/75Yp6BrT/cseresznyes-jegkasa.jpg'),
+(46, 'Jégkása', 'cseresznyés', 'nagy', 700, 'ital', 'https://i.postimg.cc/75Yp6BrT/cseresznyes-jegkasa.jpg'),
+(47, 'Jégkása', 'szőlős', 'kicsi', 500, 'ital', 'https://i.postimg.cc/hXPHjCRm/jegkasa-szolo.jpg'),
+(48, 'Jégkása', 'szőlős', 'nagy', 700, 'ital', 'https://i.postimg.cc/hXPHjCRm/jegkasa-szolo.jpg'),
+(49, 'Film Falat', 'cseresznyés', 'kicsi', 400, 'edes', 'https://i.postimg.cc/9D6rVwvc/cseresznyes.jpg'),
+(50, 'Film Falat', 'cseresznyés', 'nagy', 600, 'edes', 'https://i.postimg.cc/9D6rVwvc/cseresznyes.jpg'),
+(51, 'Film Falat', 'kekszes', 'kicsi', 400, 'edes', 'https://i.postimg.cc/Yv5hkLJw/kekszesz.jpg'),
+(52, 'Film Falat', 'kekszes', 'nagy', 600, 'edes', 'https://i.postimg.cc/Yv5hkLJw/kekszesz.jpg'),
+(53, 'Film Falat', 'csokis', 'kicsi', 400, 'edes', 'https://i.postimg.cc/QF2HsKR3/csokkeros.jpg'),
+(54, 'Film Falat', 'csokis', 'nagy', 600, 'edes', 'https://i.postimg.cc/QF2HsKR3/csokkeros.jpg'),
+(55, 'Film Falat', 'vaníliás', 'kicsi', 400, 'edes', 'https://i.postimg.cc/SnBJqYw4/vanillia.jpg'),
+(56, 'Film Falat', 'vaníliás', 'nagy', 600, 'edes', 'https://i.postimg.cc/SnBJqYw4/vanillia.jpg');
 
 -- --------------------------------------------------------
 
@@ -111,7 +108,7 @@ CREATE TABLE `filmek` (
   `hossz_perc` int(11) NOT NULL,
   `korhatar` int(11) NOT NULL,
   `leiras` text DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- A tábla adatainak kiíratása `filmek`
@@ -163,27 +160,28 @@ CREATE TABLE `menu` (
   `nev` varchar(100) NOT NULL,
   `leiras` varchar(255) DEFAULT NULL,
   `ar` int(11) NOT NULL,
-  `kategoria` varchar(20) DEFAULT NULL
+  `kategoria` varchar(20) DEFAULT NULL,
+  `kep_url` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- A tábla adatainak kiíratása `menu`
 --
 
-INSERT INTO `menu` (`id`, `nev`, `leiras`, `ar`, `kategoria`) VALUES
-(1, 'Popcorn menü kicsi', 'Kicsi popcorn + kicsi üdítő (ital)', 1150, 'menu'),
-(2, 'Popcorn menü közepes', 'Közepes popcorn + közepes üdítő (ital)', 1600, 'menu'),
-(3, 'Popcorn menü nagy', 'Nagy popcorn + nagy üdítő (ital)', 2050, 'menu'),
-(4, 'Nachos menü kicsi', 'Kicsi nachos + kicsi üdítő (ital)', 1350, 'menu'),
-(5, 'Nachos menü közepes', 'Közepes nachos + közepes üdítő (ital)', 1800, 'menu'),
-(6, 'Nachos menü nagy', 'Nagy nachos + nagy üdítő (ital)', 2250, 'menu'),
-(7, 'Családi menü 1', '2 nagy popcorn + 4 nagy üdítő (ital)', 5900, 'csaladi'),
-(8, 'Családi menü 2', '4 nagy nachos + 4 nagy üdítő (ital)', 9200, 'csaladi'),
-(9, 'Páros menü', '2 közepes popcorn + 2 nagy üdítő (ital)', 3650, 'paros'),
-(10, 'Jégkása menü', '1 jégkása (cseresznyés vagy szőlő) + 1 közepes üdítő (ital)', 1100, 'jegkas'),
-(11, 'Dupla jégkása menü', '2 jégkása (cseresznyés vagy szőlő), kedvezményes áron', 1300, 'jegkas'),
-(12, 'Film Falat menü', '1 Film Falat (cseresznyés, kekszes, csokis vagy vaníliás) + 1 közepes üdítő (ital)', 1000, 'edes'),
-(13, 'Páros menü 2', '2 közepes nachos + 2 nagy üdítő (ital)', 4000, 'paros');
+INSERT INTO `menu` (`id`, `nev`, `leiras`, `ar`, `kategoria`, `kep_url`) VALUES
+(1, 'Popcorn menü kicsi', 'Kicsi popcorn + kicsi üdítő (ital)', 1150, 'menu', 'https://i.postimg.cc/4m7YC29B/kis-popcorn-menu.jpg'),
+(2, 'Popcorn menü közepes', 'Közepes popcorn + közepes üdítő (ital)', 1600, 'menu', NULL),
+(3, 'Popcorn menü nagy', 'Nagy popcorn + nagy üdítő (ital)', 2050, 'menu', 'https://i.postimg.cc/FYSkSCFy/nagy-popcorn-menu.jpg'),
+(4, 'Nachos menü kicsi', 'Kicsi nachos + kicsi üdítő (ital)', 1350, 'menu', NULL),
+(5, 'Nachos menü közepes', 'Közepes nachos + közepes üdítő (ital)', 1800, 'menu', NULL),
+(6, 'Nachos menü nagy', 'Nagy nachos + nagy üdítő (ital)', 2250, 'menu', NULL),
+(7, 'Családi menü 1', '2 nagy popcorn + 4 nagy üdítő (ital)', 5900, 'csaladi', NULL),
+(8, 'Családi menü 2', '4 nagy nachos + 4 nagy üdítő (ital)', 9200, 'csaladi', NULL),
+(9, 'Páros menü', '2 közepes popcorn + 2 nagy üdítő (ital)', 3650, 'paros', NULL),
+(10, 'Jégkása menü', '1 jégkása (cseresznyés vagy szőlő) + 1 közepes üdítő (ital)', 1100, 'jegkas', NULL),
+(11, 'Dupla jégkása menü', '2 jégkása (cseresznyés vagy szőlő), kedvezményes áron', 1300, 'jegkas', NULL),
+(12, 'Film Falat menü', '1 Film Falat (cseresznyés, kekszes, csokis vagy vaníliás) + 1 közepes üdítő (ital)', 1000, 'edes', NULL),
+(13, 'Páros menü 2', '2 közepes nachos + 2 nagy üdítő (ital)', 4000, 'paros', NULL);
 
 -- --------------------------------------------------------
 
@@ -197,7 +195,7 @@ CREATE TABLE `mozitermek` (
   `terem_tipus` varchar(30) NOT NULL,
   `sorok_szama` int(11) NOT NULL,
   `ferohely` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- A tábla adatainak kiíratása `mozitermek`
@@ -209,6 +207,32 @@ INSERT INTO `mozitermek` (`terem_id`, `terem_nev`, `terem_tipus`, `sorok_szama`,
 (3, '3-as terem', 'Normál terem', 10, 160),
 (4, 'MADMINI terem', 'Kisterem', 6, 60),
 (5, 'MADMAX terem', 'Nagyterem', 14, 252);
+
+-- --------------------------------------------------------
+
+--
+-- Tábla szerkezet ehhez a táblához `regisztracio`
+--
+
+CREATE TABLE `regisztracio` (
+  `id` int(11) NOT NULL,
+  `nev` varchar(100) NOT NULL,
+  `emailcim` varchar(150) NOT NULL,
+  `telszam` varchar(30) NOT NULL,
+  `szuletesi_datum` date NOT NULL,
+  `jelszo` varchar(255) NOT NULL,
+  `szerepkor` varchar(20) NOT NULL DEFAULT 'user',
+  `regisztralt_datum` timestamp NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- A tábla adatainak kiíratása `regisztracio`
+--
+
+INSERT INTO `regisztracio` (`id`, `nev`, `emailcim`, `telszam`, `szuletesi_datum`, `jelszo`, `szerepkor`, `regisztralt_datum`) VALUES
+(1, 'Teszt', 'teszt@gmail.com', '06204588854', '2000-11-29', 'Teszt123@', 'user', '2026-11-24 20:37:51'),
+(2, 'ligetvari levente ', 'levente@gmail.com', '06204588855', '2000-02-02', 'Levente123@', 'admin', '2026-12-06 11:35:08'),
+(7, 'bandi bandi ', 'bandi@gmail.com', '06204588856', '2000-12-12', 'Bandi123@', 'user', '2026-12-06 12:24:44');
 
 -- --------------------------------------------------------
 
@@ -1097,16 +1121,16 @@ CREATE TABLE `vetitesek` (
 --
 
 INSERT INTO `vetitesek` (`vetites_id`, `film_id`, `terem_id`, `kezdes`, `befejezes`, `jegyar`) VALUES
-(1, 1, 1, '2027-06-12 15:00:00', '2026-11-27 16:35:00', 3375.00),
-(2, 2, 2, '2027-06-15 08:00:00', '2026-11-27 09:50:00', 3600.00),
-(3, 3, 3, '2027-06-16 12:00:00', '2026-11-27 13:45:00', 3150.00),
-(4, 4, 4, '2027-06-20 19:00:00', '2026-11-27 20:25:00', 2000.00),
-(5, 5, 5, '2027-06-22 22:00:00', '2026-11-27 00:10:00', 4500.00),
+(1, 1, 1, '2027-06-12 15:00:00', '2027-06-12 16:35:00', 3375.00),
+(2, 2, 2, '2027-06-15 08:00:00', '2027-06-15 09:45:00', 3600.00),
+(3, 3, 3, '2027-06-16 12:00:00', '2027-06-16 13:50:00', 3150.00),
+(4, 4, 4, '2027-06-20 19:00:00', '2027-06-20 20:25:00', 2000.00),
+(5, 5, 5, '2027-06-22 22:00:00', '2027-06-23 00:10:00', 4500.00),
 (16, 6, 1, '2027-06-13 11:00:00', '2027-06-13 14:45:00', 3100.00),
-(17, 7, 2, '2027-06-14 16:30:00', '2026-11-27 18:15:00', 3900.00),
-(18, 8, 3, '2027-06-19 19:00:00', '2026-11-27 21:05:00', 4200.00),
-(19, 9, 4, '2027-06-21 13:00:00', '2026-11-27 14:50:00', 3750.00),
-(20, 10, 5, '2027-06-20 07:00:00', '2026-11-27 08:40:00', 4100.00);
+(17, 7, 2, '2027-06-14 16:30:00', '2027-06-14 18:05:00', 3900.00),
+(18, 8, 3, '2027-06-19 19:00:00', '2027-06-19 21:05:00', 4200.00),
+(19, 9, 4, '2027-06-21 13:00:00', '2027-06-21 14:50:00', 3750.00),
+(20, 10, 5, '2027-06-20 07:00:00', '2027-06-20 08:40:00', 4100.00);
 
 --
 -- Indexek a kiírt táblákhoz
@@ -1131,6 +1155,14 @@ ALTER TABLE `foglalt_helyek`
 --
 ALTER TABLE `mozitermek`
   ADD PRIMARY KEY (`terem_id`);
+
+--
+-- A tábla indexei `regisztracio`
+--
+ALTER TABLE `regisztracio`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `emailcim` (`emailcim`),
+  ADD UNIQUE KEY `telszam_egyedi` (`telszam`);
 
 --
 -- A tábla indexei `sorok`
@@ -1177,6 +1209,12 @@ ALTER TABLE `mozitermek`
   MODIFY `terem_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
+-- AUTO_INCREMENT a táblához `regisztracio`
+--
+ALTER TABLE `regisztracio`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+
+--
 -- AUTO_INCREMENT a táblához `sorok`
 --
 ALTER TABLE `sorok`
@@ -1193,36 +1231,6 @@ ALTER TABLE `ulesek`
 --
 ALTER TABLE `vetitesek`
   MODIFY `vetites_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
-
---
--- Megkötések a kiírt táblákhoz
---
-
---
--- Megkötések a táblához `foglalt_helyek`
---
-ALTER TABLE `foglalt_helyek`
-  ADD CONSTRAINT `foglalt_helyek_ibfk_1` FOREIGN KEY (`vetites_id`) REFERENCES `vetitesek` (`vetites_id`),
-  ADD CONSTRAINT `foglalt_helyek_ibfk_2` FOREIGN KEY (`ules_id`) REFERENCES `ulesek` (`ules_id`);
-
---
--- Megkötések a táblához `sorok`
---
-ALTER TABLE `sorok`
-  ADD CONSTRAINT `sorok_ibfk_1` FOREIGN KEY (`terem_id`) REFERENCES `mozitermek` (`terem_id`);
-
---
--- Megkötések a táblához `ulesek`
---
-ALTER TABLE `ulesek`
-  ADD CONSTRAINT `ulesek_ibfk_1` FOREIGN KEY (`sor_id`) REFERENCES `sorok` (`sor_id`);
-
---
--- Megkötések a táblához `vetitesek`
---
-ALTER TABLE `vetitesek`
-  ADD CONSTRAINT `vetitesek_ibfk_1` FOREIGN KEY (`film_id`) REFERENCES `filmek` (`film_id`),
-  ADD CONSTRAINT `vetitesek_ibfk_2` FOREIGN KEY (`terem_id`) REFERENCES `mozitermek` (`terem_id`);
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
