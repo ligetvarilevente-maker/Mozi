@@ -30,7 +30,7 @@
         </svg>
         <span class="logo-text">Midnight<span>Cinema</span></span>
       </a>
-      
+
       <nav class="nav-links">
         <a href="#" class="active">Kezdőlap</a>
         <a href="filmek.html">Filmek</a>
@@ -50,7 +50,7 @@
           </span>
         </div>
 
-        <!-- 2. Vendég gombok (bejelentkezés / regisztráció) -->
+        <!-- 2. Vendég gombok -->
         <div id="guest-buttons" style="display: flex; gap: 14px;">
           <a href="login.html" class="auth-pill left-expand" aria-label="Bejelentkezés">
             <span class="auth-text">Bejelentkezés</span>
@@ -75,9 +75,8 @@
           </a>
         </div>
 
-        <!-- 3. Bejelentkezett felhasználó profilja (alapból rejtve) -->
+        <!-- 3. Bejelentkezett felhasználó profilja -->
         <div id="user-profile" style="display: none; align-items: center; gap: 14px;">
-          <!-- Profil ikon kapszula -->
           <a href="profile.html" class="auth-pill left-expand" aria-label="Profil">
             <span class="auth-text">Profilom</span>
             <span class="auth-icon">
@@ -87,8 +86,7 @@
               </svg>
             </span>
           </a>
-          
-          <!-- Kijelentkezés gomb kapszula -->
+
           <button id="logout-btn" class="auth-pill left-expand" aria-label="Kijelentkezés">
             <span class="auth-text">Kilépés</span>
             <span class="auth-icon">
@@ -101,7 +99,7 @@
           </button>
         </div>
 
-        <!-- 4. TÉMA VÁLTÓ GOMB (a legvégén, teljesen jobbra) -->
+        <!-- 4. TÉMAVÁLTÓ -->
         <button id="theme-toggle" class="theme-toggle" aria-label="Téma váltása">
           <span class="theme-icon sun-icon">💡</span>
           <span class="theme-icon moon-icon">🌙</span>
@@ -125,9 +123,9 @@
     </div>
   </section>
 
-  <!-- Filmtekercs (Marquee-vel egybeépítve) -->
+  <!-- FILMTEKERCS -->
   <div class="film-reel-container" aria-label="Most vetítjük">
-    <!-- Felső lyuksor -->
+
     <div class="reel-holes" aria-hidden="true">
       <span></span><span></span><span></span><span></span><span></span>
       <span></span><span></span><span></span><span></span><span></span>
@@ -139,7 +137,6 @@
       <span></span><span></span><span></span><span></span><span></span>
     </div>
 
-    <!-- Futó szöveg -->
     <div class="marquee-track">
       <span>Most vetítjük</span>
       <span class="dot">◆</span>
@@ -171,7 +168,6 @@
       <span class="dot">◆</span>
     </div>
 
-    <!-- Alsó lyuksor -->
     <div class="reel-holes" aria-hidden="true">
       <span></span><span></span><span></span><span></span><span></span>
       <span></span><span></span><span></span><span></span><span></span>
@@ -182,13 +178,14 @@
       <span></span><span></span><span></span><span></span><span></span>
       <span></span><span></span><span></span><span></span><span></span>
     </div>
+
   </div>
 
   <!-- FILMEK -->
   <section class="movies">
     <div class="section-head">
       <h2>Kiemelt filmek</h2>
-      <a href="#" class="see-all">
+      <a href="filmek.html" class="see-all">
         Összes film
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M5 12h14M13 6l6 6-6 6" />
@@ -196,138 +193,9 @@
       </a>
     </div>
 
-    <div class="grid">
-      <article class="card">
-        <div class="poster">
-          <span class="rating">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 2l2.9 6.9 7.1.6-5.4 4.8 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.5l7.1-.6z" />
-            </svg>
-            8.5
-          </span>
-          <div class="poster-overlay">
-            <h3>A Csendes Utazó</h3>
-            <p class="poster-meta">Dráma · 1h 52m</p>
-          </div>
-          <a href="#" class="ticket-btn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2 2 2 0 0 0 0 6 2 2 0 0 1-2 2H5a2 2 0 0 1-2-2 2 2 0 0 0 0-6z" />
-              <path d="M13 7v2M13 15v2" />
-            </svg>
-            Jegy
-          </a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="poster">
-          <span class="rating">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 2l2.9 6.9 7.1.6-5.4 4.8 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.5l7.1-.6z" />
-            </svg>
-            7.9
-          </span>
-          <div class="poster-overlay">
-            <h3>Éjfél Előtt</h3>
-            <p class="poster-meta">Romantikus · 1h 44m</p>
-          </div>
-          <a href="#" class="ticket-btn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2 2 2 0 0 0 0 6 2 2 0 0 1-2 2H5a2 2 0 0 1-2-2 2 2 0 0 0 0-6z" />
-              <path d="M13 7v2M13 15v2" />
-            </svg>
-            Jegy
-          </a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="poster">
-          <span class="rating">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 2l2.9 6.9 7.1.6-5.4 4.8 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.5l7.1-.6z" />
-            </svg>
-            9.1
-          </span>
-          <div class="poster-overlay">
-            <h3>Arany Horizont</h3>
-            <p class="poster-meta">Kaland · 2h 10m</p>
-          </div>
-          <a href="#" class="ticket-btn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2 2 2 0 0 0 0 6 2 2 0 0 1-2 2H5a2 2 0 0 1-2-2 2 2 0 0 0 0-6z" />
-              <path d="M13 7v2M13 15v2" />
-            </svg>
-            Jegy
-          </a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="poster">
-          <span class="rating">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 2l2.9 6.9 7.1.6-5.4 4.8 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.5l7.1-.6z" />
-            </svg>
-            8.2
-          </span>
-          <div class="poster-overlay">
-            <h3>Elveszett Fények</h3>
-            <p class="poster-meta">Thriller · 1h 58m</p>
-          </div>
-          <a href="#" class="ticket-btn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2 2 2 0 0 0 0 6 2 2 0 0 1-2 2H5a2 2 0 0 1-2-2 2 2 0 0 0 0-6z" />
-              <path d="M13 7v2M13 15v2" />
-            </svg>
-            Jegy
-          </a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="poster">
-          <span class="rating">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 2l2.9 6.9 7.1.6-5.4 4.8 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.5l7.1-.6z" />
-            </svg>
-            7.6
-          </span>
-          <div class="poster-overlay">
-            <h3>Utolsó Képkocka</h3>
-            <p class="poster-meta">Dokumentum · 1h 36m</p>
-          </div>
-          <a href="#" class="ticket-btn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2 2 2 0 0 0 0 6 2 2 0 0 1-2 2H5a2 2 0 0 1-2-2 2 2 0 0 0 0-6z" />
-              <path d="M13 7v2M13 15v2" />
-            </svg>
-            Jegy
-          </a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="poster">
-          <span class="rating">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 2l2.9 6.9 7.1.6-5.4 4.8 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.5l7.1-.6z" />
-            </svg>
-            8.8
-          </span>
-          <div class="poster-overlay">
-            <h3>Csillagpor</h3>
-            <p class="poster-meta">Sci-fi · 2h 02m</p>
-          </div>
-          <a href="#" class="ticket-btn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2 2 2 0 0 0 0 6 2 2 0 0 1-2 2H5a2 2 0 0 1-2-2 2 2 0 0 0 0-6z" />
-              <path d="M13 7v2M13 15v2" />
-            </svg>
-            Jegy
-          </a>
-        </div>
-      </article>
+    <!-- Ide töltődnek be az adatbázisból a filmek -->
+    <div class="grid" id="kiemelt-film-grid">
+      <p class="loading-text">Filmek betöltése...</p>
     </div>
   </section>
 
@@ -336,20 +204,19 @@
     <p>© 2026 Midnight Cinema — Minden jog fenntartva.</p>
   </footer>
 
-  <!-- JEGYVÁSÁRLÁS MODAL (Felugró ablak) -->
+  <!-- JEGYVÁSÁRLÁS MODAL -->
   <div id="login-modal" class="modal-overlay" style="display: none;">
     <div class="modal-content">
       <button class="modal-close" id="modal-close-btn">&times;</button>
-      
+
       <div class="modal-split">
-        <!-- Bal oldal -->
+
         <div class="modal-left">
           <h2>Kedves<br>Nézőnk!</h2>
           <p>Jegyvásárláshoz kérjük, jelentkezz be fiókodba!</p>
           <a href="login.html" class="btn-gold" style="margin-top: 20px; display: inline-block; text-align: center; width: 100%;">BEJELENTKEZÉS</a>
         </div>
-        
-        <!-- Jobb oldal -->
+
         <div class="modal-right">
           <h3>A Midnight Cinema fiók a következőket foglalja magában:</h3>
           <ul>
@@ -358,77 +225,91 @@
             <li>Exkluzív ajánlatok és kedvezmények</li>
             <li>Jegyvásárlás a vetítés kezdete előtt akár 3 órával is</li>
           </ul>
-          
+
           <a href="login.html?tab=register" class="btn-outline-gold">CSATLAKOZZ INGYENESEN!</a>
-          
+
           <div class="modal-divider"></div>
-          
+
           <a href="#" class="guest-link" id="continue-as-guest">VÁSÁRLÁS VENDÉGKÉNT, REGISZTRÁCIÓ NÉLKÜL</a>
           <p class="guest-note">Kérjük, vedd figyelembe, hogy vendégként korlátozottan vehetsz igénybe bizonyos szolgáltatásokat.</p>
         </div>
+
       </div>
     </div>
   </div>
-  
-  <!-- JAVASCRIPT: Állapotkezelés és események -->
+
+  <!-- JAVASCRIPT -->
   <script>
-    // 1. Felhasználói állapot ellenőrzése betöltéskor
+
+    // 1. Felhasználói állapot ellenőrzése
     document.addEventListener('DOMContentLoaded', () => {
+
       const userString = localStorage.getItem('bejelentkezettUser');
-      
+
       if (userString) {
-        // Be van jelentkezve: elrejtjük a vendég gombokat, megjelenítjük a profilt
         document.getElementById('guest-buttons').style.display = 'none';
         document.getElementById('user-profile').style.display = 'flex';
       } else {
-        // Nincs bejelentkezve: megjelenítjük a vendég gombokat, elrejtjük a profilt
         document.getElementById('guest-buttons').style.display = 'flex';
         document.getElementById('user-profile').style.display = 'none';
       }
 
-      // ===== SÖTÉT / VILÁGOS MÓD LOGIKA =====
+      // Sötét / világos mód
       const themeToggleBtn = document.getElementById('theme-toggle');
       const currentTheme = localStorage.getItem('theme');
 
       if (currentTheme === 'light') {
-          document.body.classList.add('light-mode');
+        document.body.classList.add('light-mode');
       }
 
       if (themeToggleBtn) {
-          themeToggleBtn.addEventListener('click', () => {
-              document.body.classList.toggle('light-mode');
-              const isLight = document.body.classList.contains('light-mode');
-              localStorage.setItem('theme', isLight ? 'light' : 'dark');
-          });
+        themeToggleBtn.addEventListener('click', () => {
+          document.body.classList.toggle('light-mode');
+          const isLight = document.body.classList.contains('light-mode');
+          localStorage.setItem('theme', isLight ? 'light' : 'dark');
+        });
       }
+
     });
 
-    // 2. Kijelentkezés gomb kezelése
+
+    // 2. Kijelentkezés
     document.addEventListener('click', function(e) {
       if (e.target.closest('#logout-btn')) {
         localStorage.removeItem('bejelentkezettUser');
-        window.location.reload(); // Újratöltjük az oldalt
+        window.location.reload();
       }
     });
 
-    // 3. Jegyvásárlás és a MODAL kezelése
+
+    // 3. Jegyvásárlás és modal kezelése
     const modal = document.getElementById('login-modal');
     const closeModalBtn = document.getElementById('modal-close-btn');
     const continueAsGuest = document.getElementById('continue-as-guest');
 
-    function handleBuyTicket(e) {
-      e.preventDefault(); // Megakadályozzuk az ugrást
-      
+    let kivalasztottFilmId = null;
+
+    function handleBuyTicket(e, gomb = e.currentTarget) {
+
       const user = localStorage.getItem('bejelentkezettUser');
+      const filmId = gomb ? gomb.dataset.filmId : null;
+
       if (!user) {
-        // Ha nincs bejelentkezve, megjelenítjük a szép modalt
+        e.preventDefault();
+
+        kivalasztottFilmId = filmId || null;
+
         modal.style.display = 'flex';
         setTimeout(() => modal.classList.add('active'), 10);
-      } else {
-        // Ha be van jelentkezve
+
+      } else if (!filmId) {
+        e.preventDefault();
         alert('Sikeres azonosítás! Hamarosan a fizetési oldalra kerülsz. (Ez egy demó)');
       }
+
+      // Bejelentkezett felhasználónál a filmkártya linkje megnyitja a vetítéseket.
     }
+
 
     // Modal bezárása X gombbal
     if (closeModalBtn) {
@@ -438,7 +319,8 @@
       });
     }
 
-    // Modal bezárása, ha a sötét háttérre kattintunk
+
+    // Modal bezárása a háttérre kattintva
     if (modal) {
       modal.addEventListener('click', (e) => {
         if (e.target === modal) {
@@ -448,28 +330,182 @@
       });
     }
 
+
     // Vendégként folytatás
     if (continueAsGuest) {
       continueAsGuest.addEventListener('click', (e) => {
+
         e.preventDefault();
+
         modal.classList.remove('active');
         setTimeout(() => modal.style.display = 'none', 300);
-        alert('Vendég vásárlás kiválasztva. (Ez a funkció még fejlesztés alatt áll)');
+
+        if (kivalasztottFilmId) {
+          window.location.href = 'vetitesek.html?film_id=' + kivalasztottFilmId;
+        } else {
+          alert('Vendég vásárlás kiválasztva. Válassz egy filmet a jegyvásárláshoz!');
+        }
+
       });
     }
 
-    // A jegyvásárlás gombokra rátesszük az eseménykezelőt
-    const ticketButtons = document.querySelectorAll('.ticket-btn');
-    ticketButtons.forEach(btn => {
-      btn.addEventListener('click', handleBuyTicket);
-    });
 
-    // A Hero részben lévő "Jegyvásárlás" gombra is
-    const heroBuyBtn = document.getElementById('hero-buy-btn');
-    if (heroBuyBtn) {
-      heroBuyBtn.addEventListener('click', handleBuyTicket);
+    // A dinamikusan betöltött filmkártyák jegygombjainak kezelése
+    const kiemeltFilmGrid = document.getElementById('kiemelt-film-grid');
+
+    if (kiemeltFilmGrid) {
+      kiemeltFilmGrid.addEventListener('click', (e) => {
+
+        const jegyGomb = e.target.closest('.ticket-btn');
+
+        if (jegyGomb) {
+          handleBuyTicket(e, jegyGomb);
+        }
+
+      });
     }
-  </script>
-</body>
 
+
+    // Hero Jegyvásárlás gomb
+    const heroBuyBtn = document.getElementById('hero-buy-btn');
+
+    if (heroBuyBtn) {
+      heroBuyBtn.addEventListener('click', (e) => {
+        handleBuyTicket(e, heroBuyBtn);
+      });
+    }
+
+
+    // A filmek képei az adatbázis film_id értékeihez tartoznak
+    const filmKepek = {
+      1: '/kepek/jottmentbohocsantha.png',
+      2: '/kepek/orrbajnokkalandjai.png',
+      3: '/kepek/pancserbotond.png',
+      4: '/kepek/Sargalapos.jpeg',
+      5: '/kepek/kemenyseprofustjeles.jpeg'
+    };
+
+
+    // Játékidő formázása
+    function filmHosszFormazasa(perc) {
+
+      const teljesPerc = Number(perc) || 0;
+      const ora = Math.floor(teljesPerc / 60);
+      const maradekPerc = teljesPerc % 60;
+
+      if (ora === 0) {
+        return teljesPerc + ' perc';
+      }
+
+      return ora + 'h ' + String(maradekPerc).padStart(2, '0') + 'm';
+
+    }
+
+
+    // Egy filmkártya létrehozása
+    function filmKartyaLetrehozasa(film) {
+
+      const kartya = document.createElement('article');
+      kartya.classList.add('card');
+
+      const poster = document.createElement('div');
+      poster.classList.add('poster');
+
+      const kepUtvonal = filmKepek[Number(film.film_id)];
+
+      if (kepUtvonal) {
+        const kep = document.createElement('img');
+
+        kep.classList.add('poster-img');
+        kep.src = kepUtvonal;
+        kep.alt = film.cim;
+
+        poster.appendChild(kep);
+      }
+
+      const overlay = document.createElement('div');
+      overlay.classList.add('poster-overlay');
+
+      const cim = document.createElement('h3');
+      cim.textContent = film.cim;
+
+      const meta = document.createElement('p');
+      meta.classList.add('poster-meta');
+
+      meta.textContent =
+        film.mufaj + ' · ' +
+        filmHosszFormazasa(film.hossz_perc) +
+        (film.korhatar ? ' · ' + film.korhatar + '+' : '');
+
+      overlay.appendChild(cim);
+      overlay.appendChild(meta);
+
+      const jegyGomb = document.createElement('a');
+
+      jegyGomb.href = 'vetitesek.html?film_id=' + film.film_id;
+      jegyGomb.classList.add('ticket-btn');
+      jegyGomb.dataset.filmId = film.film_id;
+
+      jegyGomb.innerHTML = `
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2 2 2 0 0 0 0 6 2 2 0 0 1-2 2H5a2 2 0 0 1-2-2 2 2 0 0 0 0-6z" />
+          <path d="M13 7v2M13 15v2" />
+        </svg>
+        Jegy
+      `;
+
+      poster.appendChild(overlay);
+      poster.appendChild(jegyGomb);
+
+      kartya.appendChild(poster);
+
+      return kartya;
+    }
+
+
+    // Pontosan öt film betöltése az adatbázisból
+    async function kiemeltFilmekBetoltese() {
+
+      const filmGrid = document.getElementById('kiemelt-film-grid');
+
+      try {
+
+        const valasz = await fetch('/api/filmek');
+
+        if (!valasz.ok) {
+          throw new Error('Nem sikerült lekérni a filmeket.');
+        }
+
+        const filmek = await valasz.json();
+
+        filmGrid.innerHTML = '';
+
+        // Csak az első öt film jelenik meg
+        const kiemeltFilmek = filmek.slice(0, 5);
+
+        if (kiemeltFilmek.length === 0) {
+          filmGrid.innerHTML = '<p>Jelenleg nincs megjeleníthető film.</p>';
+          return;
+        }
+
+        kiemeltFilmek.forEach(film => {
+          filmGrid.appendChild(filmKartyaLetrehozasa(film));
+        });
+
+      } catch (error) {
+
+        console.error('Kiemelt filmek betöltési hiba:', error);
+
+        filmGrid.innerHTML =
+          '<p>Nem sikerült betölteni a filmeket.</p>';
+
+      }
+
+    }
+
+    kiemeltFilmekBetoltese();
+
+  </script>
+
+</body>
 </html>

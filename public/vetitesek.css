@@ -1,0 +1,94 @@
+.vetitesek-oldal {
+    width: min(1100px, 90%);
+    margin: 60px auto;
+}
+
+.vissza-link {
+    display: inline-block;
+    color: #F2F1EC;
+    text-decoration: none;
+    margin-bottom: 35px;
+    transition: color 0.2s;
+}
+
+.vissza-link:hover {
+    color: #c9a45c;
+}
+
+.vetitesek-fejlec {
+    margin-bottom: 35px;
+}
+
+.vetitesek-fejlec h1 {
+    color: #F2F1EC;
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.vetitesek-fejlec p {
+    color: #8B8B8B;
+    line-height: 1.6;
+}
+
+.vetites-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+}
+
+.vetites-kartya {
+    background: #14151B;
+    border: 1px solid #292a32;
+    border-radius: 12px;
+    padding: 25px;
+    color: #F2F1EC;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.vetites-kartya:hover {
+    transform: translateY(-4px);
+    border-color: #c9a45c;
+}
+
+.vetites-kartya h2 {
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+.vetites-adatok {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.vetites-adatok p {
+    color: #aaa;
+    font-size: 14px;
+}
+
+.vetites-adatok strong {
+    color: #F2F1EC;
+}
+
+.helyvalaszto-gomb {
+    display: block;
+    text-align: center;
+    background: #c9a45c;
+    color: #101015;
+    padding: 12px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.helyvalaszto-gomb:hover {
+    background: #e0bd78;
+}
+
+.nincs-vetites,
+.hiba-uzenet {
+    color: #F2F1EC;
+    padding: 20px 0;
+}

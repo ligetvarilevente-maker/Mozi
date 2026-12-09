@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="hu">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Vetítések | Midnight Cinema</title>
+
+    <link rel="stylesheet" href="filmek.css">
+    <link rel="stylesheet" href="vetitesek.css">
+</head>
+
+<body>
+
+    <main class="vetitesek-oldal">
+
+        <a href="filmek.html" class="vissza-link">
+            ← Vissza a filmekhez
+        </a>
+
+        <div class="vetitesek-fejlec">
+            <h1 id="film-cim">Vetítések</h1>
+            <p id="film-leiras"></p>
+        </div>
+
+        <div id="vetites-container" class="vetites-grid">
+            <p>Vetítések betöltése...</p>
+        </div>
+
+    </main>
+
+    <script>
+        const parameterek = new URLSearchParams(window.location.search);
+        const filmId = parameterek.get("film_id");
+
+        async function vetitesekBetoltese() {
+
+            const filmCim = document.getElementById("film-cim");
+            const filmLeiras = document.getElementById("film-leiras");
+            const vetitesContainer = document.getElementById("vetites-container");
+
+            try {
+
+                if (!filmId) {
+                    throw new Error("Nincs megadva filmazonosító.");
+                }
+
+                const [filmValasz, vetitesValasz] = await Promise.all([
+                    fetch(`/api/filmek/${filmId}`),
+                    fetch(`/api/filmek/${filmId}/vetitesek`)
+                ]);
+
+                if (!filmValasz.ok || !vetitesValasz.ok) {
+                    throw new Error("Nem sikerült lekérni az adatokat.");
+                }
+
+                const film = await filmValasz.json();
+                const vetitesek = await vetitesValasz.json();
+
+                document.title = film.cim + " | Vetítések";
+
+                filmCim.textContent = film.cim;
+                filmLeiras.textContent = film.leiras || "";
+
+                vetitesContainer.innerHTML = "";
+
+                if (vetitesek.length === 0) {
+                    vetitesContainer.innerHTML =
+                        "<p class='nincs-vetites'>Ehhez a filmhez jelenleg nincs meghirdetett vetítés.</p>";
+                    return;
+                }
+
+                vetitesek.forEach(vetites => {
+
+                    const kartya = document.createElement("div");
+                    kartya.classList.add("vetites-kartya");
+
+                    const datum = new Date(vetites.kezdes.replace(" ", "T"));
+
+                    const datumSzoveg = datum.toLocaleDateString("hu-HU", {
+                        year: "numeric",
+                        month: "long",
+                        day: "numeric",
+                        weekday: "long"
+                    });
+
+                    const idoSzoveg = datum.toLocaleTimeString("hu-HU", {
+                        hour: "2-digit",
+                        minute: "2-digit"
+                    });
+
+                    kartya.innerHTML = `
+                        <h2>${datumSzoveg}</h2>
+
+                        <div class="vetites-adatok">
+                            <p><strong>Kezdés:</strong> ${idoSzoveg}</p>
+                            <p><strong>Terem:</strong> ${vetites.terem_nev}</p>
+                            <p><strong>Terem típusa:</strong> ${vetites.terem_tipus}</p>
+                            <p><strong>Jegyár:</strong> ${Number(vetites.jegyar).toLocaleString("hu-HU")} Ft</p>
+                        </div>
+
+                        <a href="ulesvalasztas.html?vetites_id=${vetites.vetites_id}"
+                           class="helyvalaszto-gomb">
+                            Helyek kiválasztása →
+                        </a>
+                    `;
+
+                    vetitesContainer.appendChild(kartya);
+
+                });
+
+            } catch (error) {
+
+                console.error("Hiba:", error);
+
+                vetitesContainer.innerHTML =
+                    "<p class='hiba-uzenet'>Nem sikerült betölteni a vetítéseket.</p>";
+
+            }
+        }
+
+        vetitesekBetoltese();
+    </script>
+
+</body>
+</html>

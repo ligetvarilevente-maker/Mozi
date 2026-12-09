@@ -574,3 +574,25 @@ body.light-mode .movies .poster {
     }
 
 }
+
+.search-input::placeholder {
+    color: var(--muted);
+}
+
+.search-pill:hover .search-input,
+.search-pill:focus-within .search-input {
+    width: 100%;
+    opacity: 1;
+}
+
+.search-pill.left-expand:hover,
+.search-pill.left-expand:focus-within {
+    width: 180px;
+}
+
+.search-pill:hover,
+.search-pill:focus-within {
+    background: rgba(217,178,106,0.06);
+    border-color: rgba(217,178,106,0.5);
+    color: var(--gold);
+}
