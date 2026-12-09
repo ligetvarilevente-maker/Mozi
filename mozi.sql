@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.1
+-- version 5.2.3
 -- https://www.phpmyadmin.net/
 --
 -- Gép: 127.0.0.1
--- Létrehozás ideje: 2026. Dec 08. 11:12
--- Kiszolgáló verziója: 10.4.32-MariaDB
--- PHP verzió: 8.2.12
+-- Létrehozás ideje: 2026. Dec 09. 19:05
+-- Kiszolgáló verziója: 10.11.19-MariaDB
+-- PHP verzió: 8.5.13
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -132,6 +132,29 @@ INSERT INTO `filmek` (`film_id`, `cim`, `mufaj`, `hossz_perc`, `korhatar`, `leir
 -- --------------------------------------------------------
 
 --
+-- Tábla szerkezet ehhez a táblához `foglalt_helyek`
+--
+
+CREATE TABLE `foglalt_helyek` (
+  `foglalas_id` int(11) NOT NULL,
+  `vetites_id` int(11) NOT NULL,
+  `ules_id` int(11) NOT NULL,
+  `foglalas_datum` timestamp NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- A tábla adatainak kiíratása `foglalt_helyek`
+--
+
+INSERT INTO `foglalt_helyek` (`foglalas_id`, `vetites_id`, `ules_id`, `foglalas_datum`) VALUES
+(1, 3, 1122, '2026-12-09 17:26:35'),
+(2, 3, 1144, '2026-12-09 17:27:24'),
+(3, 3, 1145, '2026-12-09 17:27:24'),
+(4, 3, 1146, '2026-12-09 17:27:24');
+
+-- --------------------------------------------------------
+
+--
 -- Tábla szerkezet ehhez a táblához `menu`
 --
 
@@ -186,32 +209,6 @@ INSERT INTO `mozitermek` (`terem_id`, `terem_nev`, `terem_tipus`, `sorok_szama`,
 (3, '3-as terem', 'Normál terem', 10, 160),
 (4, 'MADMINI terem', 'Kisterem', 6, 60),
 (5, 'MADMAX terem', 'Nagyterem', 14, 252);
-
--- --------------------------------------------------------
-
---
--- Tábla szerkezet ehhez a táblához `regisztracio`
---
-
-CREATE TABLE `regisztracio` (
-  `id` int(11) NOT NULL,
-  `nev` varchar(100) NOT NULL,
-  `emailcim` varchar(150) NOT NULL,
-  `telszam` varchar(30) NOT NULL,
-  `szuletesi_datum` date NOT NULL,
-  `jelszo` varchar(255) NOT NULL,
-  `szerepkor` varchar(20) NOT NULL DEFAULT 'user',
-  `regisztralt_datum` timestamp NULL DEFAULT current_timestamp()
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
---
--- A tábla adatainak kiíratása `regisztracio`
---
-
-INSERT INTO `regisztracio` (`id`, `nev`, `emailcim`, `telszam`, `szuletesi_datum`, `jelszo`, `szerepkor`, `regisztralt_datum`) VALUES
-(1, 'Teszt', 'teszt@gmail.com', '06204588854', '1899-11-30', 'Teszt123', 'user', '2026-11-24 19:37:51'),
-(2, 'ligetvari levente ', 'levente@gmail.com', '06204588855', '2000-02-02', 'Levente123@', 'admin', '2026-12-06 10:35:08'),
-(7, 'bandi bandi ', 'bandi@gmail.com', '06204588856', '2000-12-12', 'Bandi123@', 'user', '2026-12-06 11:24:44');
 
 -- --------------------------------------------------------
 
@@ -1104,7 +1101,12 @@ INSERT INTO `vetitesek` (`vetites_id`, `film_id`, `terem_id`, `kezdes`, `befejez
 (2, 2, 2, '2027-06-15 08:00:00', '2026-11-27 09:50:00', 3600.00),
 (3, 3, 3, '2027-06-16 12:00:00', '2026-11-27 13:45:00', 3150.00),
 (4, 4, 4, '2027-06-20 19:00:00', '2026-11-27 20:25:00', 2000.00),
-(5, 5, 5, '2027-06-22 22:00:00', '2026-11-27 00:10:00', 4500.00);
+(5, 5, 5, '2027-06-22 22:00:00', '2026-11-27 00:10:00', 4500.00),
+(16, 6, 1, '2027-06-13 11:00:00', '2027-06-13 14:45:00', 3100.00),
+(17, 7, 2, '2027-06-14 16:30:00', '2026-11-27 18:15:00', 3900.00),
+(18, 8, 3, '2027-06-19 19:00:00', '2026-11-27 21:05:00', 4200.00),
+(19, 9, 4, '2027-06-21 13:00:00', '2026-11-27 14:50:00', 3750.00),
+(20, 10, 5, '2027-06-20 07:00:00', '2026-11-27 08:40:00', 4100.00);
 
 --
 -- Indexek a kiírt táblákhoz
@@ -1115,6 +1117,14 @@ INSERT INTO `vetitesek` (`vetites_id`, `film_id`, `terem_id`, `kezdes`, `befejez
 --
 ALTER TABLE `filmek`
   ADD PRIMARY KEY (`film_id`);
+
+--
+-- A tábla indexei `foglalt_helyek`
+--
+ALTER TABLE `foglalt_helyek`
+  ADD PRIMARY KEY (`foglalas_id`),
+  ADD UNIQUE KEY `egyedi_vetites_ules` (`vetites_id`,`ules_id`),
+  ADD KEY `ules_id` (`ules_id`);
 
 --
 -- A tábla indexei `mozitermek`
@@ -1155,6 +1165,12 @@ ALTER TABLE `filmek`
   MODIFY `film_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
+-- AUTO_INCREMENT a táblához `foglalt_helyek`
+--
+ALTER TABLE `foglalt_helyek`
+  MODIFY `foglalas_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
 -- AUTO_INCREMENT a táblához `mozitermek`
 --
 ALTER TABLE `mozitermek`
@@ -1176,11 +1192,18 @@ ALTER TABLE `ulesek`
 -- AUTO_INCREMENT a táblához `vetitesek`
 --
 ALTER TABLE `vetitesek`
-  MODIFY `vetites_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `vetites_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
 
 --
 -- Megkötések a kiírt táblákhoz
 --
+
+--
+-- Megkötések a táblához `foglalt_helyek`
+--
+ALTER TABLE `foglalt_helyek`
+  ADD CONSTRAINT `foglalt_helyek_ibfk_1` FOREIGN KEY (`vetites_id`) REFERENCES `vetitesek` (`vetites_id`),
+  ADD CONSTRAINT `foglalt_helyek_ibfk_2` FOREIGN KEY (`ules_id`) REFERENCES `ulesek` (`ules_id`);
 
 --
 -- Megkötések a táblához `sorok`
