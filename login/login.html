@@ -454,7 +454,7 @@
       }
     });
 
-    // 6. Bejelentkezés kezelése
+     // 6. Bejelentkezés kezelése
     document.querySelector('.form-login').addEventListener('submit', async function (e) {
       e.preventDefault();
       const msgBox = document.getElementById('loginMessage');
@@ -477,17 +477,27 @@
           // Emlékezz rám checkbox ellenőrzése
           const rememberMe = document.querySelector('.remember-me input[type="checkbox"]').checked;
           
+          // Időbélyegző (timestamp) hozzáadása a felhasználói objektumhoz
+          const userData = {
+              ...result.user,
+              loginTime: Date.now()
+          };
+
           if (rememberMe) {
-              // Ha be van pipálva, localStorage-ba mentjük (megmarad bezárás után is)
-              localStorage.setItem('bejelentkezettUser', JSON.stringify(result.user));
+              // Ha be van pipálva: 30 napos lejárat (localStorage)
+              localStorage.setItem('bejelentkezettUser', JSON.stringify(userData));
               sessionStorage.removeItem('bejelentkezettUser');
           } else {
-              // Ha nincs bepipálva, csak a munkamenetre (sessionStorage) mentjük
-              sessionStorage.setItem('bejelentkezettUser', JSON.stringify(result.user));
+              // Ha nincs bepipálva: 24 órás lejárat (sessionStorage)
+              sessionStorage.setItem('bejelentkezettUser', JSON.stringify(userData));
               localStorage.removeItem('bejelentkezettUser');
           }
+          
+          // Sikeres bejelentkezés, átirányítás a főoldalra
           window.location.href = 'midnight.html';
+
         } else {
+          // Hibás bejelentkezés (pl. rossz jelszó)
           msgBox.textContent = result.error;
           msgBox.classList.add('error');
         }

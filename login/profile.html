@@ -137,28 +137,52 @@
       </div>
     </div>
   </main>
-
   <!-- JAVASCRIPT -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      // 1. Bejelentkezés ellenőrzése - mindkét tárolóból
-      const userString = localStorage.getItem('bejelentkezettUser') || sessionStorage.getItem('bejelentkezettUser');
+      
+      // ===== 1. LEJÁRAT ELLENŐRZÉSE ÉS BEJELENTKEZÉS =====
+      const userStringLocal = localStorage.getItem('bejelentkezettUser');
+      const userStringSession = sessionStorage.getItem('bejelentkezettUser');
+      const userString = userStringLocal || userStringSession;
+      
       if (!userString) {
         window.location.href = 'login.html';
         return;
       }
 
       const user = JSON.parse(userString);
+      const loginTime = user.loginTime || 0; // Ha régi mentés, 0-nak vesszük
+      const now = Date.now();
+      let isExpired = false;
       
-      // Annak meghatározása, hogy hol van a felhasználó (localStorage vagy sessionStorage)
-      const isLocalStorage = localStorage.getItem('bejelentkezettUser') !== null;
+      if (userStringLocal) {
+          // Ha a localStorage-ban van, akkor 30 napot vizsgálunk
+          const thirtyDays = 30 * 24 * 60 * 60 * 1000;
+          if (now - loginTime > thirtyDays) isExpired = true;
+      } else if (userStringSession) {
+          // Ha a sessionStorage-ban van, akkor 24 órát vizsgálunk
+          const twentyFourHours = 24 * 60 * 60 * 1000;
+          if (now - loginTime > twentyFourHours) isExpired = true;
+      }
 
-      // 2. Adatok betöltése a HTML-be
-      document.getElementById('sidebar-name').textContent = user.nev;
-      document.getElementById('sidebar-email').textContent = user.emailcim;
+      if (isExpired) {
+          // Ha lejárt, töröljük mindkettőt és átirányítunk
+          localStorage.removeItem('bejelentkezettUser');
+          sessionStorage.removeItem('bejelentkezettUser');
+          alert('A bejelentkezési munkameneted lejárt! Kérjük, jelentkezz be újra.');
+          window.location.href = 'login.html';
+          return;
+      }
+
+      const isLocalStorage = !!userStringLocal;
+
+      // ===== 2. ADATOK BETÖLTÉSE A HTML-BE =====
+      document.getElementById('sidebar-name').textContent = user.nev || 'Felhasználó';
+      document.getElementById('sidebar-email').textContent = user.emailcim || '';
       
-      document.getElementById('prof-name').value = user.nev;
-      document.getElementById('prof-email').value = user.emailcim;
+      document.getElementById('prof-name').value = user.nev || '';
+      document.getElementById('prof-email').value = user.emailcim || '';
       document.getElementById('prof-tel').value = user.telszam || '';
       
       // Dátum formázása
@@ -174,7 +198,7 @@
           document.getElementById('admin-panel-btn').style.display = 'flex';
       }
 
-      // 3. Fül váltás (Beállítások / Jegyeim)
+      // ===== 3. FÜL VÁLTÁS (Beállítások / Jegyeim) =====
       const navBtns = document.querySelectorAll('.nav-btn[data-target]');
       const sections = document.querySelectorAll('.content-section');
 
@@ -194,14 +218,14 @@
         });
       });
 
-      // 4. Kijelentkezés
+      // ===== 4. KIJELENTKEZÉS =====
       document.getElementById('logout-btn-sidebar').addEventListener('click', () => {
         localStorage.removeItem('bejelentkezettUser');
         sessionStorage.removeItem('bejelentkezettUser');
         window.location.href = 'midnight.html';
       });
 
-      // 5. Jelszó megjelenítése
+      // ===== 5. JELSZÓ MEGJELENÍTÉSE =====
       window.togglePassword = function(inputId, btn) {
         const input = document.getElementById(inputId);
         const eyeIcon = btn.querySelector('svg');
@@ -214,7 +238,7 @@
         }
       };
 
-      // 6. Űrlap beküldése (Módosítások mentése PATCH-csel)
+      // ===== 6. ŰRLAP BEKÜLDÉSE (Módosítások mentése) =====
       document.getElementById('profileForm').addEventListener('submit', async function(e) {
         e.preventDefault();
         
@@ -281,7 +305,7 @@
         }
       });
 
-      // ===== SÖTÉT / VILÁGOS MÓD LOGIKA =====
+      // ===== 7. SÖTÉT / VILÁGOS MÓD LOGIKA =====
       const themeToggleBtn = document.getElementById('theme-toggle');
       const currentTheme = localStorage.getItem('theme');
 

@@ -294,6 +294,25 @@ app.post('/api/forgot-password', async (req, res) => {
 
 // ===== ADMIN API VÉGPONTOK =====
 
+
+// Felhasználó törlése
+app.delete('/api/admin/users/:id', async (req, res) => {
+  try {
+    const [rows] = await pool.query('SELECT * FROM regisztracio WHERE id = ?', [req.params.id]);
+    if (rows.length === 0) {
+      return res.status(404).json({ success: false, error: 'A felhasználó nem található!' });
+    }
+    
+    await pool.query('DELETE FROM regisztracio WHERE id = ?', [req.params.id]);
+    writeToJsonFile('DELETE_USER', rows[0]); // Feltételezem, hogy a writeToJsonFile függvény létezik nálad
+    
+    res.status(200).json({ success: true, message: 'Felhasználó sikeresen törölve!', data: rows[0] });
+  } catch (err) {
+    log(500, 'DELETE', `/api/admin/users/${req.params.id}`, err.message);
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
 // Összes felhasználó lekérdezése
 app.get('/api/admin/users', async (req, res) => {
     try {

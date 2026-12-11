@@ -702,3 +702,28 @@ body.light-mode .bg-grid {
     opacity: 0;
     background-image: none;
 }
+/* Törlés gomb */
+.btn-delete {
+    background: rgba(255, 92, 138, 0.1);
+    border: 1px solid #FF5C8A;
+    color: #FF5C8A;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    margin-left: 5px; /* Egy kis hely a szerkesztés gomb után */
+}
+
+.btn-delete svg {
+    width: 14px;
+    height: 14px;
+}
+
+.btn-delete:hover {
+    background: #FF5C8A;
+    color: #fff;
+}

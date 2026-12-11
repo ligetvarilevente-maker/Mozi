@@ -307,5 +307,142 @@
       "id": 1,
       "emailcim": "teszt@gmail.com"
     }
+  },
+  {
+    "timestamp": "2026-12-11T23:02:00.122Z",
+    "action": "BEJELENTKEZES",
+    "data": {
+      "id": 2,
+      "emailcim": "levente@gmail.com"
+    }
+  },
+  {
+    "timestamp": "2026-12-11T23:02:15.547Z",
+    "action": "BEJELENTKEZES",
+    "data": {
+      "id": 2,
+      "emailcim": "levente@gmail.com"
+    }
+  },
+  {
+    "timestamp": "2026-12-11T23:03:09.043Z",
+    "action": "BEJELENTKEZES",
+    "data": {
+      "id": 2,
+      "emailcim": "levente@gmail.com"
+    }
+  },
+  {
+    "timestamp": "2026-12-11T23:03:27.576Z",
+    "action": "BEJELENTKEZES",
+    "data": {
+      "id": 2,
+      "emailcim": "levente@gmail.com"
+    }
+  },
+  {
+    "timestamp": "2026-12-11T23:03:43.456Z",
+    "action": "BEJELENTKEZES",
+    "data": {
+      "id": 2,
+      "emailcim": "levente@gmail.com"
+    }
+  },
+  {
+    "timestamp": "2026-12-11T23:04:00.901Z",
+    "action": "BEJELENTKEZES",
+    "data": {
+      "id": 1,
+      "emailcim": "teszt@gmail.com"
+    }
+  },
+  {
+    "timestamp": "2026-12-11T23:04:45.717Z",
+    "action": "BEJELENTKEZES",
+    "data": {
+      "id": 2,
+      "emailcim": "levente@gmail.com"
+    }
+  },
+  {
+    "timestamp": "2026-12-11T23:05:05.172Z",
+    "action": "BEJELENTKEZES",
+    "data": {
+      "id": 2,
+      "emailcim": "levente@gmail.com"
+    }
+  },
+  {
+    "timestamp": "2026-12-11T23:06:01.742Z",
+    "action": "BEJELENTKEZES",
+    "data": {
+      "id": 2,
+      "emailcim": "levente@gmail.com"
+    }
+  },
+  {
+    "timestamp": "2026-12-11T23:08:10.133Z",
+    "action": "BEJELENTKEZES",
+    "data": {
+      "id": 2,
+      "emailcim": "levente@gmail.com"
+    }
+  },
+  {
+    "timestamp": "2026-12-11T23:08:39.314Z",
+    "action": "BEJELENTKEZES",
+    "data": {
+      "id": 1,
+      "emailcim": "teszt@gmail.com"
+    }
+  },
+  {
+    "timestamp": "2026-12-11T23:10:06.317Z",
+    "action": "BEJELENTKEZES",
+    "data": {
+      "id": 2,
+      "emailcim": "levente@gmail.com"
+    }
+  },
+  {
+    "timestamp": "2026-12-11T23:20:18.301Z",
+    "action": "REGISZTRACIO",
+    "data": {
+      "id": 9,
+      "nev": "Kiss Bandesz",
+      "emailcim": "kiss@gmail.com",
+      "telszam": "06204588858",
+      "szuletesi_datum": "2000-11-11"
+    }
+  },
+  {
+    "timestamp": "2026-12-11T23:20:29.599Z",
+    "action": "BEJELENTKEZES",
+    "data": {
+      "id": 9,
+      "emailcim": "kiss@gmail.com"
+    }
+  },
+  {
+    "timestamp": "2026-12-11T23:20:42.269Z",
+    "action": "BEJELENTKEZES",
+    "data": {
+      "id": 2,
+      "emailcim": "levente@gmail.com"
+    }
+  },
+  {
+    "timestamp": "2026-12-11T23:20:50.275Z",
+    "action": "DELETE_USER",
+    "data": {
+      "id": 9,
+      "nev": "Kiss Bandesz",
+      "emailcim": "kiss@gmail.com",
+      "telszam": "06204588858",
+      "szuletesi_datum": "2000-11-10T23:00:00.000Z",
+      "jelszo": "Kissba123@",
+      "szerepkor": "user",
+      "regisztralt_datum": "2026-12-11T23:20:18.000Z"
+    }
   }
 ]
