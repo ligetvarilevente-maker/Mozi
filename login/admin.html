@@ -120,6 +120,8 @@
                 <div class="section-header" style="display: flex; justify-content: space-between; align-items: center;">
                     <h1>Filmek kezelése</h1>
                     <div style="display: flex; align-items: center; gap: 15px;">
+                        <!-- ÚJ MÓDOSÍTÁS GOMB -->
+                        <button class="btn-outline" id="edit-movie-btn" style="border-color: var(--gold); color: var(--gold);">Módosítás</button>
                         <button class="btn-gold" id="add-movie-btn">+ Új film</button>
                     </div>
                 </div>
@@ -181,6 +183,7 @@
                 <div class="section-header" style="display: flex; justify-content: space-between; align-items: center;">
                     <h1>Büfé termékek</h1>
                     <div style="display: flex; align-items: center; gap: 15px;">
+                        <button class="btn-outline" id="edit-bufe-btn" style="border-color: var(--gold); color: var(--gold);">Módosítás</button>
                         <button class="btn-gold" id="add-bufe-btn">+ Új termék</button>
                     </div>
                 </div>
@@ -299,7 +302,145 @@
         </div>
     </div>
 
-    <!-- FELHASZNÁLÓ TÖRLÉS MEGERŐSÍTŐ MODAL -->
+        <!-- FILM SZERKESZTŐ MODAL -->
+    <div id="edit-movie-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content" style="max-width: 500px;">
+            <button class="modal-close" id="edit-movie-close">&times;</button>
+
+            <div style="padding: 40px;">
+                <h2 style="font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 10px; color: var(--text);">
+                    Film módosítása
+                </h2>
+                <p style="color: var(--muted); font-size: 14px; margin-bottom: 25px;">Válaszd ki a filmet, majd módosítsd az adatait.</p>
+
+                <div class="input-group">
+                    <label for="movie-select">Válassz filmet</label>
+                    <select id="movie-select">
+                        <option value="">-- Válassz egy filmet --</option>
+                        <!-- JS tölti ki -->
+                        <!-- Ez az üres opció kényszeríti a lefelé nyílást -->
+                        <option value="" disabled style="display:none;"></option>
+                        <option value="" disabled style="display:none;"></option>
+                        <option value="" disabled style="display:none;"></option>
+                    </select>
+                </div>
+
+                <div id="edit-movie-fields" style="display: none; border-top: 1px solid var(--border); padding-top: 20px; margin-top: 10px;">
+                    <div id="edit-movie-message" class="form-message"></div>
+                    
+                    <form id="edit-movie-form">
+                        <input type="hidden" id="edit-movie-id">
+                        
+                        <div class="input-group">
+                            <label for="edit-m-cim">Film címe</label>
+                            <input type="text" id="edit-m-cim" required>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <div class="input-group">
+                                <label for="edit-m-mufaj">Műfaj</label>
+                                <input type="text" id="edit-m-mufaj" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="edit-m-hossz">Hossz (perc)</label>
+                                <input type="number" id="edit-m-hossz" required>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="edit-m-korhatar">Korhatár</label>
+                            <input type="number" id="edit-m-korhatar" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="edit-m-leiras">Leírás</label>
+                            <textarea id="edit-m-leiras" style="min-height: 80px; resize: vertical;"></textarea>
+                        </div>
+
+                        <div style="display: flex; gap: 10px; margin-top: 20px;">
+                            <button type="button" id="delete-movie-btn" class="btn-outline" style="flex: 1; border-color: #FF5C8A; color: #FF5C8A;">
+                                Törlés
+                            </button>
+                            <button type="submit" class="btn-gold" style="flex: 1;">Mentés</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+        <!-- BÜFÉ SZERKESZTŐ MODAL -->
+    <div id="edit-bufe-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content" style="max-width: 500px;">
+            <button class="modal-close" id="edit-bufe-close">&times;</button>
+
+            <div style="padding: 40px;">
+                <h2 style="font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 10px; color: var(--text);">
+                    Termék módosítása
+                </h2>
+                <p style="color: var(--muted); font-size: 14px; margin-bottom: 25px;">Válaszd ki a terméket, majd módosítsd az adatait.</p>
+                <div class="input-group">
+                    <label for="bufe-select">Válassz terméket</label>
+                    <select id="bufe-select">
+                        <option value="">-- Válassz egy terméket --</option>
+                        <!-- JS tölti ki -->
+                        <!-- Ez az üres opció kényszeríti a lefelé nyílást -->
+                        <option value="" disabled style="display:none;"></option>
+                        <option value="" disabled style="display:none;"></option>
+                        <option value="" disabled style="display:none;"></option>
+                    </select>
+                </div>
+
+                <div id="edit-bufe-fields" style="display: none; border-top: 1px solid var(--border); padding-top: 20px; margin-top: 10px;">
+                    <div id="edit-bufe-message" class="form-message"></div>
+                    
+                    <form id="edit-bufe-form">
+                        <input type="hidden" id="edit-bufe-id">
+                        
+                        <div class="input-group">
+                            <label for="edit-b-nev">Termék neve (pl. Popcorn)</label>
+                            <input type="text" id="edit-b-nev" required>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <div class="input-group">
+                                <label for="edit-b-fajta">Fajta (pl. Sós, Kóla)</label>
+                                <input type="text" id="edit-b-fajta" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="edit-b-meret">Méret (pl. kicsi, nagy)</label>
+                                <input type="text" id="edit-b-meret" required>
+                            </div>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <div class="input-group">
+                                <label for="edit-b-ar">Ár (Ft)</label>
+                                <input type="number" id="edit-b-ar" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="edit-b-kategoria">Kategória</label>
+                                <select id="edit-b-kategoria" required>
+                                    <option value="sos">Sós</option>
+                                    <option value="ital">Ital</option>
+                                    <option value="szosz">Szósz</option>
+                                    <option value="edes">Édes</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; gap: 10px; margin-top: 20px;">
+                            <button type="button" id="delete-bufe-btn" class="btn-outline" style="flex: 1; border-color: #FF5C8A; color: #FF5C8A;">
+                                Törlés
+                            </button>
+                            <button type="submit" class="btn-gold" style="flex: 1;">Mentés</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TÖRLÉS MEGERŐSÍTŐ MODAL ( Felhasználókhoz és Filmekhez is ) -->
     <div id="delete-user-modal" class="modal-overlay" style="display: none;">
         <div class="modal-content" style="max-width: 400px; text-align: center; padding: 40px;">
             <!-- Figyelmeztető ikon -->
@@ -313,7 +454,7 @@
                 Biztosan törlöd?
             </h2>
             <p style="color: var(--muted); font-size: 14px; margin-bottom: 25px;">
-                A(z) <strong id="delete-user-name-display" style="color: var(--text);"></strong> nevű felhasználó törlése végleges. Ezt a műveletet nem lehet visszavonni!
+                A(z) <strong id="delete-user-name-display" style="color: var(--text);"></strong> törlése végleges. Ezt a műveletet nem lehet visszavonni!
             </p>
             
             <div style="display: flex; gap: 10px; justify-content: center;">
@@ -323,7 +464,7 @@
         </div>
     </div>
 
-    <script>
+       <script>
         document.addEventListener('DOMContentLoaded', () => {
             
             // ===== 1. LEJÁRAT ELLENŐRZÉSE ÉS ADMIN JOGOSULTSÁG =====
@@ -567,16 +708,23 @@
                 }
             });
 
-            // ===== 6. FELHASZNÁLÓ TÖRLÉSE (SZÉP MODALLAL) =====
+            // ===== 6. KÖZÖS TÖRLÉS LOGIKA (Felhasználó, Film, Büfé) =====
             let userIdToDelete = null;
+            let deleteType = null; // 'user', 'movie', vagy 'bufe'
             const deleteModal = document.getElementById('delete-user-modal');
             const deleteNameDisplay = document.getElementById('delete-user-name-display');
+            const deleteModalTitle = document.querySelector('#delete-user-modal h2');
+            const deleteModalText = document.querySelector('#delete-user-modal p');
             const cancelDeleteBtn = document.getElementById('cancel-delete-btn');
             const confirmDeleteBtn = document.getElementById('confirm-delete-btn');
 
             window.deleteUser = function (id, nev) {
                 userIdToDelete = id;
-                deleteNameDisplay.textContent = nev;
+                deleteType = 'user';
+                
+                deleteModalTitle.textContent = 'Biztosan törlöd?';
+                deleteModalText.innerHTML = `A(z) <strong id="delete-user-name-display" style="color: var(--text);">${nev}</strong> nevű felhasználó törlése végleges. Ezt a műveletet nem lehet visszavonni!`;
+                
                 deleteModal.style.display = 'flex';
                 setTimeout(() => deleteModal.classList.add('active'), 10);
             };
@@ -585,16 +733,22 @@
                 deleteModal.classList.remove('active');
                 setTimeout(() => deleteModal.style.display = 'none', 300);
                 userIdToDelete = null;
+                deleteType = null;
             });
 
             confirmDeleteBtn.addEventListener('click', async () => {
-                if (!userIdToDelete) return;
+                if (!userIdToDelete || !deleteType) return;
 
                 confirmDeleteBtn.disabled = true;
                 confirmDeleteBtn.textContent = 'Törlés...';
 
+                // Dinamikus végpont a típus alapján
+                let endpoint = `/api/admin/users/${userIdToDelete}`;
+                if (deleteType === 'movie') endpoint = `/api/admin/movies/${userIdToDelete}`;
+                if (deleteType === 'bufe') endpoint = `/api/admin/bufe/${userIdToDelete}`;
+
                 try {
-                    const response = await fetch(`/api/admin/users/${userIdToDelete}`, {
+                    const response = await fetch(endpoint, {
                         method: 'DELETE'
                     });
                     const result = await response.json();
@@ -602,7 +756,12 @@
                     if (result.success) {
                         deleteModal.classList.remove('active');
                         setTimeout(() => deleteModal.style.display = 'none', 300);
-                        loadUsers();
+                        
+                        // Lista frissítése a típus alapján
+                        if (deleteType === 'movie') loadMovies();
+                        else if (deleteType === 'bufe') loadBufe();
+                        else loadUsers();
+
                     } else {
                         alert('Hiba történt a törlés során: ' + result.error);
                     }
@@ -613,6 +772,7 @@
                     confirmDeleteBtn.disabled = false;
                     confirmDeleteBtn.textContent = 'Törlés';
                     userIdToDelete = null;
+                    deleteType = null;
                 }
             });
 
@@ -621,6 +781,7 @@
                     deleteModal.classList.remove('active');
                     setTimeout(() => deleteModal.style.display = 'none', 300);
                     userIdToDelete = null;
+                    deleteType = null;
                 }
             });
 
@@ -677,7 +838,124 @@
             document.getElementById('movie-search').addEventListener('input', renderMovies);
             document.getElementById('movie-sort').addEventListener('change', renderMovies);
 
-            // ===== 8. BÜFÉ =====
+            // ===== 8. FILM SZERKESZTÉSE (MODAL) =====
+            const editMovieModal = document.getElementById('edit-movie-modal');
+            const editMovieClose = document.getElementById('edit-movie-close');
+            const editMovieBtn = document.getElementById('edit-movie-btn');
+            const movieSelect = document.getElementById('movie-select');
+            const editMovieFields = document.getElementById('edit-movie-fields');
+            const editMovieForm = document.getElementById('edit-movie-form');
+            const deleteMovieBtn = document.getElementById('delete-movie-btn');
+            const editMovieMessage = document.getElementById('edit-movie-message');
+
+            editMovieBtn.addEventListener('click', () => {
+                editMovieMessage.className = 'form-message';
+                editMovieMessage.textContent = '';
+                editMovieForm.reset();
+                editMovieFields.style.display = 'none';
+
+                movieSelect.innerHTML = '<option value="">-- Válassz egy filmet --</option>';
+                allMovies.forEach(m => {
+                    movieSelect.innerHTML += `<option value="${m.film_id}">${m.cim} (ID: ${m.film_id})</option>`;
+                });
+
+                editMovieModal.style.display = 'flex';
+                setTimeout(() => editMovieModal.classList.add('active'), 10);
+            });
+
+            function closeMovieModal() {
+                editMovieModal.classList.remove('active');
+                setTimeout(() => editMovieModal.style.display = 'none', 300);
+            }
+
+            editMovieClose.addEventListener('click', closeMovieModal);
+            editMovieModal.addEventListener('click', (e) => {
+                if (e.target === editMovieModal) closeMovieModal();
+            });
+
+            movieSelect.addEventListener('change', (e) => {
+                const selectedId = e.target.value;
+                if (!selectedId) {
+                    editMovieFields.style.display = 'none';
+                    return;
+                }
+
+                const movie = allMovies.find(m => m.film_id == selectedId);
+                if (movie) {
+                    document.getElementById('edit-movie-id').value = movie.film_id;
+                    document.getElementById('edit-m-cim').value = movie.cim;
+                    document.getElementById('edit-m-mufaj').value = movie.mufaj;
+                    document.getElementById('edit-m-hossz').value = movie.hossz_perc;
+                    document.getElementById('edit-m-korhatar').value = movie.korhatar;
+                    document.getElementById('edit-m-leiras').value = movie.leiras || '';
+
+                    editMovieFields.style.display = 'block';
+                    editMovieMessage.className = 'form-message';
+                    editMovieMessage.textContent = '';
+                }
+            });
+
+            editMovieForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                editMovieMessage.className = 'form-message';
+                editMovieMessage.textContent = '';
+
+                const id = document.getElementById('edit-movie-id').value;
+                const cim = document.getElementById('edit-m-cim').value;
+                const mufaj = document.getElementById('edit-m-mufaj').value;
+                const hossz_perc = document.getElementById('edit-m-hossz').value;
+                const korhatar = document.getElementById('edit-m-korhatar').value;
+                const leiras = document.getElementById('edit-m-leiras').value;
+
+                try {
+                    const response = await fetch(`/api/admin/movies/${id}`, {
+                        method: 'PATCH',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ cim, mufaj, hossz_perc, korhatar, leiras })
+                    });
+
+                    const result = await response.json();
+
+                    if (result.success) {
+                        editMovieMessage.textContent = 'Film sikeresen frissítve!';
+                        editMovieMessage.classList.add('success');
+
+                        await loadMovies();
+                        
+                        setTimeout(() => {
+                            closeMovieModal();
+                        }, 1500);
+                    } else {
+                        editMovieMessage.textContent = 'Hiba: ' + result.error;
+                        editMovieMessage.classList.add('error');
+                    }
+                } catch (err) {
+                    console.error(err);
+                    editMovieMessage.textContent = 'Hálózati hiba történt!';
+                    editMovieMessage.classList.add('error');
+                }
+            });
+
+            deleteMovieBtn.addEventListener('click', () => {
+                const id = document.getElementById('edit-movie-id').value;
+                const cim = document.getElementById('edit-m-cim').value;
+                
+                if (!id) return;
+
+                closeMovieModal();
+
+                userIdToDelete = id;
+                deleteType = 'movie';
+
+                deleteModalTitle.textContent = 'Biztosan törlöd a filmet?';
+                deleteModalText.innerHTML = `A(z) <strong id="delete-user-name-display" style="color: var(--text);">${cim}</strong> című film törlése végleges. Ezt a műveletet nem lehet visszavonni!`;
+
+                deleteModal.style.display = 'flex';
+                setTimeout(() => deleteModal.classList.add('active'), 10);
+            });
+
+            // ===== 9. BÜFÉ =====
             let allBufe = [];
 
             async function loadBufe() {
@@ -732,7 +1010,124 @@
             document.getElementById('bufe-search').addEventListener('input', renderBufe);
             document.getElementById('bufe-sort').addEventListener('change', renderBufe);
 
-            // Kezdeti betöltés
+            // ===== 10. BÜFÉ SZERKESZTÉSE (MODAL) =====
+            const editBufeModal = document.getElementById('edit-bufe-modal');
+            const editBufeClose = document.getElementById('edit-bufe-close');
+            const editBufeBtn = document.getElementById('edit-bufe-btn');
+            const bufeSelect = document.getElementById('bufe-select');
+            const editBufeFields = document.getElementById('edit-bufe-fields');
+            const editBufeForm = document.getElementById('edit-bufe-form');
+            const deleteBufeBtn = document.getElementById('delete-bufe-btn');
+            const editBufeMessage = document.getElementById('edit-bufe-message');
+
+            editBufeBtn.addEventListener('click', () => {
+                editBufeMessage.className = 'form-message';
+                editBufeMessage.textContent = '';
+                editBufeForm.reset();
+                editBufeFields.style.display = 'none';
+
+                bufeSelect.innerHTML = '<option value="">-- Válassz egy terméket --</option>';
+                allBufe.forEach(b => {
+                    bufeSelect.innerHTML += `<option value="${b.id}">${b.nev} - ${b.fajta} (${b.meret}) [ID: ${b.id}]</option>`;
+                });
+
+                editBufeModal.style.display = 'flex';
+                setTimeout(() => editBufeModal.classList.add('active'), 10);
+            });
+
+            function closeBufeModal() {
+                editBufeModal.classList.remove('active');
+                setTimeout(() => editBufeModal.style.display = 'none', 300);
+            }
+
+            editBufeClose.addEventListener('click', closeBufeModal);
+            editBufeModal.addEventListener('click', (e) => {
+                if (e.target === editBufeModal) closeBufeModal();
+            });
+
+            bufeSelect.addEventListener('change', (e) => {
+                const selectedId = e.target.value;
+                if (!selectedId) {
+                    editBufeFields.style.display = 'none';
+                    return;
+                }
+
+                const termek = allBufe.find(b => b.id == selectedId);
+                if (termek) {
+                    document.getElementById('edit-bufe-id').value = termek.id;
+                    document.getElementById('edit-b-nev').value = termek.nev;
+                    document.getElementById('edit-b-fajta').value = termek.fajta;
+                    document.getElementById('edit-b-meret').value = termek.meret;
+                    document.getElementById('edit-b-ar').value = termek.ar;
+                    document.getElementById('edit-b-kategoria').value = termek.kategoria;
+
+                    editBufeFields.style.display = 'block';
+                    editBufeMessage.className = 'form-message';
+                    editBufeMessage.textContent = '';
+                }
+            });
+
+            editBufeForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                editBufeMessage.className = 'form-message';
+                editBufeMessage.textContent = '';
+
+                const id = document.getElementById('edit-bufe-id').value;
+                const nev = document.getElementById('edit-b-nev').value;
+                const fajta = document.getElementById('edit-b-fajta').value;
+                const meret = document.getElementById('edit-b-meret').value;
+                const ar = document.getElementById('edit-b-ar').value;
+                const kategoria = document.getElementById('edit-b-kategoria').value;
+
+                try {
+                    const response = await fetch(`/api/admin/bufe/${id}`, {
+                        method: 'PATCH',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ nev, fajta, meret, ar, kategoria })
+                    });
+
+                    const result = await response.json();
+
+                    if (result.success) {
+                        editBufeMessage.textContent = 'Termék sikeresen frissítve!';
+                        editBufeMessage.classList.add('success');
+
+                        await loadBufe();
+                        
+                        setTimeout(() => {
+                            closeBufeModal();
+                        }, 1500);
+                    } else {
+                        editBufeMessage.textContent = 'Hiba: ' + result.error;
+                        editBufeMessage.classList.add('error');
+                    }
+                } catch (err) {
+                    console.error(err);
+                    editBufeMessage.textContent = 'Hálózati hiba történt!';
+                    editBufeMessage.classList.add('error');
+                }
+            });
+
+            deleteBufeBtn.addEventListener('click', () => {
+                const id = document.getElementById('edit-bufe-id').value;
+                const nev = document.getElementById('edit-b-nev').value;
+                
+                if (!id) return;
+
+                closeBufeModal();
+
+                userIdToDelete = id;
+                deleteType = 'bufe';
+
+                deleteModalTitle.textContent = 'Biztosan törlöd a terméket?';
+                deleteModalText.innerHTML = `A(z) <strong id="delete-user-name-display" style="color: var(--text);">${nev}</strong> nevű termék törlése végleges. Ezt a műveletet nem lehet visszavonni!`;
+
+                deleteModal.style.display = 'flex';
+                setTimeout(() => deleteModal.classList.add('active'), 10);
+            });
+
+            // ===== KEZDETI BETÖLTÉS ÉS ÚJ ELEMEK =====
             loadUsers();
             loadMovies();
             loadBufe();

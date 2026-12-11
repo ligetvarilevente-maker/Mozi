@@ -138,7 +138,7 @@ h1, h2, h3 {
     justify-content: center;
     cursor: pointer;
     transition: all 0.3s ease;
-    position: relative; /* Nem absolute, hogy a fejlécben maradjon! */
+    position: relative;
     z-index: 100;
     flex-shrink: 0;
 }
@@ -392,6 +392,31 @@ body.light-mode .moon-icon {
     color: var(--bg);
 }
 
+/* Törlés gomb */
+.btn-delete {
+    background: rgba(255, 92, 138, 0.1);
+    border: 1px solid #FF5C8A;
+    color: #FF5C8A;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.btn-delete svg {
+    width: 14px;
+    height: 14px;
+}
+
+.btn-delete:hover {
+    background: #FF5C8A;
+    color: #fff;
+}
+
 /* Űrlapok */
 .form-container {
     background: var(--card);
@@ -449,86 +474,6 @@ body.light-mode .moon-icon {
     margin-top: 10px;
 }
 
-/* Reszponzív */
-@media (max-width: 768px) {
-    .admin-layout {
-        flex-direction: column;
-    }
-
-    .sidebar {
-        width: 100%;
-        border-right: none;
-        border-bottom: 1px solid var(--border);
-        padding: 20px;
-        flex-direction: row;
-        align-items: center;
-        flex-wrap: wrap;
-    }
-
-    .logo {
-        margin-bottom: 0;
-        margin-right: 20px;
-    }
-
-    .admin-nav {
-        flex-direction: row;
-        flex: none;
-    }
-
-    .nav-btn {
-        padding: 10px;
-    }
-
-    .nav-btn svg {
-        margin-right: 0;
-    }
-
-    .nav-btn span {
-        display: none;
-    }
-
-    .btn-back {
-        margin-top: 0;
-        margin-left: auto;
-        padding: 8px 16px;
-    }
-
-    .main-content {
-        padding: 20px;
-    }
-
-    .theme-toggle {
-        top: 20px;
-        right: 20px;
-    }
-
-    .filter-bar {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .search-box {
-        max-width: 100%;
-    }
-
-    .filter-group {
-        flex-direction: column;
-    }
-
-    #movie-form,
-    #bufe-form {
-        grid-template-columns: 1fr;
-    }
-
-    #movie-form textarea {
-        grid-column: span 1;
-    }
-
-    .form-actions {
-        grid-column: span 1;
-    }
-}
-
 /* ===== LEGÖRDÜLŐ MENÜK JAVÍTÁSA ===== */
 select {
     background-color: var(--card) !important;
@@ -551,10 +496,12 @@ select option {
     backdrop-filter: blur(5px);
     z-index: 1000;
     display: flex;
-    align-items: center;
+    align-items: flex-start; /* Felülre igazítás, hogy a legördülő lefelé nyíljon */
     justify-content: center;
+    padding-top: 8vh; /* Egy kis hely a tetején */
     opacity: 0;
     transition: opacity 0.3s ease;
+    overflow-y: auto; /* Ha nagyon hosszú a modal, görgethető legyen */
 }
 
 .modal-overlay.active {
@@ -570,6 +517,7 @@ select option {
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
     transform: translateY(20px);
     transition: transform 0.3s ease;
+    margin-bottom: 8vh; /* Hogy alul is maradjon hely */
 }
 
 .modal-overlay.active .modal-content {
@@ -593,24 +541,32 @@ select option {
     color: var(--gold);
 }
 
-/* Modal űrlap elemek */
-#edit-user-form .input-group {
+/* ===== MODAL ŰRLAPOK ===== */
+.modal-content .input-group {
     display: flex;
     flex-direction: column;
     gap: 6px;
     margin-bottom: 15px;
 }
 
-#edit-user-form label {
+.modal-content label {
+    display: block;
     color: var(--muted);
     font-size: 12px;
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 1px;
+    margin-bottom: 6px;
+    margin-top: 10px;
 }
 
-#edit-user-form input,
-#edit-user-form select {
+.modal-content input[type="text"],
+.modal-content input[type="number"],
+.modal-content input[type="email"],
+.modal-content input[type="tel"],
+.modal-content input[type="date"],
+.modal-content select,
+.modal-content textarea {
     width: 100%;
     padding: 12px 16px;
     background: rgba(0, 0, 0, 0.2);
@@ -621,10 +577,12 @@ select option {
     font-size: 14px;
     outline: none;
     transition: border-color 0.3s;
+    margin-bottom: 5px;
 }
 
-#edit-user-form input:focus,
-#edit-user-form select:focus {
+.modal-content input:focus,
+.modal-content select:focus,
+.modal-content textarea:focus {
     border-color: var(--gold);
 }
 
@@ -702,28 +660,78 @@ body.light-mode .bg-grid {
     opacity: 0;
     background-image: none;
 }
-/* Törlés gomb */
-.btn-delete {
-    background: rgba(255, 92, 138, 0.1);
-    border: 1px solid #FF5C8A;
-    color: #FF5C8A;
-    padding: 6px 10px;
-    border-radius: 6px;
-    font-size: 12px;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s;
-    margin-left: 5px; /* Egy kis hely a szerkesztés gomb után */
-}
 
-.btn-delete svg {
-    width: 14px;
-    height: 14px;
-}
+/* Reszponzív */
+@media (max-width: 768px) {
+    .admin-layout {
+        flex-direction: column;
+    }
 
-.btn-delete:hover {
-    background: #FF5C8A;
-    color: #fff;
+    .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 20px;
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .logo {
+        margin-bottom: 0;
+        margin-right: 20px;
+    }
+
+    .admin-nav {
+        flex-direction: row;
+        flex: none;
+    }
+
+    .nav-btn {
+        padding: 10px;
+    }
+
+    .nav-btn svg {
+        margin-right: 0;
+    }
+
+    .nav-btn span {
+        display: none;
+    }
+
+    .btn-back {
+        margin-top: 0;
+        margin-left: auto;
+        padding: 8px 16px;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .filter-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-box {
+        max-width: 100%;
+    }
+
+    .filter-group {
+        flex-direction: column;
+    }
+
+    #movie-form,
+    #bufe-form {
+        grid-template-columns: 1fr;
+    }
+
+    #movie-form textarea {
+        grid-column: span 1;
+    }
+
+    .form-actions {
+        grid-column: span 1;
+    }
 }
