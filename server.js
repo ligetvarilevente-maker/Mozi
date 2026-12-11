@@ -293,6 +293,78 @@ app.post('/api/forgot-password', async (req, res) => {
 });
 
 // ===== ADMIN API VÉGPONTOK =====
+// Büfé termék módosítása
+app.patch('/api/admin/bufe/:id', async (req, res) => {
+    try {
+        const { nev, fajta, meret, ar, kategoria } = req.body;
+        const id = req.params.id;
+
+        const [result] = await pool.query(
+            'UPDATE bufe_termek SET nev = ?, fajta = ?, meret = ?, ar = ?, kategoria = ? WHERE id = ?',
+            [nev, fajta, meret, ar, kategoria, id]
+        );
+
+        if (result.affectedRows === 0) {
+            return res.status(404).json({ success: false, error: 'A termék nem található!' });
+        }
+
+        res.status(200).json({ success: true, message: 'Termék sikeresen frissítve!' });
+    } catch (err) {
+        res.status(500).json({ success: false, error: err.message });
+    }
+});
+
+// Büfé termék törlése
+app.delete('/api/admin/bufe/:id', async (req, res) => {
+    try {
+        const [result] = await pool.query('DELETE FROM bufe_termek WHERE id = ?', [req.params.id]);
+
+        if (result.affectedRows === 0) {
+            return res.status(404).json({ success: false, error: 'A termék nem található!' });
+        }
+
+        res.status(200).json({ success: true, message: 'Termék sikeresen törölve!' });
+    } catch (err) {
+        res.status(500).json({ success: false, error: err.message });
+    }
+});
+
+
+// Film módosítása
+app.patch('/api/admin/movies/:id', async (req, res) => {
+    try {
+        const { cim, mufaj, hossz_perc, korhatar, leiras } = req.body;
+        const id = req.params.id;
+
+        const [result] = await pool.query(
+            'UPDATE filmek SET cim = ?, mufaj = ?, hossz_perc = ?, korhatar = ?, leiras = ? WHERE film_id = ?',
+            [cim, mufaj, hossz_perc, korhatar, leiras, id]
+        );
+
+        if (result.affectedRows === 0) {
+            return res.status(404).json({ success: false, error: 'A film nem található!' });
+        }
+
+        res.status(200).json({ success: true, message: 'Film sikeresen frissítve!' });
+    } catch (err) {
+        res.status(500).json({ success: false, error: err.message });
+    }
+});
+
+// Film törlése
+app.delete('/api/admin/movies/:id', async (req, res) => {
+    try {
+        const [result] = await pool.query('DELETE FROM filmek WHERE film_id = ?', [req.params.id]);
+
+        if (result.affectedRows === 0) {
+            return res.status(404).json({ success: false, error: 'A film nem található!' });
+        }
+
+        res.status(200).json({ success: true, message: 'Film sikeresen törölve!' });
+    } catch (err) {
+        res.status(500).json({ success: false, error: err.message });
+    }
+});
 
 
 // Felhasználó törlése
