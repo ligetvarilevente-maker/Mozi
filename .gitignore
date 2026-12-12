@@ -1,0 +1,14 @@
+# Visual Studio
+.vs/
+**/bin/
+**/obj/
+
+# Visual Studio felhasznaloi beallitasok
+*.user
+*.suo
+
+# Naplofajlok
+*.log
+
+# Ideiglenes fajlok
+*.tmp
