@@ -444,5 +444,13 @@
       "szerepkor": "user",
       "regisztralt_datum": "2026-12-11T23:20:18.000Z"
     }
+  },
+  {
+    "timestamp": "2026-12-12T15:03:54.607Z",
+    "action": "BEJELENTKEZES",
+    "data": {
+      "id": 2,
+      "emailcim": "levente@gmail.com"
+    }
   }
 ]
