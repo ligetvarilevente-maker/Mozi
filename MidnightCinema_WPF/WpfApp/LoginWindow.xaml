@@ -1,0 +1,58 @@
+<Window x:Class="WpfApp.LoginWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Style="{StaticResource {x:Type Window}}" Title="Midnight Cinema | Admin belépés" Width="920" Height="590" MinWidth="780" MinHeight="540" WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="0.95*"/>
+            <ColumnDefinition Width="1.05*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Padding="40" BorderBrush="{StaticResource Line}" BorderThickness="0,0,1,0">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#28202D" Offset="0"/>
+                    <GradientStop Color="#101117" Offset="0.72"/>
+                    <GradientStop Color="#211D18" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+            <Grid>
+                <StackPanel VerticalAlignment="Top">
+                    <TextBlock FontSize="11" FontWeight="Bold" Foreground="{StaticResource Gold}" Text="MIDNIGHT  /  MANAGEMENT"/>
+                    <Rectangle Fill="{StaticResource Gold}" Width="42" Height="2" HorizontalAlignment="Left" Margin="0,16,0,0"/>
+                </StackPanel>
+                <StackPanel VerticalAlignment="Center">
+                    <Border Width="68" Height="68" CornerRadius="14" BorderBrush="{StaticResource Gold}" BorderThickness="1" HorizontalAlignment="Left" Background="#302A24" Margin="0,0,0,28">
+                        <Viewbox Width="35" Height="35">
+                            <Canvas Width="32" Height="32">
+                                <Rectangle Canvas.Left="2" Canvas.Top="5" Width="28" Height="22" RadiusX="3" RadiusY="3" Stroke="#D9B26A" StrokeThickness="1.6"/>
+                                <Path Data="M 9,5 V 27 M 23,5 V 27 M 2,12 H 9 M 2,20 H 9 M 23,12 H 30 M 23,20 H 30" Stroke="#D9B26A" StrokeThickness="1.6"/>
+                            </Canvas>
+                        </Viewbox>
+                    </Border>
+                    <TextBlock FontFamily="Georgia" FontSize="42" Text="Midnight"/>
+                    <TextBlock FontFamily="Georgia" FontSize="42" Foreground="{StaticResource Gold}" Text="Cinema."/>
+                    <TextBlock Style="{StaticResource MutedText}" Margin="0,22,0,0" FontSize="15" Text="Egy helyen kezelheted a mozi felhasználóit, filmjeit és büfékínálatát."/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Hidden">
+            <StackPanel Margin="46,38" VerticalAlignment="Center" MaxWidth="400">
+                <TextBlock Foreground="{StaticResource Gold}" FontSize="12" FontWeight="Bold" Text="ADMINISZTRÁTORI HOZZÁFÉRÉS"/>
+                <TextBlock FontFamily="Georgia" FontSize="30" Margin="0,12,0,8" Text="Bejelentkezés"/>
+                <TextBlock Style="{StaticResource MutedText}" Margin="0,0,0,26" Text="Használd a Midnight Cinema adminfiókodat."/>
+
+                <TextBlock Style="{StaticResource FieldLabel}" Text="E-mail-cím"/>
+                <TextBox x:Name="EmailBox" MaxLength="150" Margin="0,0,0,17" AutomationProperties.Name="E-mail-cím"/>
+
+                <TextBlock Style="{StaticResource FieldLabel}" Text="Jelszó"/>
+                <PasswordBox x:Name="PasswordBox" MaxLength="255" AutomationProperties.Name="Jelszó"/>
+
+                <TextBlock x:Name="ErrorText" TextWrapping="Wrap" Foreground="{StaticResource Danger}" MinHeight="43" Margin="0,8,0,5"/>
+                <Button x:Name="LoginButton" Style="{StaticResource GoldButton}" Content="Bejelentkezés" IsDefault="True" Height="46" Click="Login_Click"/>
+
+                <Border Background="#191B24" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="10" Padding="12" Margin="0,22,0,0">
+                    <TextBlock Style="{StaticResource MutedText}" FontSize="12" Text="Csak admin szerepkörrel rendelkező fiókok léphetnek be. Az alkalmazás a közös mozi adatbázist használja."/>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>
