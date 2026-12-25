@@ -1,0 +1,329 @@
+
+/* ===== MOZIK OLDAL ===== */
+
+.mozik-page {
+    position: relative;
+    z-index: 1;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 32px 100px;
+}
+
+.mozik-hero {
+    padding: 90px 0 60px;
+}
+
+.mozik-kicker {
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.mozik-hero h1 {
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    margin: 18px 0;
+}
+
+.mozik-hero > p:last-child {
+    color: var(--muted);
+    font-size: 16px;
+}
+
+
+/* ===== TÉRKÉP ===== */
+
+.map-section {
+    margin-bottom: 60px;
+}
+
+.map-heading {
+    margin-bottom: 25px;
+}
+
+.map-heading h2 {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.map-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.map-container {
+    position: relative;
+    width: 100%;
+    max-width: 850px;
+    height: 525px;
+    margin: 0 auto;
+    background: rgba(20, 21, 27, 0.65);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+    background: #e8e5df;
+    z-index: 1;
+}
+
+
+/* ===== LEAFLET JELÖLŐK ===== */
+
+.mozi-icon {
+    background: transparent;
+    border: none;
+}
+
+.leaflet-tooltip.mozi-tooltip {
+    background: #D9B26A;
+    color: #0A0B10;
+    border: 1px solid #F2D59B;
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 0 12px rgba(217, 178, 106, 0.4);
+}
+
+.leaflet-tooltip-top.mozi-tooltip::before {
+    border-top-color: #D9B26A;
+}
+
+.leaflet-control-attribution {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px !important;
+}
+
+.leaflet-control-zoom {
+    display: none;
+}
+
+
+/* ===== NAGYÍTÁS GOMBOK ===== */
+
+.map-zoom-controls {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 500;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.map-zoom-controls button {
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+    background: rgba(10, 11, 16, 0.9);
+    color: var(--gold);
+    font-size: 23px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.map-zoom-controls button:hover {
+    background: var(--gold);
+    color: #0A0B10;
+}
+
+
+/* ===== MOZI ADATAI ===== */
+
+.mozi-details {
+    background: rgba(20, 21, 27, 0.75);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 35px;
+    min-height: 220px;
+}
+
+.details-empty {
+    text-align: center;
+    padding: 30px 10px;
+}
+
+.details-empty span {
+    display: block;
+    font-size: 35px;
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+
+.details-empty h2 {
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.details-empty p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.details-content h2 {
+    font-size: 32px;
+    margin: 12px 0 20px;
+}
+
+.mozi-info {
+    color: var(--muted);
+    line-height: 2;
+    margin-bottom: 35px;
+}
+
+.mozi-info strong {
+    color: var(--text);
+}
+
+.details-content h3 {
+    font-size: 22px;
+    margin: 25px 0 15px;
+}
+
+
+/* ===== TERMEK ===== */
+
+.terem-lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.terem-chip {
+    background: rgba(217, 178, 106, 0.09);
+    border: 1px solid rgba(217, 178, 106, 0.35);
+    color: var(--gold);
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 13px;
+}
+
+
+/* ===== VETÍTÉSEK ===== */
+
+.vetites-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.vetites-kartya {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 150px;
+    align-items: center;
+    column-gap: 25px;
+    row-gap: 12px;
+    padding: 18px 20px;
+    background: rgba(10, 11, 16, 0.55);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: 0.25s ease;
+}
+
+.vetites-kartya:hover {
+    border-color: rgba(217, 178, 106, 0.5);
+    transform: translateY(-2px);
+}
+
+.vetites-film {
+    min-width: 0;
+}
+
+.vetites-kartya h4 {
+    color: var(--text);
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.vetites-kartya p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.vetites-idopont {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 6px;
+    width: 150px;
+    justify-self: end;
+    color: var(--gold);
+    font-size: 13px;
+    text-align: left;
+}
+
+.vetites-kartya .helyvalaszto-gomb {
+    grid-column: 1 / -1;
+    justify-self: start;
+}
+
+
+/* ===== VILÁGOS MÓD ===== */
+
+body.light-mode .map-container,
+body.light-mode .mozi-details {
+    background: rgba(255, 255, 255, 0.75);
+}
+
+body.light-mode .vetites-kartya {
+    background: rgba(255, 255, 255, 0.7);
+}
+
+body.light-mode .leaflet-tooltip.mozi-tooltip {
+    color: #0A0B10;
+}
+
+
+/* ===== RESZPONZÍV ===== */
+
+@media (max-width: 820px) {
+
+    .mozik-page {
+        padding: 0 22px 70px;
+    }
+
+    .mozik-hero {
+        padding: 65px 0 45px;
+    }
+
+    .mozi-details {
+        padding: 25px;
+    }
+
+    .map-container {
+        height: 450px;
+    }
+
+}
+
+@media (max-width: 520px) {
+
+    .map-container {
+        height: 380px;
+    }
+
+    .vetites-kartya {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 12px;
+    }
+
+    .vetites-idopont {
+        width: 100%;
+        justify-self: stretch;
+        align-items: flex-start;
+    }
+
+    .details-content h2 {
+        font-size: 25px;
+    }
+
+}

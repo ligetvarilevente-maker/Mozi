@@ -1,9 +1,3 @@
-/* ==========================================
-   MIDNIGHT CINEMA - FILMEK OLDAL
-========================================== */
-
-/* ===== ALAP ===== */
-
 * {
     margin: 0;
     padding: 0;
@@ -161,6 +155,119 @@ h1, h2, h3 {
     align-items: center;
     gap: 14px;
 }
+
+
+/* ===== AUTH KAPSZULÁK (A FŐOLDALRÓL) ===== */
+
+.auth-pill {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    height: 40px;
+    width: 40px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--muted);
+    text-decoration: none;
+    background: transparent;
+    transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+                background 0.3s,
+                border-color 0.3s,
+                color 0.3s;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.auth-pill:hover {
+    background: rgba(217,178,106,0.06);
+    border-color: rgba(217,178,106,0.5);
+    color: var(--gold);
+}
+
+.auth-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    height: 100%;
+    flex-shrink: 0;
+    transition: color 0.25s;
+}
+
+.auth-icon svg {
+    width: 17px;
+    height: 17px;
+}
+
+/* ===== BEJELENTKEZÉS / REGISZTRÁCIÓ ===== */
+
+.auth-text {
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateX(10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    padding-left: 16px;
+    padding-right: 4px;
+}
+
+.auth-pill:hover .auth-text {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.auth-pill.left-expand:hover {
+    width: 140px;
+}
+
+.auth-pill.left-expand:last-child:hover {
+    width: 130px;
+}
+
+/* ===== KERESŐ ===== */
+
+.search-pill {
+    cursor: text;
+}
+
+.search-input {
+    width: 0;
+    opacity: 0;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    padding-left: 16px;
+    outline: none;
+    transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+    height: 100%;
+}
+
+.search-input::placeholder {
+    color: var(--muted);
+}
+
+.search-pill:hover .search-input,
+.search-pill:focus-within .search-input {
+    width: 100%;
+    opacity: 1;
+}
+
+.search-pill.left-expand:hover,
+.search-pill.left-expand:focus-within {
+    width: 180px;
+}
+
+.search-pill:hover,
+.search-pill:focus-within {
+    background: rgba(217,178,106,0.06);
+    border-color: rgba(217,178,106,0.5);
+    color: var(--gold);
+}
+
 
 /* ===== TÉMAVÁLTÓ GOMB ===== */
 
@@ -573,26 +680,4 @@ body.light-mode .movies .poster {
         font-size: 21px;
     }
 
-}
-
-.search-input::placeholder {
-    color: var(--muted);
-}
-
-.search-pill:hover .search-input,
-.search-pill:focus-within .search-input {
-    width: 100%;
-    opacity: 1;
-}
-
-.search-pill.left-expand:hover,
-.search-pill.left-expand:focus-within {
-    width: 180px;
-}
-
-.search-pill:hover,
-.search-pill:focus-within {
-    background: rgba(217,178,106,0.06);
-    border-color: rgba(217,178,106,0.5);
-    color: var(--gold);
 }
