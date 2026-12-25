@@ -780,6 +780,55 @@ app.post('/api/vetitesek/:id/foglalas', async (req, res) => {
     }
 });
 
+// ===== MOZIK LEKÉRÉSE =====
+
+app.get('/api/mozik', async (req, res) => {
+    try {
+        const [mozik] = await pool.query(
+            'SELECT * FROM mozik ORDER BY mozi_id'
+        );
+
+        res.json(mozik);
+
+    } catch (error) {
+        console.error('Mozik lekérési hiba:', error);
+        res.status(500).json({ error: 'Nem sikerült lekérni a mozikat.' });
+    }
+});
+
+
+// ===== EGY MOZI VETÍTÉSEINEK LEKÉRÉSE =====
+
+app.get('/api/mozik/:id/vetitesek', async (req, res) => {
+    try {
+        const moziId = Number(req.params.id);
+
+        const [vetitesek] = await pool.query(
+            `SELECT
+                v.vetites_id,
+                v.kezdes,
+                v.befejezes,
+                v.jegyar,
+                f.film_id,
+                f.cim,
+                f.mufaj,
+                mt.terem_nev
+            FROM vetitesek v
+            JOIN mozitermek mt ON v.terem_id = mt.terem_id
+            JOIN filmek f ON v.film_id = f.film_id
+            WHERE mt.mozi_id = ?
+            ORDER BY v.kezdes`,
+            [moziId]
+        );
+
+        res.json(vetitesek);
+
+    } catch (error) {
+        console.error('Vetítések lekérési hiba:', error);
+        res.status(500).json({ error: 'Nem sikerült lekérni a vetítéseket.' });
+    }
+});
+
 
 // 404 kezelés
 app.use((req, res) => {
